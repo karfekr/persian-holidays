@@ -81,17 +81,17 @@
     "prepare": "simple-git-hooks"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.13",
-    "@commitlint/cli": "^21.2.2",
-    "@commitlint/config-conventional": "^21.2.2",
+    "@biomejs/biome": "2.6.10",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@internationalized/date": "^3.12.4",
-    "glob": "^13.0.6",
-    "js-yaml": "^5.4.1",
+    "glob": "^15.0.2",
+    "js-yaml": "^5.5.1",
     "lint-staged": "^17.7.0",
     "simple-git-hooks": "^2.14.0",
-    "tsdown": "^0.23.0",
-    "typescript-eslint": "^8.70.0",
-    "vitest": "^5.0.0"
+    "tsdown": "^0.23.9",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=18.0.0"
