@@ -39,7 +39,6 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
     },
-
     "./gregorian": {
       "types": {
         "import": "./dist/gregorian.d.mts",
@@ -48,7 +47,6 @@
       "import": "./dist/gregorian.mjs",
       "require": "./dist/gregorian.cjs"
     },
-
     "./hijri": {
       "types": {
         "import": "./dist/hijri.d.mts",
@@ -57,7 +55,6 @@
       "import": "./dist/hijri.mjs",
       "require": "./dist/hijri.cjs"
     },
-
     "./jalali": {
       "types": {
         "import": "./dist/jalali.d.mts",
@@ -90,6 +87,7 @@
     "@internationalized/date": "^3.12.4",
     "glob": "^13.0.6",
     "js-yaml": "^5.4.1",
+    "lint-staged": "^17.7.0",
     "simple-git-hooks": "^2.14.0",
     "tsdown": "^0.23.0",
     "typescript-eslint": "^8.70.0",
@@ -98,8 +96,11 @@
   "engines": {
     "node": ">=18.0.0"
   },
+  "lint-staged": {
+    "*": "biome check --write --no-errors-on-unmatched"
+  },
   "simple-git-hooks": {
-    "pre-commit": "pnpm run lint",
+    "pre-commit": "pnpm exec lint-staged && pnpm run lint",
     "commit-msg": "pnpm exec commitlint --edit $1",
     "pre-push": "pnpm run build && pnpm run test"
   }
