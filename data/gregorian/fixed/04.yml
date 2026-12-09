@@ -86,7 +86,6 @@ events:
       - united_nations
     isHolidayInIran: false
 
-
   - id: gregorian-04-14-d2m8qa
     type: fixed
     month: 4

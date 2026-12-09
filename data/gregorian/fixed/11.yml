@@ -244,7 +244,6 @@ events:
       - unesco
     isHolidayInIran: false
 
-
   - id: gregorian-11-27-n5k9m
     type: fixed
     month: 11
