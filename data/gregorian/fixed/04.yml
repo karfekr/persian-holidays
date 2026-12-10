@@ -110,6 +110,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-04-15-juq112
+    type: fixed
+    month: 4
+    day: 15
+    title:
+      fa: روز جهانی تندرستی
+      en: International Wellness Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-04-20-1v99i4m
     type: fixed
     month: 4
@@ -141,6 +153,18 @@ events:
     title:
       fa: روز جهانی مادر زمین
       en: International Mother Earth Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-04-22-0yiqj3
+    type: fixed
+    month: 4
+    day: 22
+    title:
+      fa: روز جهانی سبزسازی سیاره زمین
+      en: International Day of Greening the Planet
     categories:
       - international
       - united_nations

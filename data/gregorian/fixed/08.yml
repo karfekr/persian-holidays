@@ -72,6 +72,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-08-27-qjwi25
+    type: fixed
+    month: 8
+    day: 27
+    title:
+      fa: روز جهانی دریاچه‌ها
+      en: World Lake Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-08-23-ettdd2
     type: fixed
     month: 8
@@ -104,6 +116,18 @@ events:
     title:
       fa: روز جهانی قربانیان ناپدیدشدن اجباری
       en: International Day of the Victims of Enforced Disappearances
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-08-31-yijc87
+    type: fixed
+    month: 8
+    day: 31
+    title:
+      fa: روز جهانی هوش مصنوعی امن، مقاوم و قابل اعتماد
+      en: International Day of Safe, Secure and Trustworthy Artificial Intelligence
     categories:
       - international
       - united_nations

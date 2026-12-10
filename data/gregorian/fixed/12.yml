@@ -209,6 +209,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-12-19-uqvk332
+    type: fixed
+    month: 12
+    day: 19
+    title:
+      fa: روز جهانی به‌رسمیت‌شناختن زنان جست‌وجوگر افراد مفقود
+      en: International Day of Recognition for Women Searchers of Missing Persons
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-12-20-bjn7gn
     type: fixed
     month: 12

@@ -1,4 +1,16 @@
 events:
+  - id: gregorian-10-01-hgda2j
+    type: fixed
+    month: 10
+    day: 1
+    title:
+      fa: روز جهانی قهوه
+      en: International Coffee Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-10-01-wd0rie
     type: fixed
     month: 10
@@ -145,6 +157,18 @@ events:
       - international
       - united_nations
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-10-23-yiiqn6
+    type: fixed
+    month: 10
+    day: 23
+    title:
+      fa: روز جهانی پلنگ برفی
+      en: International Day of the Snow Leopard
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-10-24-1ikybw2

@@ -285,6 +285,18 @@ events:
     month: 11
     day: 27
     title:
+      fa: روز جهانی ریشه‌کنی ازدواج زودهنگام و اجباری با کودک
+      en: International Day for the Elimination of Child, Early and Forced Marriage
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-11-27-n5k9m
+    type: fixed
+    month: 11
+    day: 27
+    title:
       fa: روز جهانی مشارکت در علم برای توسعه پایدار
       en: International Day of Engagement in Science for Sustainable Development
     categories:
