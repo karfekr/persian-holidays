@@ -23,18 +23,6 @@ events:
       - religious
     isHolidayInIran: false
 
-  - id: hijri-09-10-10u1089
-    type: fixed
-    month: 9
-    day: 10
-    title:
-      fa: وفات حضرت خدیجه(س)
-      en: Passing of Hazrat Khadijah
-    categories:
-      - shia
-      - religious
-    isHolidayInIran: false
-
   - id: hijri-09-15-1s3whrg
     type: fixed
     month: 9
