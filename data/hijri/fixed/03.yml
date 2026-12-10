@@ -64,6 +64,17 @@ events:
       - government
     isHolidayInIran: false
 
+  - id: hijri-03-14-adutui3
+    type: fixed
+    month: 3
+    day: 14
+    title:
+      fa: روز سیستان و بلوچستان
+      en: Sistan and Baluchestan Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: hijri-03-15-e76xa2
     type: fixed
     month: 3
@@ -138,6 +149,17 @@ events:
       - religious
       - government
     isHolidayInIran: true
+
+  - id: hijri-03-23-u78adb
+    type: fixed
+    month: 3
+    day: 23
+    title:
+      fa: روز قم
+      en: Qom Day
+    categories:
+      - government
+    isHolidayInIran: false
 
   - id: hijri-03-23-137t969
     type: fixed
