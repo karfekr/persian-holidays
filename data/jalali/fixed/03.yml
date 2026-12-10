@@ -1,4 +1,15 @@
 events:
+  - id: jalali-03-01-gji1a28
+    type: fixed
+    month: 3
+    day: 1
+    title:
+      fa: روز لرستان
+      en: Lorestan Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-03-01-1fa1avs
     type: fixed
     month: 3
@@ -120,6 +131,28 @@ events:
     categories:
       - government
       - historical
+    isHolidayInIran: true
+
+  - id: jalali-03-23-yiue997
+    type: fixed
+    month: 3
+    day: 23
+    title:
+      fa: آغاز جنگ ۱۲روزه ایران و اسرائیل
+      en: Start of the 12-Day Iran–Israel War
+    categories:
+      - historical
+    isHolidayInIran: true
+
+  - id: jalali-03-23-piqu978
+    type: fixed
+    month: 3
+    day: 23
+    title:
+      fa: روز شهدای اقتدار و اتحاد ملی ایران
+      en: Day of the Martyrs of Iran's National Strength and Unity
+    categories:
+      - government
     isHolidayInIran: true
 
   - id: jalali-03-25-s7b3hf

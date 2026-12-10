@@ -71,7 +71,7 @@ events:
     day: 3
     title:
       fa: بزرگداشت شیخ بهایی
-      en: Sheikh Baha’i Commemoration
+      en: Sheikh Baha'i Commemoration
     categories:
       - government
     isHolidayInIran: false
@@ -159,7 +159,7 @@ events:
     day: 12
     title:
       fa: روز معلم
-      en: Teacher’s Day
+      en: Teacher's Day
     categories:
       - government
     isHolidayInIran: false
@@ -170,7 +170,7 @@ events:
     day: 15
     title:
       fa: میدیوزَرِم، بهاربُد، روز پیام‌آوری زرتشت
-      en: Maidyozarem, Baharbud, the Day of Zarathustra’s Prophetic Calling
+      en: Maidyozarem, Baharbud, the Day of Zarathustra's Prophetic Calling
     categories:
       - ancient
     isHolidayInIran: false
@@ -219,6 +219,28 @@ events:
       - government
     isHolidayInIran: false
 
+  - id: jalali-02-21-afiy89e
+    type: fixed
+    month: 2
+    day: 21
+    title:
+      fa: بزرگداشت مختومقلی فراغی
+      en: Magtymguly Pyragy Commemoration
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-02-22-zuqy12r
+    type: fixed
+    month: 2
+    day: 22
+    title:
+      fa: روز کردستان
+      en: Kurdistan Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-02-24-qhcge1
     type: fixed
     month: 2
@@ -248,6 +270,17 @@ events:
     title:
       fa: روز پاسداشت زبان فارسی
       en: Persian Language Day
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-02-27-4bby8ue
+    type: fixed
+    month: 2
+    day: 27
+    title:
+      fa: روز اقتدار دریایی ایران
+      en: Iranian Naval Power Day
     categories:
       - government
     isHolidayInIran: false

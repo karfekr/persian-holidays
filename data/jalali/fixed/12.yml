@@ -98,6 +98,17 @@ events:
       - historical
     isHolidayInIran: false
 
+  - id: jalali-12-18-bgeyo
+    type: fixed
+    month: 12
+    day: 18
+    title:
+      fa: روز بوشهر
+      en: Bushehr Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-12-18-dhi43p
     type: fixed
     month: 12

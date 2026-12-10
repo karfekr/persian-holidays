@@ -54,6 +54,28 @@ events:
       - government
     isHolidayInIran: false
 
+  - id: jalali-09-09-89rty32
+    type: fixed
+    month: 9
+    day: 9
+    title:
+      fa: بازپس‌گیری جزایر سه‌گانه در دوران محمدرضاشاه
+      en: Reclamation of the Three Islands During the Shah's Reign
+    categories:
+      - historical
+    isHolidayInIran: false
+
+  - id: jalali-09-09-ruiwy32
+    type: fixed
+    month: 9
+    day: 9
+    title:
+      fa: روز ملی جزایر سه‌گانه خلیج فارس
+      en: National Day of the Three Persian Gulf Islands
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-09-10-11ia3bh
     type: fixed
     month: 9
@@ -116,6 +138,17 @@ events:
     title:
       fa: روز بیمه
       en: Insurance Day
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-09-15-bg7ion
+    type: fixed
+    month: 9
+    day: 15
+    title:
+      fa: روز آذربایجان غربی
+      en: West Azerbaijan Day
     categories:
       - government
     isHolidayInIran: false

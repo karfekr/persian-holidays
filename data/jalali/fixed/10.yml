@@ -175,6 +175,17 @@ events:
       - ancient
     isHolidayInIran: false
 
+  - id: jalali-10-17-yziygp
+    type: fixed
+    month: 10
+    day: 17
+    title:
+      fa: روز کرمان
+      en: Kerman Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-10-19-17hp6ar
     type: fixed
     month: 10

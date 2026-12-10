@@ -1,4 +1,15 @@
 events:
+  - id: jalali-07-01-iityioo
+    type: fixed
+    month: 7
+    day: 1
+    title:
+      fa: روز پرچم
+      en: Flag Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-07-01-jojobiz
     type: fixed
     month: 7
@@ -199,6 +210,17 @@ events:
     title:
       fa: بزرگداشت حافظ
       en: Commemoration of Hafez
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-07-20-uix2wu
+    type: fixed
+    month: 7
+    day: 20
+    title:
+      fa: مدیریت بحران و بلایای طبیعی
+      en: Crisis and Natural Disaster Management Day
     categories:
       - government
     isHolidayInIran: false

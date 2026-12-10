@@ -87,6 +87,17 @@ events:
       - historical
     isHolidayInIran: false
 
+  - id: jalali-04-10-buqimji
+    type: fixed
+    month: 4
+    day: 10
+    title:
+      fa: روز ایلام
+      en: Ilam Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-04-11-16kd1yx
     type: fixed
     month: 4

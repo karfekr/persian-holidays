@@ -10,6 +10,17 @@ events:
       - ancient
     isHolidayInIran: false
 
+  - id: jalali-06-01-yiui71
+    type: fixed
+    month: 6
+    day: 1
+    title:
+      fa: روز همدان
+      en: Hamadan Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-06-01-1nxqycy
     type: fixed
     month: 6
@@ -347,6 +358,17 @@ events:
     title:
       fa: روز سینما
       en: Cinema Day
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-06-26-dtyi9r
+    type: fixed
+    month: 6
+    day: 26
+    title:
+      fa: روز خوزستان
+      en: Khuzestan Day
     categories:
       - government
     isHolidayInIran: false

@@ -32,6 +32,17 @@ events:
       - ancient
     isHolidayInIran: false
 
+  - id: jalali-11-09-tyib9t
+    type: fixed
+    month: 11
+    day: 9
+    title:
+      fa: روز اطلاعات و عملیات دفاع مقدس
+      en: Sacred Defense Intelligence and Operations Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-11-10-tmbbwk
     type: fixed
     month: 11
@@ -87,6 +98,17 @@ events:
       - ancient
     isHolidayInIran: false
 
+  - id: jalali-11-16-bf88sx
+    type: fixed
+    month: 11
+    day: 16
+    title:
+      fa: نهضت نرم‌افزاری، کرسی‌های نظریه‌پردازی و آزاداندیشی
+      en: Intellectual Movement, Theory Development and Free Thinking Forums
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-11-19-15pcnmq
     type: fixed
     month: 11
@@ -94,6 +116,17 @@ events:
     title:
       fa: روز نیروی هوایی
       en: Air Force Day
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-11-20-bboyo
+    type: fixed
+    month: 11
+    day: 20
+    title:
+      fa: روز چهارمحال و بختیاری
+      en: Chaharmahal and Bakhtiari Day
     categories:
       - government
     isHolidayInIran: false
@@ -150,6 +183,28 @@ events:
     title:
       fa: روز اقتصاد مقاومتی و کارآفرینی
       en: Resistance Economy & Entrepreneurship Day
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-11-30-nai2iq
+    type: fixed
+    month: 11
+    day: 30
+    title:
+      fa: روز نهاوند
+      en: Nahavand Day
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-11-30-yi8ope
+    type: fixed
+    month: 11
+    day: 30
+    title:
+      fa: گفت‌و‌گوی بین ادیان
+      en: Interfaith Dialogue Day
     categories:
       - government
     isHolidayInIran: false

@@ -1,4 +1,26 @@
 events:
+  - id: jalali-05-05-tjwukmv
+    type: fixed
+    month: 5
+    day: 5
+    title:
+      fa: روز کرمانشاه
+      en: Kermanshah Day
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-05-05-fetiqmj
+    type: fixed
+    month: 5
+    day: 5
+    title:
+      fa: روز استان مرکزی
+      en: Markazi Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-05-05-1yumumf
     type: fixed
     month: 5
@@ -30,6 +52,17 @@ events:
       en: AMordadegan
     categories:
       - ancient
+    isHolidayInIran: false
+
+  - id: jalali-05-08-tuqimmu
+    type: fixed
+    month: 5
+    day: 8
+    title:
+      fa: روز زنجان
+      en: Zanjan Day
+    categories:
+      - government
     isHolidayInIran: false
 
   - id: jalali-05-08-1r26m5v

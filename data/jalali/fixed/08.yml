@@ -176,6 +176,17 @@ events:
       - government
     isHolidayInIran: false
 
+  - id: jalali-08-14-56ynbm
+    type: fixed
+    month: 8
+    day: 14
+    title:
+      fa: روز مازندران
+      en: Mazandaran Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-08-15-1mt4vg6
     type: fixed
     month: 8
@@ -194,6 +205,39 @@ events:
     title:
       fa: روز ملی کیفیت
       en: National Quality Day
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-08-18-1ow5kog
+    type: fixed
+    month: 8
+    day: 18
+    title:
+      fa: ربزرگداشت اقبال لاهوری
+      en: Muhammad Iqbal Commemoration
+    categories:
+      - government
+    isHolidayInIran: false
+
+  - id: jalali-08-21-yyiqo2
+    type: fixed
+    month: 8
+    day: 21
+    title:
+      fa: شهادت حسن طهرانی مقدم
+      en: Martyrdom of Hassan Tehrani Moghaddam
+    categories:
+      - historical
+    isHolidayInIran: false
+
+  - id: jalali-08-21-iuy3o9
+    type: fixed
+    month: 8
+    day: 21
+    title:
+      fa: روز ملی هوافضا
+      en: National Aerospace Day
     categories:
       - government
     isHolidayInIran: false
@@ -220,6 +264,17 @@ events:
       - government
     isHolidayInIran: false
 
+  - id: jalali-08-25-nmwvyyl
+    type: fixed
+    month: 8
+    day: 25
+    title:
+      fa: روز اصفهان
+      en: Isfahan Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-08-26-1r1ccun
     type: fixed
     month: 8
@@ -229,6 +284,17 @@ events:
       en: Liberation of Susangerd
     categories:
       - historical
+    isHolidayInIran: false
+
+  - id: jalali-08-27-uiw82ns
+    type: fixed
+    month: 8
+    day: 27
+    title:
+      fa: روز ملی چوگان
+      en: National Polo Day
+    categories:
+      - government
     isHolidayInIran: false
 
   - id: jalali-08-30-dd4m1z

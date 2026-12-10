@@ -69,6 +69,17 @@ events:
       - ancient
     isHolidayInIran: true
 
+  - id: jalali-01-06-uogerua
+    type: fixed
+    month: 1
+    day: 6
+    title:
+      fa: روز لباس اقوام ایران
+      en: Iranian Ethnic Attire Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: jalali-01-06-1yg99ua
     type: fixed
     month: 1
