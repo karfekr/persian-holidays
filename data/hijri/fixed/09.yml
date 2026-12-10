@@ -83,17 +83,6 @@ events:
       - religious
     isHolidayInIran: false
 
-  - id: hijri-09-19-d0prtq
-    type: fixed
-    month: 9
-    day: 19
-    title:
-      fa: روز نهج البلاغه
-      en: Nahj al-Balagha Day
-    categories:
-      - government
-    isHolidayInIran: false
-
   - id: hijri-09-21-6rhk5s
     type: fixed
     month: 9

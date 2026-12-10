@@ -1,4 +1,15 @@
 events:
+  - id: hijri-07-01-d0prtq
+    type: fixed
+    month: 7
+    day: 1
+    title:
+      fa: روز نهج‌البلاغه
+      en: Nahj al-Balagha Day
+    categories:
+      - government
+    isHolidayInIran: false
+
   - id: hijri-07-01-4phis3
     type: fixed
     month: 7
