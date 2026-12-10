@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { globSync } from "glob";
 import { load as parseYaml } from "js-yaml";
@@ -8,6 +8,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const DATA_DIR = resolve(ROOT, "data");
 const OUT_DIR = resolve(ROOT, "src", "data");
+
+const CHECK_ONLY = process.argv.includes("--check");
 
 const CALENDARS = ["jalali", "gregorian", "hijri"];
 
@@ -25,31 +27,79 @@ const VALID_CATEGORIES = new Set([
   "unesco",
 ]);
 
-function validateEvent(event, calendar, idx) {
-  const prefix = `[${calendar}][${idx}]`;
+const ID_RE = /^(jalali|gregorian|hijri)-(\d{2})-(\d{2})-([A-Za-z0-9]+)$/;
 
-  if (!event.id) throw new Error(`${prefix} Missing "id"`);
-  if (!event.type) throw new Error(`${prefix} Missing "type"`);
-  if (!VALID_TYPES.has(event.type)) throw new Error(`${prefix} Invalid type "${event.type}"`);
-  if (!event.title?.fa || !event.title?.en)
-    throw new Error(`${prefix} Missing title.fa or title.en`);
+const MAX_DAYS = {
+  jalali: [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30],
+  hijri: Array(12).fill(30),
+  gregorian: [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
+};
+
+function validateEvent(event, calendar, ctx) {
+  if (!event || typeof event !== "object") throw new Error(`${ctx} Event must be an object`);
+  if (!event.id) throw new Error(`${ctx} Missing "id"`);
+  if (!event.type) throw new Error(`${ctx} Missing "type"`);
+  if (!VALID_TYPES.has(event.type)) throw new Error(`${ctx} Invalid type "${event.type}"`);
+  if (!event.title?.fa || !event.title?.en) throw new Error(`${ctx} Missing title.fa or title.en`);
   if (!Array.isArray(event.categories) || event.categories.length === 0)
-    throw new Error(`${prefix} "categories" must be a non-empty array`);
+    throw new Error(`${ctx} "categories" must be a non-empty array`);
 
   for (const cat of event.categories) {
-    if (!VALID_CATEGORIES.has(cat)) throw new Error(`${prefix} Unknown category "${cat}"`);
+    if (!VALID_CATEGORIES.has(cat)) throw new Error(`${ctx} Unknown category "${cat}"`);
   }
 
   if (typeof event.isHolidayInIran !== "boolean")
-    throw new Error(`${prefix} "isHolidayInIran" must be boolean`);
+    throw new Error(`${ctx} "isHolidayInIran" must be boolean`);
 
   if (event.type === "fixed") {
     if (event.month == null || event.day == null)
-      throw new Error(`${prefix} Fixed event must have month and day`);
+      throw new Error(`${ctx} Fixed event must have month and day`);
+    if (!Number.isInteger(event.month) || !Number.isInteger(event.day))
+      throw new Error(`${ctx} "month" and "day" must be integers`);
   }
   if (event.type === "relative") {
-    if (!event.rule?.base) throw new Error(`${prefix} Relative event must have rule.base`);
+    if (!event.rule?.base) throw new Error(`${ctx} Relative event must have rule.base`);
   }
+}
+
+function validateIdConsistency(event, calendar, fileMonth, ctx) {
+  const { id } = event;
+  const m = String(id).match(ID_RE);
+
+  if (!m) {
+    if (event.type === "fixed")
+      throw new Error(`${ctx} id "${id}" has invalid format (expected ${calendar}-MM-DD-xxxx)`);
+    const idCalendar = String(id).split("-")[0];
+    if (CALENDARS.includes(idCalendar) && idCalendar !== calendar)
+      throw new Error(
+        `${ctx} id "${id}" belongs to "${idCalendar}" but is in the "${calendar}" folder`,
+      );
+    return;
+  }
+
+  const [, idCalendar, mm, dd] = m;
+  const idMonth = Number(mm);
+  const idDay = Number(dd);
+
+  if (idCalendar !== calendar)
+    throw new Error(
+      `${ctx} id "${id}" belongs to "${idCalendar}" but is in the "${calendar}" folder`,
+    );
+
+  if (event.month != null && event.month !== idMonth)
+    throw new Error(`${ctx} month=${event.month} but id "${id}" says month ${idMonth}`);
+  if (event.day != null && event.day !== idDay)
+    throw new Error(`${ctx} day=${event.day} but id "${id}" says day ${idDay}`);
+
+  if (fileMonth != null && fileMonth !== idMonth)
+    throw new Error(
+      `${ctx} id "${id}" is month ${idMonth} but lives in the month-${fileMonth} file`,
+    );
+
+  if (idMonth < 1 || idMonth > 12) throw new Error(`${ctx} invalid month ${idMonth} in id "${id}"`);
+  const max = MAX_DAYS[calendar][idMonth - 1];
+  if (idDay < 1 || idDay > max)
+    throw new Error(`${ctx} day ${idDay} is invalid for ${calendar} month ${idMonth} (max ${max})`);
 }
 
 function compact(obj) {
@@ -58,77 +108,94 @@ function compact(obj) {
 
 function loadCalendarFiles(calendar) {
   const pattern = join(DATA_DIR, calendar, "**", "*.yml");
-  return globSync(pattern, { windowsPathsNoEscape: true });
+  return globSync(pattern, { windowsPathsNoEscape: true }).sort();
 }
 
-mkdirSync(OUT_DIR, { recursive: true });
+function fileMonthOf(file) {
+  const m = basename(file, extname(file)).match(/^(\d{1,2})/);
+  return m ? Number(m[1]) : null;
+}
+
+if (!CHECK_ONLY) mkdirSync(OUT_DIR, { recursive: true });
 
 let totalEvents = 0;
 const errors = [];
+const seenIds = new Map();
+const outputs = [];
 
 for (const calendar of CALENDARS) {
-  const outFile = resolve(OUT_DIR, `${calendar}.json`);
-
   console.log(`\n📂 Processing ${calendar} ...`);
 
   const files = loadCalendarFiles(calendar);
-
-  const allEvents = [];
+  const validated = [];
 
   for (const file of files) {
+    const rel = relative(ROOT, file).split(sep).join("/");
+    const fileMonth = fileMonthOf(file);
+
     let raw;
     try {
       raw = parseYaml(readFileSync(file, "utf8"));
     } catch (e) {
-      console.error(`  ✗ YAML error in ${file}: ${e.message}`);
-      errors.push(e.message);
+      console.error(`  ✗ YAML error in ${rel}: ${e.message}`);
+      errors.push(`${rel}: ${e.message}`);
       continue;
     }
 
     const events = raw?.events ?? [];
     if (!Array.isArray(events)) {
-      const msg = `"events" must be array in ${file}`;
+      const msg = `"events" must be array in ${rel}`;
       console.error(`  ✗ ${msg}`);
       errors.push(msg);
       continue;
     }
 
-    allEvents.push(...events);
+    events.forEach((event, i) => {
+      const ctx = `[${rel}#${i + 1}${event?.id ? ` ${event.id}` : ""}]`;
+
+      if (event?.id) {
+        if (seenIds.has(event.id)) {
+          const msg = `${ctx} Duplicate id "${event.id}" (first seen at ${seenIds.get(event.id)})`;
+          console.error(`  ✗ ${msg}`);
+          errors.push(msg);
+        } else {
+          seenIds.set(event.id, `${rel}#${i + 1}`);
+        }
+      }
+
+      try {
+        validateEvent(event, calendar, ctx);
+        validateIdConsistency(event, calendar, fileMonth, ctx);
+        validated.push(compact(event));
+      } catch (e) {
+        console.error(`  ✗ ${e.message}`);
+        errors.push(e.message);
+      }
+    });
   }
 
-  const validated = [];
-  for (let i = 0; i < allEvents.length; i++) {
-    try {
-      validateEvent(allEvents[i], calendar, i);
-      validated.push(compact(allEvents[i]));
-    } catch (e) {
-      console.error(`  ✗ ${e.message}`);
-      errors.push(e.message);
-    }
-  }
-
-  const ids = new Set();
-  for (const ev of validated) {
-    if (ids.has(ev.id)) {
-      const msg = `Duplicate id "${ev.id}" in ${calendar}`;
-      console.error(`  ✗ ${msg}`);
-      errors.push(msg);
-    }
-    ids.add(ev.id);
-  }
-
-  writeFileSync(outFile, JSON.stringify(validated, null, 0));
-
-  console.log(`  ✓ ${validated.length} events → ${outFile}`);
+  outputs.push({ file: resolve(OUT_DIR, `${calendar}.json`), data: validated });
+  console.log(`  ✓ ${validated.length} valid events`);
   totalEvents += validated.length;
 }
 
 console.log(`\n────────────────────────────────`);
 
 if (errors.length) {
-  console.error(`\n❌ Build failed with ${errors.length} error(s):`);
+  console.error(`\n❌ Failed with ${errors.length} error(s):`);
   for (const e of errors) console.error(`   • ${e}`);
   process.exit(1);
-} else {
-  console.log(`✓ Build complete — ${totalEvents} total events compiled.`);
 }
+
+if (!CHECK_ONLY) {
+  for (const { file, data } of outputs) {
+    writeFileSync(file, JSON.stringify(data, null, 0));
+    console.log(`  → ${relative(ROOT, file)}`);
+  }
+}
+
+console.log(
+  CHECK_ONLY
+    ? `✓ Check passed — ${totalEvents} events.`
+    : `✓ Build complete — ${totalEvents} total events compiled.`,
+);
