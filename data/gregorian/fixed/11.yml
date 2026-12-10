@@ -110,6 +110,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-11-15-uqi2so9
+    type: fixed
+    month: 11
+    day: 15
+    title:
+      fa: روز جهانی مبارزه با جرایم سازمان‌یافته فراملی
+      en: International Day for the Prevention of and Fight against All Forms of Transnational Organized Crime
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-11-15-l9ds2w
     type: fixed
     month: 11
@@ -135,12 +147,24 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-11-16-euw27i
+    type: fixed
+    month: 11
+    day: 16
+    title:
+      fa: روز جهانی رژیم غذایی مدیترانه‌ای
+      en: International Day of the Mediterranean Diet
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-11-17-m6fv8p
     type: fixed
     month: 11
     day: 17
     title:
-      fa: روز جهانی حذف سرطان دهانه رحم
+      fa: روز جهانی ریشه‌کنی سرطان دهانه رحم
       en: World Cervical Cancer Elimination Day
     categories:
       - international
@@ -214,6 +238,18 @@ events:
     title:
       fa: روز جهانی تلویزیون
       en: World Television Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-11-24-qyu2su2
+    type: fixed
+    month: 11
+    day: 24
+    title:
+      fa: روز جهانی دوقلوهای به‌هم‌چسبیده
+      en: World Conjoined Twins Day
     categories:
       - international
       - united_nations

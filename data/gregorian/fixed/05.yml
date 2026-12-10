@@ -120,6 +120,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-05-19-n7hhn
+    type: fixed
+    month: 5
+    day: 19
+    title:
+      fa: روز جهانی بازی جوانمردانه
+      en: World Fair Play Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-05-20-v5k8n
     type: fixed
     month: 5
@@ -170,6 +182,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-05-24-io9fwmy
+    type: fixed
+    month: 5
+    day: 24
+    title:
+      fa: روز جهانی مارخور
+      en: International Day of the Markhor
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-05-25-ph689ju
     type: fixed
     month: 5
@@ -177,7 +201,9 @@ events:
     title:
       fa: روز جهانی فوتبال
       en: World Football Day
-    categories: [international, united_nations]
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-05-29-lfp505

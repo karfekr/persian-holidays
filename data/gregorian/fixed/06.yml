@@ -68,7 +68,9 @@ events:
     title:
       fa: روز جهانی گفت‌وگو میان تمدن‌ها
       en: International Day for Dialogue among Civilizations
-    categories: [international, united_nations]
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-06-11-upn2un
@@ -78,7 +80,9 @@ events:
     title:
       fa: روز جهانی بازی
       en: International Day of Play
-    categories: [international, united_nations]
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-06-12-crit54
@@ -174,7 +178,9 @@ events:
     title:
       fa: روز جهانی مقابله با نفرت‌پراکنی
       en: International Day for Countering Hate Speech
-    categories: [international, united_nations]
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-06-19-11zolcz
@@ -244,7 +250,9 @@ events:
     title:
       fa: روز جهانی زنان در دیپلماسی
       en: International Day of Women in Diplomacy
-    categories: [international, united_nations]
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-06-25-osslp7
@@ -290,6 +298,18 @@ events:
     title:
       fa: روز بنگاه‌های کوچک، خرد و متوسط
       en: Micro-, Small and Medium-sized Enterprises Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-06-27-1eriql8
+    type: fixed
+    month: 6
+    day: 27
+    title:
+      fa: روز جهانی ناشنوایی-نابینایی
+      en: International Day of Deafblindness
     categories:
       - international
       - united_nations

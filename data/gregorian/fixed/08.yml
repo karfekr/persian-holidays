@@ -1,4 +1,16 @@
 events:
+  - id: gregorian-08-06-13uioyq
+    type: fixed
+    month: 8
+    day: 6
+    title:
+      fa: روز جهانی آگاهی از نیازها و چالش‌های ویژه توسعه کشورهای درحال‌توسعه محصور در خشکی
+      en: International Day of Awareness of the Special Development Needs and Challenges of Landlocked Developing Countries
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-08-09-1qb7syk
     type: fixed
     month: 8

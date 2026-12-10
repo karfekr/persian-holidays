@@ -59,6 +59,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-01-28-jiqbei8
+    type: fixed
+    month: 1
+    day: 28
+    title:
+      fa: روز جهانی همزیستی مسالمت‌آمیز
+      en: International Day of Peaceful Coexistence
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-01-30-a8elp4
     type: fixed
     month: 1

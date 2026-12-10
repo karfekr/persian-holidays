@@ -1,4 +1,16 @@
 events:
+  - id: gregorian-07-06-pw2m3e
+    type: fixed
+    month: 7
+    day: 6
+    title:
+      fa: روز جهانی توسعه روستایی
+      en: World Rural Development Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-07-07-b8p3q
     type: fixed
     month: 7
@@ -11,6 +23,30 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-07-11-uiom41y
+    type: fixed
+    month: 7
+    day: 11
+    title:
+      fa: روز جهانی تامل در نسل‌کشی سربرنیتسا
+      en: International Day of Reflection on the Srebrenica Genocide
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-07-11-jfqimv3
+    type: fixed
+    month: 7
+    day: 11
+    title:
+      fa: روز جهانی اسب
+      en: World Horse Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-07-11-afb1pb
     type: fixed
     month: 7
@@ -18,6 +54,18 @@ events:
     title:
       fa: روز جهانی جمعیت
       en: World Population Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-07-12-afb1pb
+    type: fixed
+    month: 7
+    day: 12
+    title:
+      fa: روز جهانی امید
+      en: International Day of Hope
     categories:
       - international
       - united_nations
@@ -58,6 +106,30 @@ events:
     categories:
       - international
       - world_health_organization
+    isHolidayInIran: false
+
+  - id: gregorian-07-25-8dyqi2
+    type: fixed
+    month: 7
+    day: 25
+    title:
+      fa: روز جهانی بهزیستی قضایی
+      en: International Day for Judicial Well-being
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-07-25-hwiv98
+    type: fixed
+    month: 7
+    day: 25
+    title:
+      fa: روز جهانی زنان و دختران آفریقایی‌تبار
+      en: International Day of Women and Girls of African Descent
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-07-26-d4k8v

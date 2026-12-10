@@ -50,6 +50,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-12-04-uqomvi2
+    type: fixed
+    month: 12
+    day: 4
+    title:
+      fa: روز جهانی مقابله با اقدامات قهری یک‌جانبه
+      en: International Day Against Unilateral Coercive Measures
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-12-05-mr9t2l
     type: fixed
     month: 12
@@ -147,6 +159,30 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-12-14-iq2m7jq
+    type: fixed
+    month: 12
+    day: 14
+    title:
+      fa: روز جهانی مقابله با استعمار در تمامی اشکال و نمودهای آن
+      en: International Day against Colonialism in All its Forms and Manifestations
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-12-15-qyi2mjq
+    type: fixed
+    month: 12
+    day: 15
+    title:
+      fa: روز جهانی خانواده زبان‌های ترکی
+      en: World Turkic Language Family Day
+    categories:
+      - international
+      - unesco
+    isHolidayInIran: false
+
   - id: gregorian-12-18-1edt6xv
     type: fixed
     month: 12
@@ -192,7 +228,21 @@ events:
     title:
       fa: روز جهانی مدیتیشن
       en: World Meditation Day
-    categories: [international, united_nations]
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-12-24-uqio28v
+    type: fixed
+    month: 12
+    day: 24
+    title:
+      fa: روز جهانی مقابله با جرایم سایبری
+      en: International Anti-Cybercrime Day
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-12-25-biljnu
@@ -214,5 +264,7 @@ events:
     title:
       fa: روز جهانی آمادگی در برابر همه‌گیری‌ها
       en: International Day of Epidemic Preparedness
-    categories: [international, united_nations]
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
