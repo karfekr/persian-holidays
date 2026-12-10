@@ -1,4 +1,28 @@
 events:
+  - id: hijri-09-01-88r878i
+    type: fixed
+    month: 9
+    day: 1
+    title:
+      fa: روز قرآن
+      en: Quran Day
+    categories:
+      - religious
+      - government
+    isHolidayInIran: false
+
+  - id: hijri-09-10-10u1089
+    type: fixed
+    month: 9
+    day: 10
+    title:
+      fa: وفات حضرت خدیجه(س)
+      en: Passing of Hazrat Khadijah
+    categories:
+      - shia
+      - religious
+    isHolidayInIran: false
+
   - id: hijri-09-10-10u1089
     type: fixed
     month: 9
@@ -64,8 +88,8 @@ events:
     month: 9
     day: 19
     title:
-      fa: روز ملی نهج البلاغه
-      en: National Nahj al-Balagha Day
+      fa: روز نهج البلاغه
+      en: Nahj al-Balagha Day
     categories:
       - government
     isHolidayInIran: false
