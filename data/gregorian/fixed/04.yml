@@ -219,19 +219,6 @@ events:
       - united_nations
     isHolidayInIran: false
 
-  - id: gregorian-04-24-b5f65745
-    type: fixed
-    month: 4
-    day: 24
-    title:
-      fa: هفتهٔ جهانی ایمن‌سازی
-      en: World Immunization Week
-    categories:
-      - international
-      - united_nations
-      - world_health_organization
-    isHolidayInIran: false
-
   - id: gregorian-04-25-17cxs22
     type: fixed
     month: 4

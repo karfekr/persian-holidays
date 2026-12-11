@@ -1,16 +1,4 @@
 events:
-  - id: gregorian-02-01-95cc06ce
-    type: fixed
-    month: 2
-    day: 1
-    title:
-      fa: هفتهٔ جهانی همبستگی بین ادیان
-      en: World Interfaith Harmony Week
-    categories:
-      - international
-      - united_nations
-    isHolidayInIran: false
-
   - id: gregorian-02-02-e6f02f9c
     type: fixed
     month: 2

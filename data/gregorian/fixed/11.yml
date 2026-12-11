@@ -73,18 +73,6 @@ events:
       - unesco
     isHolidayInIran: false
 
-  - id: gregorian-11-09-a717f65b
-    type: fixed
-    month: 11
-    day: 9
-    title:
-      fa: هفتهٔ جهانی علم و صلح
-      en: International Week of Science and Peace
-    categories:
-      - international
-      - united_nations
-    isHolidayInIran: false
-
   - id: gregorian-11-10-zd83gj
     type: fixed
     month: 11
@@ -195,19 +183,6 @@ events:
       - unesco
     isHolidayInIran: false
 
-  - id: gregorian-11-18-bca48a79
-    type: fixed
-    month: 11
-    day: 18
-    title:
-      fa: هفتهٔ جهانی آگاهی از مقاومت ضدمیکروبی
-      en: World Antimicrobial Resistance Awareness Week
-    categories:
-      - international
-      - united_nations
-      - world_health_organization
-    isHolidayInIran: false
-
   - id: gregorian-11-18-3a8c01ab
     type: fixed
     month: 11
@@ -303,18 +278,6 @@ events:
       - international
       - united_nations
       - unesco
-    isHolidayInIran: false
-
-  - id: gregorian-11-25-e059d9c8
-    type: fixed
-    month: 11
-    day: 25
-    title:
-      fa: ۱۶ روز کنشگری علیه خشونت مبتنی بر جنسیت
-      en: 16 Days of Activism against Gender-Based Violence
-    categories:
-      - international
-      - world_health_organization
     isHolidayInIran: false
 
   - id: gregorian-11-26-m4r7q

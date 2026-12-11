@@ -288,18 +288,6 @@ events:
       - united_nations
     isHolidayInIran: false
 
-  - id: gregorian-05-25-801b42a1
-    type: fixed
-    month: 5
-    day: 25
-    title:
-      fa: هفتهٔ همبستگی با مردمان سرزمین‌های فاقد خودگردانی
-      en: Week of Solidarity with the Peoples of Non-Self-Governing Territories
-    categories:
-      - international
-      - united_nations
-    isHolidayInIran: false
-
   - id: gregorian-05-28-fa545bda
     type: fixed
     month: 5

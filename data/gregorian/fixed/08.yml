@@ -1,17 +1,4 @@
 events:
-  - id: gregorian-08-01-41ecf0e3
-    type: fixed
-    month: 8
-    day: 1
-    title:
-      fa: هفتهٔ جهانی تغذیه با شیر مادر
-      en: World Breastfeeding Week
-    categories:
-      - international
-      - united_nations
-      - world_health_organization
-    isHolidayInIran: false
-
   - id: gregorian-08-06-13uioyq
     type: fixed
     month: 8

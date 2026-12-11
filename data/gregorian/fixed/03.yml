@@ -244,18 +244,6 @@ events:
       - unesco
     isHolidayInIran: false
 
-  - id: gregorian-03-21-7cb1c02b
-    type: fixed
-    month: 3
-    day: 21
-    title:
-      fa: هفتهٔ همبستگی با مردمان مبارز علیه نژادپرستی و تبعیض نژادی
-      en: Week of Solidarity with the Peoples Struggling against Racism and Racial Discrimination
-    categories:
-      - international
-      - united_nations
-    isHolidayInIran: false
-
   - id: gregorian-03-22-p920ai
     type: fixed
     month: 3
