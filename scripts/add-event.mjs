@@ -16,10 +16,10 @@ async function ask(question, valid, normalize = normalizeDigits) {
   while (true) {
     process.stdout.write(`${question} `);
     const { value, done } = await lines.next();
-    if (done) throw new Error("ثبت مناسبت لغو شد.");
+    if (done) throw new Error("Event entry canceled.");
     const answer = normalize(value.trim());
     if (valid(answer)) return answer;
-    console.log("ورودی نامعتبر است. دوباره امتحان کنید.");
+    console.log("Invalid input. Please try again.");
   }
 }
 
@@ -37,15 +37,15 @@ async function choose(question, values, labels = values) {
 async function askRule(calendar) {
   const bases = ["nth-weekday-of-month", "month-weekday", "month-end", "day-candidates"];
   if (calendar === "gregorian") bases.push("computus");
-  const base = await choose("قاعدهٔ تاریخ؟", bases);
+  const base = await choose("Which date rule?", bases);
   if (base === "computus") return { base };
 
   const month = Number(
-    await ask("شمارهٔ ماه (۱ تا ۱۲)؟", (value) => /^(?:0?[1-9]|1[0-2])$/.test(value)),
+    await ask("Month number (1–12)?", (value) => /^(?:0?[1-9]|1[0-2])$/.test(value)),
   );
   if (base === "day-candidates") {
     const max = MAX_DAYS[calendar][month - 1];
-    const value = await ask(`شمارهٔ روزهای ممکن (۱ تا ${max}، جداشده با کاما)؟`, (answer) =>
+    const value = await ask(`Possible days (1–${max}, separated by commas)?`, (answer) =>
       answer
         .split(",")
         .every((day) => /^\d{1,2}$/.test(day.trim()) && Number(day) >= 1 && Number(day) <= max),
@@ -54,29 +54,37 @@ async function askRule(calendar) {
   }
 
   const weekday = await choose(
-    "روز هفته؟",
+    "Which day of the week?",
     [0, 1, 2, 3, 4, 5, 6],
-    ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"],
+    ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   );
   if (base === "month-end") return { base, month, weekday };
 
   const occurrence = await choose(
-    "چندمین بار در ماه؟",
+    "Which occurrence in the month?",
     ["first", "second", "third", "fourth", "last"],
-    ["اولین", "دومین", "سومین", "چهارمین", "آخرین"],
+    ["First", "Second", "Third", "Fourth", "Last"],
   );
   return { base, month, weekday, occurrence };
 }
 
 async function addEvent() {
-  const calendar = await choose("تقویم مناسبت؟", CALENDARS, ["شمسی", "میلادی", "قمری"]);
-  const type = await choose("نوع تاریخ؟", ["fixed", "relative"], ["ثابت", "وابسته به قاعده"]);
+  const calendar = await choose("Which calendar?", CALENDARS, [
+    "Jalali (Solar Hijri)",
+    "Gregorian",
+    "Hijri (Islamic lunar)",
+  ]);
+  const type = await choose(
+    "Which date type?",
+    ["fixed", "relative"],
+    ["Fixed", "Relative (rule-based)"],
+  );
   let date;
   let destination;
   let idPrefix;
 
   if (type === "fixed") {
-    const value = await ask("تاریخ مناسبت (MM-DD)؟", (answer) => {
+    const value = await ask("Event date (MM-DD)?", (answer) => {
       if (!/^\d{2}-\d{2}$/.test(answer)) return false;
       const [month, day] = answer.split("-").map(Number);
       return day >= 1 && day <= MAX_DAYS[calendar][month - 1];
@@ -91,10 +99,12 @@ async function addEvent() {
     idPrefix = `${calendar}-relative`;
   }
 
-  const fa = await ask("نام مناسبت به فارسی؟", Boolean, (value) => value);
-  const en = await ask("نام مناسبت به انگلیسی؟", Boolean, (value) => value);
-  const category = await choose("دستهٔ مناسبت؟", [...VALID_CATEGORIES]);
-  const holiday = await ask("در ایران تعطیل رسمی است؟ (y/n)", (value) => /^[yn]$/i.test(value));
+  const fa = await ask("Event name in Persian?", Boolean, (value) => value);
+  const en = await ask("Event name in English?", Boolean, (value) => value);
+  const category = await choose("Which category?", [...VALID_CATEGORIES]);
+  const holiday = await ask("Is this an official holiday in Iran? (y/n)", (value) =>
+    /^[yn]$/i.test(value),
+  );
 
   const file = new URL(`../data/${destination}`, import.meta.url);
   const source = readFileSync(file, "utf8");
@@ -120,7 +130,7 @@ async function addEvent() {
     throw new Error(`Cannot append an event to data/${destination}`);
   }
   appendFileSync(file, updated);
-  console.log(`مناسبت در data/${destination} ثبت شد (${id}).`);
+  console.log(`Event saved to data/${destination} (${id}).`);
 }
 
 try {
