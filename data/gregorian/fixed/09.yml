@@ -33,6 +33,30 @@ events:
     categories: [international, united_nations]
     isHolidayInIran: false
 
+  - id: gregorian-09-07-99b29236
+    type: fixed
+    month: 9
+    day: 7
+    title:
+      fa: روز جهانی همکاری پلیس
+      en: International Day of Police Cooperation
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-09-07-84fb42fe
+    type: fixed
+    month: 9
+    day: 7
+    title:
+      fa: روز جهانی آگاهی از دیستروفی عضلانی دوشن
+      en: World Duchenne Awareness Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-09-08-1xr7hjt
     type: fixed
     month: 9
@@ -56,6 +80,18 @@ events:
     categories:
       - international
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-09-10-81a94945
+    type: fixed
+    month: 9
+    day: 10
+    title:
+      fa: روز جهانی پیشگیری از خودکشی
+      en: World Suicide Prevention Day
+    categories:
+      - international
+      - world_health_organization
     isHolidayInIran: false
 
   - id: gregorian-09-12-ipcdyq
@@ -119,6 +155,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-09-16-156d4b6a
+    type: fixed
+    month: 9
+    day: 16
+    title:
+      fa: روز جهانی قلب‌شناسی مداخله‌ای
+      en: International Day for Interventional Cardiology
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-09-17-k7br4q
     type: fixed
     month: 9
@@ -129,6 +177,18 @@ events:
     categories:
       - international
       - world_health_organization
+    isHolidayInIran: false
+
+  - id: gregorian-09-18-e1d92223
+    type: fixed
+    month: 9
+    day: 18
+    title:
+      fa: روز جهانی دستمزد برابر
+      en: International Equal Pay Day
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-09-20-k3t2y1k
@@ -168,6 +228,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-09-23-a332b6f0
+    type: fixed
+    month: 9
+    day: 23
+    title:
+      fa: روز جهانی زبان‌های اشاره
+      en: International Day of Sign Languages
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-09-26-1lwpc6m
     type: fixed
     month: 9
@@ -178,6 +250,17 @@ events:
     categories:
       - international
       - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-09-26-ebdeb5d4
+    type: fixed
+    month: 9
+    day: 26
+    title:
+      fa: روز جهانی پیشگیری از بارداری
+      en: World Contraception Day
+    categories:
+      - international
     isHolidayInIran: false
 
   - id: gregorian-09-27-1d9nz9a

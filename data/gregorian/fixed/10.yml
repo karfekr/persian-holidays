@@ -35,6 +35,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-10-04-67fa3a55
+    type: fixed
+    month: 10
+    day: 4
+    title:
+      fa: هفتهٔ جهانی فضا
+      en: World Space Week
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-10-05-1ho5zxt
     type: fixed
     month: 10
@@ -58,6 +70,18 @@ events:
     categories:
       - international
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-10-07-dd520235
+    type: fixed
+    month: 10
+    day: 7
+    title:
+      fa: روز جهانی پنبه
+      en: World Cotton Day
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-10-09-joe8gc
@@ -159,6 +183,17 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-10-20-e688174c
+    type: fixed
+    month: 10
+    day: 20
+    title:
+      fa: روز جهانی کنترل‌کنندگان ترافیک هوایی
+      en: International Day of the Air Traffic Controller
+    categories:
+      - international
+    isHolidayInIran: false
+
   - id: gregorian-10-23-yiiqn6
     type: fixed
     month: 10
@@ -190,6 +225,30 @@ events:
     title:
       fa: روز جهانی اطلاعات توسعه
       en: World Development Information Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-10-24-e7e746fa
+    type: fixed
+    month: 10
+    day: 24
+    title:
+      fa: هفتهٔ خلع سلاح
+      en: Disarmament Week
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-10-24-3b468a69
+    type: fixed
+    month: 10
+    day: 24
+    title:
+      fa: هفتهٔ جهانی سواد رسانه‌ای و اطلاعاتی
+      en: Global Media and Information Literacy Week
     categories:
       - international
       - united_nations

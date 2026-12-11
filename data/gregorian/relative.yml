@@ -76,3 +76,78 @@ events:
       en: World Maritime Day
     categories: [international, united_nations]
     isHolidayInIran: false
+
+  - id: gregorian-leprosy-day
+    type: relative
+    rule:
+      base: nth-weekday-of-month
+      month: 1
+      weekday: 0
+      occurrence: last
+    title:
+      fa: روز جهانی جذام
+      en: World Leprosy Day
+    categories:
+      - international
+      - world_health_organization
+    isHolidayInIran: false
+
+  - id: gregorian-girls-in-ict-day
+    type: relative
+    rule:
+      base: nth-weekday-of-month
+      month: 4
+      weekday: 4
+      occurrence: fourth
+    title:
+      fa: روز جهانی دختران در فناوری اطلاعات و ارتباطات
+      en: International Girls in ICT Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-cooperatives-day
+    type: relative
+    rule:
+      base: nth-weekday-of-month
+      month: 7
+      weekday: 6
+      occurrence: first
+    title:
+      fa: روز جهانی تعاونی‌ها
+      en: International Day of Cooperatives
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-habitat-day
+    type: relative
+    rule:
+      base: nth-weekday-of-month
+      month: 10
+      weekday: 1
+      occurrence: first
+    title:
+      fa: روز جهانی اسکان بشر
+      en: World Habitat Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-road-traffic-victims-day
+    type: relative
+    rule:
+      base: nth-weekday-of-month
+      month: 11
+      weekday: 0
+      occurrence: third
+    title:
+      fa: روز جهانی یادبود قربانیان سوانح جاده‌ای
+      en: World Day of Remembrance for Road Traffic Victims
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
