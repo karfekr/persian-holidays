@@ -10,6 +10,7 @@ import type {
 } from "src/types";
 
 import { resolveAdapter } from "./adapter";
+import { isDateRange } from "./dateRange";
 import { resolveRule } from "./ruleResolver";
 
 type MonthDayPoint = DatePoint;
@@ -113,16 +114,9 @@ export function matchRange(
 ): EventType[] {
   const results: EventType[] = [];
   const seen = new Set<string>();
-
-  const add = (event: RawEvent, date: { month: number; day: number }): void => {
-    if (!seen.has(event.id)) {
-      seen.add(event.id);
-      results.push(toEvent(event, calendar, trueHolidays, date));
-    }
-  };
-
   for (const event of rawEvents) {
-    if (!matchesCategory(event, categories)) continue;
+    if (seen.has(event.id) || !matchesCategory(event, categories)) continue;
+    const previousCount = results.length;
 
     if (event.type === "fixed") {
       if (
@@ -130,7 +124,9 @@ export function matchRange(
         event.day != null &&
         inRange(event.month, event.day, startMonth, startDay, endMonth, endDay)
       ) {
-        add(event, { month: event.month, day: event.day });
+        results.push(
+          toEvent(event, calendar, trueHolidays, { month: event.month, day: event.day }),
+        );
       }
     } else if (event.type === "relative") {
       if (event.rule == null) continue;
@@ -144,13 +140,15 @@ export function matchRange(
 
       const resolved: MonthDayPoint[] = resolveRule(event.rule, ctx);
 
+      const spansDates = isDateRange(event.rule);
       for (const pt of resolved) {
         if (inRange(pt.month, pt.day, startMonth, startDay, endMonth, endDay)) {
-          add(event, { month: pt.month, day: pt.day });
-          break;
+          results.push(toEvent(event, calendar, trueHolidays, pt));
+          if (!spansDates) break;
         }
       }
     }
+    if (results.length > previousCount) seen.add(event.id);
   }
 
   return results;

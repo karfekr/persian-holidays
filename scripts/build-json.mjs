@@ -15,7 +15,7 @@ const CHECK_ONLY = process.argv.includes("--check");
 const VALID_TYPES = new Set(["fixed", "relative"]);
 const ID_RE = /^(jalali|gregorian|hijri)-(\d{2})-(\d{2})-([A-Za-z0-9]+)$/;
 
-function validateEvent(event, ctx) {
+function validateEvent(event, calendar, ctx) {
   if (!event || typeof event !== "object") throw new Error(`${ctx} Event must be an object`);
   if (!event.id) throw new Error(`${ctx} Missing "id"`);
   if (!event.type) throw new Error(`${ctx} Missing "type"`);
@@ -39,6 +39,32 @@ function validateEvent(event, ctx) {
   }
   if (event.type === "relative") {
     if (!event.rule?.base) throw new Error(`${ctx} Relative event must have rule.base`);
+    const { base, month, day, durationDays, offsetDays, weekday, occurrence } = event.rule;
+    if (base === "fixed-date" || durationDays !== undefined) {
+      if (!Number.isInteger(durationDays) || durationDays < 1 || durationDays > 366)
+        throw new Error(`${ctx} Date range requires durationDays between 1 and 366`);
+      if (
+        offsetDays !== undefined &&
+        (!Number.isInteger(offsetDays) || offsetDays < 0 || offsetDays > 366)
+      )
+        throw new Error(`${ctx} Date range requires offsetDays between 0 and 366`);
+      if (!Number.isInteger(month) || month < 1 || month > 12)
+        throw new Error(`${ctx} Date range requires month between 1 and 12`);
+      if (base === "fixed-date") {
+        if (!Number.isInteger(day) || day < 1 || day > MAX_DAYS[calendar][month - 1])
+          throw new Error(`${ctx} Date range has an invalid starting day`);
+      } else if (base === "nth-weekday-of-month") {
+        if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6)
+          throw new Error(`${ctx} Date range requires weekday between 0 and 6`);
+        if (
+          occurrence !== undefined &&
+          !["first", "second", "third", "fourth", "last"].includes(occurrence)
+        )
+          throw new Error(`${ctx} Invalid date range occurrence`);
+      } else {
+        throw new Error(`${ctx} Rule "${base}" does not support a date range`);
+      }
+    }
   }
 }
 
@@ -144,7 +170,7 @@ for (const calendar of CALENDARS) {
       }
 
       try {
-        validateEvent(event, ctx);
+        validateEvent(event, calendar, ctx);
         validateIdConsistency(event, calendar, fileMonth, ctx);
         validated.push(compact(event));
       } catch (e) {

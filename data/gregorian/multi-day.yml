@@ -1,0 +1,168 @@
+events:
+  - id: gregorian-02-01-95cc06ce
+    type: relative
+    rule:
+      base: fixed-date
+      month: 2
+      day: 1
+      durationDays: 7
+    title:
+      fa: هفتهٔ جهانی همبستگی بین ادیان
+      en: World Interfaith Harmony Week
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-03-21-7cb1c02b
+    type: relative
+    rule:
+      base: fixed-date
+      month: 3
+      day: 21
+      durationDays: 7
+    title:
+      fa: هفتهٔ همبستگی با مردمان مبارز علیه نژادپرستی و تبعیض نژادی
+      en: Week of Solidarity with the Peoples Struggling against Racism and Racial Discrimination
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-04-24-b5f65745
+    type: relative
+    rule:
+      base: fixed-date
+      month: 4
+      day: 24
+      durationDays: 7
+    title:
+      fa: هفتهٔ جهانی ایمن‌سازی
+      en: World Immunization Week
+    categories:
+      - international
+      - united_nations
+      - world_health_organization
+    isHolidayInIran: false
+
+  - id: gregorian-05-25-801b42a1
+    type: relative
+    rule:
+      base: fixed-date
+      month: 5
+      day: 25
+      durationDays: 7
+    title:
+      fa: هفتهٔ همبستگی با مردمان سرزمین‌های فاقد خودگردانی
+      en: Week of Solidarity with the Peoples of Non-Self-Governing Territories
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-08-01-41ecf0e3
+    type: relative
+    rule:
+      base: fixed-date
+      month: 8
+      day: 1
+      durationDays: 7
+    title:
+      fa: هفتهٔ جهانی تغذیه با شیر مادر
+      en: World Breastfeeding Week
+    categories:
+      - international
+      - united_nations
+      - world_health_organization
+    isHolidayInIran: false
+
+  - id: gregorian-10-04-67fa3a55
+    type: relative
+    rule:
+      base: fixed-date
+      month: 10
+      day: 4
+      durationDays: 7
+    title:
+      fa: هفتهٔ جهانی فضا
+      en: World Space Week
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-10-24-e7e746fa
+    type: relative
+    rule:
+      base: fixed-date
+      month: 10
+      day: 24
+      durationDays: 7
+    title:
+      fa: هفتهٔ خلع سلاح
+      en: Disarmament Week
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-10-24-3b468a69
+    type: relative
+    rule:
+      base: fixed-date
+      month: 10
+      day: 24
+      durationDays: 8
+    title:
+      fa: هفتهٔ جهانی سواد رسانه‌ای و اطلاعاتی
+      en: Global Media and Information Literacy Week
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-11-09-a717f65b
+    type: relative
+    rule:
+      base: fixed-date
+      month: 11
+      day: 9
+      durationDays: 7
+    title:
+      fa: هفتهٔ جهانی علم و صلح
+      en: International Week of Science and Peace
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-11-18-bca48a79
+    type: relative
+    rule:
+      base: fixed-date
+      month: 11
+      day: 18
+      durationDays: 7
+    title:
+      fa: هفتهٔ جهانی آگاهی از مقاومت ضدمیکروبی
+      en: World Antimicrobial Resistance Awareness Week
+    categories:
+      - international
+      - united_nations
+      - world_health_organization
+    isHolidayInIran: false
+
+  - id: gregorian-11-25-e059d9c8
+    type: relative
+    rule:
+      base: fixed-date
+      month: 11
+      day: 25
+      durationDays: 16
+    title:
+      fa: ۱۶ روز کنشگری علیه خشونت مبتنی بر جنسیت
+      en: 16 Days of Activism against Gender-Based Violence
+    categories:
+      - international
+      - world_health_organization
+    isHolidayInIran: false

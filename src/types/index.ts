@@ -49,9 +49,17 @@ export type EventType = {
 };
 
 export type RelativeRule = {
-  base: "nth-weekday-of-month" | "computus" | "day-candidates" | "month-weekday" | "month-end";
+  base:
+    | "fixed-date"
+    | "nth-weekday-of-month"
+    | "computus"
+    | "day-candidates"
+    | "month-weekday"
+    | "month-end";
 
   month?: number;
+  day?: number;
+  durationDays?: number;
   weekday?: number;
   occurrence?: "first" | "second" | "third" | "fourth" | "last";
 
@@ -109,11 +117,14 @@ export type QueryOptions = {
 export type RuleResolver = (rule: RelativeRule, ctx: ResolverContext) => DatePoint[];
 
 export type EventRule =
+  | { base: "fixed-date"; month: number; day: number; durationDays: number; offsetDays?: number }
   | {
       base: "nth-weekday-of-month";
       month: number;
       weekday: number;
       occurrence: "first" | "second" | "third" | "fourth" | "last";
+      durationDays?: number;
+      offsetDays?: number;
     }
   | {
       base: "computus";

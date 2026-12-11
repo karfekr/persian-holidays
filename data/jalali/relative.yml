@@ -13,3 +13,16 @@ events:
       en: Chaharshanbe Suri(Fire Wednesday)
     categories: [government]
     isHolidayInIran: false
+
+  - id: jalali-06-31-12qjn9q
+    type: relative
+    rule:
+      base: fixed-date
+      month: 6
+      day: 31
+      durationDays: 7
+    title:
+      fa: هفته‌ی دفاع مقدس
+      en: Sacred Defense Week
+    categories: [government, historical]
+    isHolidayInIran: false
