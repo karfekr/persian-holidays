@@ -72,6 +72,7 @@
   ],
   "sideEffects": false,
   "scripts": {
+    "add:event": "node scripts/add-event.mjs",
     "build:json": "node scripts/build-json.mjs",
     "build": "pnpm run build:json && tsdown",
     "test": "vitest",

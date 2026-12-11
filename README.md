@@ -216,6 +216,8 @@ setAdapter({
 
 ## 🤝 Contribution & Support
 
+Run `pnpm run add:event` to add an event. Select the calendar and enter a fixed date as `MM-DD` or choose a relative date rule. Enter both titles, select a category by number, and answer `y` or `n` for official holiday status in Iran. The script saves the event in the corresponding YAML file under `data/`.
+
 You can support its continued development by:
 
 - Contributing to the project
