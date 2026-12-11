@@ -3,6 +3,7 @@ import { basename, dirname, extname, join, relative, resolve, sep } from "node:p
 import { fileURLToPath } from "node:url";
 import { globSync } from "glob";
 import { load as parseYaml } from "js-yaml";
+import { CALENDARS, MAX_DAYS, VALID_CATEGORIES } from "./event-schema.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -11,31 +12,10 @@ const OUT_DIR = resolve(ROOT, "src", "data");
 
 const CHECK_ONLY = process.argv.includes("--check");
 
-const CALENDARS = ["jalali", "gregorian", "hijri"];
-
 const VALID_TYPES = new Set(["fixed", "relative"]);
-const VALID_CATEGORIES = new Set([
-  "government",
-  "religious",
-  "shia",
-  "sunni",
-  "ancient",
-  "international",
-  "historical",
-  "united_nations",
-  "world_health_organization",
-  "unesco",
-]);
-
 const ID_RE = /^(jalali|gregorian|hijri)-(\d{2})-(\d{2})-([A-Za-z0-9]+)$/;
 
-const MAX_DAYS = {
-  jalali: [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30],
-  hijri: Array(12).fill(30),
-  gregorian: [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
-};
-
-function validateEvent(event, calendar, ctx) {
+function validateEvent(event, ctx) {
   if (!event || typeof event !== "object") throw new Error(`${ctx} Event must be an object`);
   if (!event.id) throw new Error(`${ctx} Missing "id"`);
   if (!event.type) throw new Error(`${ctx} Missing "type"`);
@@ -164,7 +144,7 @@ for (const calendar of CALENDARS) {
       }
 
       try {
-        validateEvent(event, calendar, ctx);
+        validateEvent(event, ctx);
         validateIdConsistency(event, calendar, fileMonth, ctx);
         validated.push(compact(event));
       } catch (e) {
