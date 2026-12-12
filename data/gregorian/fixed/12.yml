@@ -62,6 +62,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-12-04-98934668
+    type: fixed
+    month: 12
+    day: 4
+    title:
+      fa: روز جهانی بانک‌ها
+      en: International Day of Banks
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-12-05-mr9t2l
     type: fixed
     month: 12
@@ -159,6 +171,19 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-12-12-b02f885d
+    type: fixed
+    month: 12
+    day: 12
+    title:
+      fa: روز جهانی پوشش همگانی سلامت
+      en: International Universal Health Coverage Day
+    categories:
+      - international
+      - united_nations
+      - world_health_organization
+    isHolidayInIran: false
+
   - id: gregorian-12-14-iq2m7jq
     type: fixed
     month: 12
@@ -240,6 +265,18 @@ events:
     title:
       fa: روز جهانی مدیتیشن
       en: World Meditation Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-12-21-1b63bbf7
+    type: fixed
+    month: 12
+    day: 21
+    title:
+      fa: روز جهانی بسکتبال
+      en: World Basketball Day
     categories:
       - international
       - united_nations

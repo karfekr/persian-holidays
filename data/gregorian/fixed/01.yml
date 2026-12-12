@@ -1,4 +1,16 @@
 events:
+  - id: gregorian-01-04-93890772
+    type: fixed
+    month: 1
+    day: 4
+    title:
+      fa: روز جهانی خط بریل
+      en: World Braille Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-01-14-p3x7m
     type: fixed
     month: 1
@@ -45,6 +57,18 @@ events:
     categories:
       - international
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-01-26-83f488fc
+    type: fixed
+    month: 1
+    day: 26
+    title:
+      fa: روز جهانی انرژی پاک
+      en: International Day of Clean Energy
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-01-27-ogldp4

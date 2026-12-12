@@ -60,6 +60,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-10-07-dd520235
+    type: fixed
+    month: 10
+    day: 7
+    title:
+      fa: روز جهانی پنبه
+      en: World Cotton Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-10-09-joe8gc
     type: fixed
     month: 10
@@ -157,6 +169,17 @@ events:
       - international
       - united_nations
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-10-20-e688174c
+    type: fixed
+    month: 10
+    day: 20
+    title:
+      fa: روز جهانی کنترل‌کنندگان ترافیک هوایی
+      en: International Day of the Air Traffic Controller
+    categories:
+      - international
     isHolidayInIran: false
 
   - id: gregorian-10-23-yiiqn6

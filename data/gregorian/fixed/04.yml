@@ -207,6 +207,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-04-24-9cf18e63
+    type: fixed
+    month: 4
+    day: 24
+    title:
+      fa: روز جهانی چندجانبه‌گرایی و دیپلماسی برای صلح
+      en: International Day of Multilateralism and Diplomacy for Peace
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-04-25-17cxs22
     type: fixed
     month: 4
@@ -230,6 +242,18 @@ events:
     categories:
       - international
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-04-25-083f0394
+    type: fixed
+    month: 4
+    day: 25
+    title:
+      fa: روز جهانی نمایندگان
+      en: International Delegate’s Day
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-04-26-165xu8j
@@ -256,6 +280,17 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-04-26-70e88ccd
+    type: fixed
+    month: 4
+    day: 26
+    title:
+      fa: روز جهانی خلبانان
+      en: World Pilots’ Day
+    categories:
+      - international
+    isHolidayInIran: false
+
   - id: gregorian-04-28-2n44s1
     type: fixed
     month: 4
@@ -275,6 +310,18 @@ events:
     title:
       fa: روز یادبود تمام قربانیان جنگ شیمیایی
       en: Day of Remembrance for all Victims of Chemical Warfare
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-04-29-1a79c52e
+    type: fixed
+    month: 4
+    day: 29
+    title:
+      fa: روز جهانی یادبود قربانیان زمین‌لرزه
+      en: International Day in Memory of the Victims of Earthquakes
     categories:
       - international
       - united_nations

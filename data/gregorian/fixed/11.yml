@@ -183,6 +183,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-11-18-3a8c01ab
+    type: fixed
+    month: 11
+    day: 18
+    title:
+      fa: روز جهانی پیشگیری و بهبودی از بهره‌کشی، آزار و خشونت جنسی علیه کودکان
+      en: World Day for the Prevention of and Healing from Child Sexual Exploitation, Abuse and Violence
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-11-19-srnn94
     type: fixed
     month: 11
@@ -278,6 +290,18 @@ events:
     categories:
       - international
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-11-26-cd7de406
+    type: fixed
+    month: 11
+    day: 26
+    title:
+      fa: روز جهانی حمل‌ونقل پایدار
+      en: World Sustainable Transport Day
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-11-27-hqienv

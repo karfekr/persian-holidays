@@ -60,6 +60,29 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-05-05-4c4e6973
+    type: fixed
+    month: 5
+    day: 5
+    title:
+      fa: روز جهانی بهداشت دست
+      en: World Hand Hygiene Day
+    categories:
+      - international
+      - world_health_organization
+    isHolidayInIran: false
+
+  - id: gregorian-05-05-25a6c2ee
+    type: fixed
+    month: 5
+    day: 5
+    title:
+      fa: روز جهانی ماما
+      en: International Day of the Midwife
+    categories:
+      - international
+    isHolidayInIran: false
+
   - id: gregorian-05-10-enpas2
     type: fixed
     month: 5
@@ -67,6 +90,30 @@ events:
     title:
       fa: روز جهانی پرندگان مهاجر
       en: World Migratory Bird Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-05-10-18e65413
+    type: fixed
+    month: 5
+    day: 10
+    title:
+      fa: روز جهانی درخت آرگان
+      en: International Day of Argania
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-05-12-006766f0
+    type: fixed
+    month: 5
+    day: 12
+    title:
+      fa: روز جهانی سلامت گیاهان
+      en: International Day of Plant Health
     categories:
       - international
       - united_nations
@@ -82,6 +129,17 @@ events:
     categories:
       - international
       - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-05-15-42f1460c
+    type: fixed
+    month: 5
+    day: 15
+    title:
+      fa: روز جهانی خدمات اطلاعات هوانوردی
+      en: World Aeronautical Information Services Day
+    categories:
+      - international
     isHolidayInIran: false
 
   - id: gregorian-05-16-s4p8k
@@ -144,6 +202,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-05-20-3baba613
+    type: fixed
+    month: 5
+    day: 20
+    title:
+      fa: روز جهانی زنبور عسل
+      en: World Bee Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-05-21-1uumq5o
     type: fixed
     month: 5
@@ -155,6 +225,18 @@ events:
       - international
       - united_nations
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-05-21-1e383c7a
+    type: fixed
+    month: 5
+    day: 21
+    title:
+      fa: روز جهانی چای
+      en: International Tea Day
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-05-22-u67c5z
@@ -206,6 +288,17 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-05-28-fa545bda
+    type: fixed
+    month: 5
+    day: 28
+    title:
+      fa: روز بهداشت قاعدگی
+      en: Menstrual Hygiene Day
+    categories:
+      - international
+    isHolidayInIran: false
+
   - id: gregorian-05-29-lfp505
     type: fixed
     month: 5
@@ -213,6 +306,18 @@ events:
     title:
       fa: روز جهانی صلح‌بانان سازمان ملل
       en: International Day of UN Peacekeepers
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-05-30-7546f92b
+    type: fixed
+    month: 5
+    day: 30
+    title:
+      fa: روز جهانی سیب‌زمینی
+      en: International Day of Potato
     categories:
       - international
       - united_nations
@@ -229,4 +334,15 @@ events:
       - international
       - united_nations
       - world_health_organization
+    isHolidayInIran: false
+
+  - id: gregorian-05-31-20aef110
+    type: fixed
+    month: 5
+    day: 31
+    title:
+      fa: روز جهانی مهمانداران پرواز
+      en: International Flight Attendant Day
+    categories:
+      - international
     isHolidayInIran: false

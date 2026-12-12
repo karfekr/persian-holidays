@@ -24,6 +24,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-08-11-72a39fe0
+    type: fixed
+    month: 8
+    day: 11
+    title:
+      fa: روز جهانی ساز استیل‌پن
+      en: World Steelpan Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-08-12-9xnnbv
     type: fixed
     month: 8
@@ -70,6 +82,30 @@ events:
     categories:
       - international
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-08-21-4c66bb38
+    type: fixed
+    month: 8
+    day: 21
+    title:
+      fa: روز جهانی یادبود و بزرگداشت قربانیان تروریسم
+      en: International Day of Remembrance and Tribute to the Victims of Terrorism
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-08-22-c349bded
+    type: fixed
+    month: 8
+    day: 22
+    title:
+      fa: روز جهانی یادبود قربانیان خشونت بر پایهٔ دین یا باور
+      en: International Day Commemorating the Victims of Acts of Violence Based on Religion or Belief
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-08-27-qjwi25
@@ -128,6 +164,18 @@ events:
     title:
       fa: روز جهانی هوش مصنوعی امن، مقاوم و قابل اعتماد
       en: International Day of Safe, Secure and Trustworthy Artificial Intelligence
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-08-31-a912dc8d
+    type: fixed
+    month: 8
+    day: 31
+    title:
+      fa: روز جهانی آفریقایی‌تباران
+      en: International Day for People of African Descent
     categories:
       - international
       - united_nations

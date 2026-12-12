@@ -11,6 +11,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-03-01-6112ab29
+    type: fixed
+    month: 3
+    day: 1
+    title:
+      fa: روز جهانی علف‌های دریایی
+      en: World Seagrass Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-03-03-116x85s
     type: fixed
     month: 3
@@ -23,6 +35,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-03-03-e6ee92cc
+    type: fixed
+    month: 3
+    day: 3
+    title:
+      fa: روز جهانی شنوایی
+      en: World Hearing Day
+    categories:
+      - international
+      - world_health_organization
+    isHolidayInIran: false
+
   - id: gregorian-03-04-v8k2m
     type: fixed
     month: 3
@@ -33,6 +57,18 @@ events:
     categories:
       - international
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-03-05-bf12ad06
+    type: fixed
+    month: 3
+    day: 5
+    title:
+      fa: روز جهانی آگاهی از خلع سلاح و منع اشاعه
+      en: International Day for Disarmament and Non-Proliferation Awareness
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-03-08-1rmfzx2
@@ -48,6 +84,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-03-10-31626f08
+    type: fixed
+    month: 3
+    day: 10
+    title:
+      fa: روز جهانی زنان قاضی
+      en: International Day of Women Judges
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-03-14-k3r7b
     type: fixed
     month: 3
@@ -58,6 +106,18 @@ events:
     categories:
       - international
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-03-15-7ac3e2e9
+    type: fixed
+    month: 3
+    day: 15
+    title:
+      fa: روز جهانی مبارزه با اسلام‌هراسی
+      en: International Day to Combat Islamophobia
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-03-19-t6m8q
@@ -94,6 +154,18 @@ events:
     categories:
       - international
       - united_nations
+      - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-03-20-f8a22e26
+    type: fixed
+    month: 3
+    day: 20
+    title:
+      fa: روز جهانی فرانکوفونی
+      en: International Francophonie Day
+    categories:
+      - international
       - unesco
     isHolidayInIran: false
 
@@ -243,6 +315,18 @@ events:
     title:
       fa: روز جهانی همبستگی با کارکنان بازداشت‌شده و ناپدیدشده
       en: International Day of Solidarity with Detained and Missing Staff Members
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-03-30-c532e95a
+    type: fixed
+    month: 3
+    day: 30
+    title:
+      fa: روز جهانی پسماند صفر
+      en: International Day of Zero Waste
     categories:
       - international
       - united_nations

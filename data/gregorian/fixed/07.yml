@@ -71,6 +71,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-07-12-3086c703
+    type: fixed
+    month: 7
+    day: 12
+    title:
+      fa: روز جهانی مقابله با طوفان‌های شن و گردوغبار
+      en: International Day of Combating Sand and Dust Storms
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-07-15-oao0gy
     type: fixed
     month: 7
@@ -94,6 +106,30 @@ events:
       - international
       - united_nations
       - unesco
+    isHolidayInIran: false
+
+  - id: gregorian-07-20-c8d85d27
+    type: fixed
+    month: 7
+    day: 20
+    title:
+      fa: روز جهانی شطرنج
+      en: World Chess Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-07-20-eea428c8
+    type: fixed
+    month: 7
+    day: 20
+    title:
+      fa: روز جهانی ماه
+      en: International Moon Day
+    categories:
+      - international
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-07-25-i5mv8d

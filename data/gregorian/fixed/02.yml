@@ -1,4 +1,16 @@
 events:
+  - id: gregorian-02-02-e6f02f9c
+    type: fixed
+    month: 2
+    day: 2
+    title:
+      fa: روز جهانی تالاب‌ها
+      en: World Wetlands Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-02-04-ng0ygz
     type: fixed
     month: 2
@@ -11,6 +23,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-02-04-0eb70eb7
+    type: fixed
+    month: 2
+    day: 4
+    title:
+      fa: روز جهانی برادری انسانی
+      en: International Day of Human Fraternity
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-02-06-13t848v
     type: fixed
     month: 2
@@ -18,6 +42,30 @@ events:
     title:
       fa: روز جهانی مقابله با ختنه زنان
       en: International Day of Zero Tolerance to Female Genital Mutilation
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-02-10-2f09558a
+    type: fixed
+    month: 2
+    day: 10
+    title:
+      fa: روز جهانی حبوبات
+      en: World Pulses Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-02-10-746fd57a
+    type: fixed
+    month: 2
+    day: 10
+    title:
+      fa: روز جهانی پلنگ عربی
+      en: International Day of the Arabian Leopard
     categories:
       - international
       - united_nations
@@ -36,6 +84,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-02-12-c0c3ad63
+    type: fixed
+    month: 2
+    day: 12
+    title:
+      fa: روز جهانی پیشگیری از افراط‌گرایی خشونت‌آمیز منجر به تروریسم
+      en: International Day for the Prevention of Violent Extremism as and when Conducive to Terrorism
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-02-13-v612mf
     type: fixed
     month: 2
@@ -49,6 +109,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-02-17-4f60c6c1
+    type: fixed
+    month: 2
+    day: 17
+    title:
+      fa: روز جهانی تاب‌آوری گردشگری
+      en: Global Tourism Resilience Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-02-20-11iu8pq
     type: fixed
     month: 2
@@ -59,6 +131,17 @@ events:
     categories:
       - international
       - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-02-20-327aab7a
+    type: fixed
+    month: 2
+    day: 20
+    title:
+      fa: روز یادبود قربانیان سوانح هوایی
+      en: Air Crash Victims Day
+    categories:
+      - international
     isHolidayInIran: false
 
   - id: gregorian-02-21-w7z80s

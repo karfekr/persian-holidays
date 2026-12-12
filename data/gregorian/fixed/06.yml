@@ -11,6 +11,29 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-06-01-550240f3
+    type: fixed
+    month: 6
+    day: 1
+    title:
+      fa: روز جهانی شیر
+      en: World Milk Day
+    categories:
+      - international
+    isHolidayInIran: false
+
+  - id: gregorian-06-03-9791df4c
+    type: fixed
+    month: 6
+    day: 3
+    title:
+      fa: روز جهانی دوچرخه
+      en: World Bicycle Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-06-04-gq7i39
     type: fixed
     month: 6
@@ -36,6 +59,18 @@ events:
       - unesco
     isHolidayInIran: false
 
+  - id: gregorian-06-05-0a67d1ff
+    type: fixed
+    month: 6
+    day: 5
+    title:
+      fa: روز جهانی مبارزه با ماهیگیری غیرقانونی، گزارش‌نشده و بی‌ضابطه
+      en: International Day for the Fight against Illegal, Unreported and Unregulated Fishing
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-06-06-12qf3ws
     type: fixed
     month: 6
@@ -46,6 +81,19 @@ events:
     categories:
       - international
       - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-06-07-b7eaf71c
+    type: fixed
+    month: 6
+    day: 7
+    title:
+      fa: روز جهانی ایمنی مواد غذایی
+      en: World Food Safety Day
+    categories:
+      - international
+      - united_nations
+      - world_health_organization
     isHolidayInIran: false
 
   - id: gregorian-06-08-ll5hz7
@@ -219,6 +267,18 @@ events:
       - united_nations
     isHolidayInIran: false
 
+  - id: gregorian-06-21-ea3eab87
+    type: fixed
+    month: 6
+    day: 21
+    title:
+      fa: روز جهانی گرامیداشت انقلاب خورشیدی
+      en: International Day of the Celebration of the Solstice
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
   - id: gregorian-06-23-15ah4h1
     type: fixed
     month: 6
@@ -334,6 +394,18 @@ events:
     title:
       fa: روز جهانی سیارک
       en: International Asteroid Day
+    categories:
+      - international
+      - united_nations
+    isHolidayInIran: false
+
+  - id: gregorian-06-30-7ec2ff64
+    type: fixed
+    month: 6
+    day: 30
+    title:
+      fa: روز جهانی پارلمان‌گرایی
+      en: International Day of Parliamentarism
     categories:
       - international
       - united_nations
