@@ -416,15 +416,3 @@ events:
     categories:
       - historical
     isHolidayInIran: false
-
-  - id: jalali-06-31-12qjn9q
-    type: fixed
-    month: 6
-    day: 31
-    title:
-      fa: آغاز هفته‌ی دفاع مقدس
-      en: Beginning of Sacred Defense Week
-    categories:
-      - government
-      - historical
-    isHolidayInIran: false

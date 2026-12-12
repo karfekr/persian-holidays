@@ -1,6 +1,7 @@
 import type { DatePoint, RelativeRule, ResolverContext, RuleResolver } from "src/types";
 
 import { getAdapter } from "./adapter";
+import { isDateRange, resolveDateRange } from "./dateRange";
 
 function requireCtx(
   ruleName: string,
@@ -166,6 +167,20 @@ function ruleKey(rule: RelativeRule): string {
 }
 
 export function resolveRule(rule: RelativeRule, ctx: ResolverContext = {}): DatePoint[] {
+  if (isDateRange(rule)) {
+    const { base, month, day } = rule;
+    if (base === "fixed-date") {
+      requireRule(base, rule, "month", "day", "durationDays");
+      if (month !== undefined && day !== undefined) {
+        return resolveDateRange(rule, ctx, () => ({ month, day }));
+      }
+    }
+    if (base !== "nth-weekday-of-month") {
+      throw new Error(`Rule "${base}" does not support a date range.`);
+    }
+    return resolveDateRange(rule, ctx, (anchorCtx) => resolveNthWeekdayOfMonth(rule, anchorCtx)[0]);
+  }
+
   const fn = RULE_REGISTRY[rule.base];
 
   if (!fn) {

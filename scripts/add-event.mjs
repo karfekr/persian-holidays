@@ -34,11 +34,45 @@ async function choose(question, values, labels = values) {
   return values[Number(choice) - 1];
 }
 
+async function askFixedDate(calendar) {
+  return ask("Event date (MM-DD)?", (answer) => {
+    if (!/^\d{2}-\d{2}$/.test(answer)) return false;
+    const [month, day] = answer.split("-").map(Number);
+    return day >= 1 && day <= MAX_DAYS[calendar][month - 1];
+  });
+}
+
+async function askRange() {
+  const offsetDays = Number(
+    await ask(
+      "Days after the anchor (0–366)?",
+      (answer) => /^\d{1,3}$/.test(answer) && Number(answer) <= 366,
+    ),
+  );
+  const durationDays = Number(
+    await ask(
+      "Total days in the event (1–366, including the first day)?",
+      (answer) => /^\d{1,3}$/.test(answer) && Number(answer) >= 1 && Number(answer) <= 366,
+    ),
+  );
+  return { durationDays, offsetDays };
+}
+
 async function askRule(calendar) {
-  const bases = ["nth-weekday-of-month", "month-weekday", "month-end", "day-candidates"];
+  const bases = [
+    "nth-weekday-of-month",
+    "month-weekday",
+    "month-end",
+    "day-candidates",
+    "fixed-date",
+  ];
   if (calendar === "gregorian") bases.push("computus");
   const base = await choose("Which date rule?", bases);
   if (base === "computus") return { base };
+  if (base === "fixed-date") {
+    const [month, day] = (await askFixedDate(calendar)).split("-").map(Number);
+    return { base, month, day, ...(await askRange()) };
+  }
 
   const month = Number(
     await ask("Month number (1–12)?", (value) => /^(?:0?[1-9]|1[0-2])$/.test(value)),
@@ -65,6 +99,15 @@ async function askRule(calendar) {
     ["first", "second", "third", "fourth", "last"],
     ["First", "Second", "Third", "Fourth", "Last"],
   );
+  if (base === "nth-weekday-of-month") {
+    const span = await ask(
+      "Does the event span multiple days or start after the anchor? (y/n)",
+      (value) => /^[yn]$/i.test(value),
+    );
+    if (span.toLowerCase() === "y")
+      return { base, month, weekday, occurrence, ...(await askRange()) };
+  }
+
   return { base, month, weekday, occurrence };
 }
 
@@ -84,11 +127,7 @@ async function addEvent() {
   let idPrefix;
 
   if (type === "fixed") {
-    const value = await ask("Event date (MM-DD)?", (answer) => {
-      if (!/^\d{2}-\d{2}$/.test(answer)) return false;
-      const [month, day] = answer.split("-").map(Number);
-      return day >= 1 && day <= MAX_DAYS[calendar][month - 1];
-    });
+    const value = await askFixedDate(calendar);
     const [month, day] = value.split("-").map(Number);
     date = { month, day };
     destination = `${calendar}/fixed/${value.slice(0, 2)}.yml`;

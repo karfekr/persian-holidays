@@ -37,7 +37,7 @@ All calendar events are divided into two main types:
 
 > Dynamic events require a date conversion configuration via a one-time adapter setup.
 
-> If you only need fixed events, you can use this package without configuring an adapter.
+> Fixed events and fixed-anchor ranges on known calendar dates work without configuring an adapter.
 
 - When set to `false`, the `trueHolidays` option overrides `isHolidayInIran` to `false` on all
   returned events.
@@ -160,7 +160,7 @@ The package resolves the adapter using the following priority order:
 | ----------- | ---------------- | ------------------------------ |
 | 1 (highest) | Per-call adapter | `getEvents(..., { adapter })`  |
 | 2           | Global adapter   | `setAdapter(...)`              |
-| 3 (lowest)  | No adapter       | Only fixed events are returned |
+| 3 (lowest)  | No adapter       | Fixed events and date ranges with known dates |
 
 This means you can set a global adapter once and override it for specific calls when needed —
 without affecting the rest of your application.
@@ -217,6 +217,38 @@ setAdapter({
 ## 🤝 Contribution & Support
 
 Run `pnpm run add:event` to add an event. Select the calendar and enter a fixed date as `MM-DD` or choose a relative date rule. Enter both titles, select a category by number, and answer `y` or `n` for official holiday status in Iran. The script saves the event in the corresponding YAML file under `data/`.
+
+### Multi-day events
+
+Define the event once as `type: relative`. For a known start date, use `base: fixed-date` with
+`month`, `day`, and `durationDays`. The duration includes the first day. For example, a week
+starting February 1 uses this rule.
+
+```yaml
+rule:
+  base: fixed-date
+  month: 2
+  day: 1
+  durationDays: 7
+```
+
+For the seven days following the first Tuesday in May, use a weekday anchor with an offset.
+
+```yaml
+rule:
+  base: nth-weekday-of-month
+  month: 5
+  weekday: 2
+  occurrence: first
+  offsetDays: 1
+  durationDays: 7
+```
+
+The optional offset defaults to zero. Weekday anchors require a year and adapter. For a fixed
+anchor, pass a year when crossing a variable month, with an adapter for variable Jalali or Hijri
+months. Without that context, queries return the dates that are known before the variable boundary.
+Month and year queries return one row per covered date, with the same event ID on each row.
+
 
 You can support its continued development by:
 
