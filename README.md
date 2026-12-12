@@ -156,10 +156,10 @@ interface CalendarAdapter {
 
 The package resolves the adapter using the following priority order:
 
-| Priority    | Source           | How                            |
-| ----------- | ---------------- | ------------------------------ |
-| 1 (highest) | Per-call adapter | `getEvents(..., { adapter })`  |
-| 2           | Global adapter   | `setAdapter(...)`              |
+| Priority    | Source           | How                                           |
+| ----------- | ---------------- | --------------------------------------------- |
+| 1 (highest) | Per-call adapter | `getEvents(..., { adapter })`                 |
+| 2           | Global adapter   | `setAdapter(...)`                             |
 | 3 (lowest)  | No adapter       | Fixed events and date ranges with known dates |
 
 This means you can set a global adapter once and override it for specific calls when needed —
@@ -248,7 +248,6 @@ The optional offset defaults to zero. Weekday anchors require a year and adapter
 anchor, pass a year when crossing a variable month, with an adapter for variable Jalali or Hijri
 months. Without that context, queries return the dates that are known before the variable boundary.
 Month and year queries return one row per covered date, with the same event ID on each row.
-
 
 You can support its continued development by:
 
