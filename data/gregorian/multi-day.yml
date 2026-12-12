@@ -7,7 +7,7 @@ events:
       day: 1
       durationDays: 7
     title:
-      fa: هفتهٔ جهانی همبستگی بین ادیان
+      fa: هفته‌ی جهانی همبستگی بین ادیان
       en: World Interfaith Harmony Week
     categories:
       - international
@@ -22,7 +22,7 @@ events:
       day: 21
       durationDays: 7
     title:
-      fa: هفتهٔ همبستگی با مردمان مبارز علیه نژادپرستی و تبعیض نژادی
+      fa: هفته‌ی همبستگی با مردمان مبارز علیه نژادپرستی و تبعیض نژادی
       en: Week of Solidarity with the Peoples Struggling against Racism and Racial Discrimination
     categories:
       - international
@@ -37,7 +37,7 @@ events:
       day: 24
       durationDays: 7
     title:
-      fa: هفتهٔ جهانی ایمن‌سازی
+      fa: هفته‌ی جهانی ایمن‌سازی
       en: World Immunization Week
     categories:
       - international
@@ -53,7 +53,7 @@ events:
       day: 25
       durationDays: 7
     title:
-      fa: هفتهٔ همبستگی با مردمان سرزمین‌های فاقد خودگردانی
+      fa: هفته‌ی همبستگی با مردمان سرزمین‌های فاقد خودگردانی
       en: Week of Solidarity with the Peoples of Non-Self-Governing Territories
     categories:
       - international
@@ -68,7 +68,7 @@ events:
       day: 1
       durationDays: 7
     title:
-      fa: هفتهٔ جهانی تغذیه با شیر مادر
+      fa: هفته‌ی جهانی تغذیه با شیر مادر
       en: World Breastfeeding Week
     categories:
       - international
@@ -84,7 +84,7 @@ events:
       day: 4
       durationDays: 7
     title:
-      fa: هفتهٔ جهانی فضا
+      fa: هفته‌ی جهانی فضا
       en: World Space Week
     categories:
       - international
@@ -99,7 +99,7 @@ events:
       day: 24
       durationDays: 7
     title:
-      fa: هفتهٔ خلع سلاح
+      fa: هفته‌ی خلع سلاح
       en: Disarmament Week
     categories:
       - international
@@ -114,7 +114,7 @@ events:
       day: 24
       durationDays: 8
     title:
-      fa: هفتهٔ جهانی سواد رسانه‌ای و اطلاعاتی
+      fa: هفته‌ی جهانی سواد رسانه‌ای و اطلاعاتی
       en: Global Media and Information Literacy Week
     categories:
       - international
@@ -129,7 +129,7 @@ events:
       day: 9
       durationDays: 7
     title:
-      fa: هفتهٔ جهانی علم و صلح
+      fa: هفته‌ی جهانی علم و صلح
       en: International Week of Science and Peace
     categories:
       - international
@@ -144,7 +144,7 @@ events:
       day: 18
       durationDays: 7
     title:
-      fa: هفتهٔ جهانی آگاهی از مقاومت ضدمیکروبی
+      fa: هفته‌ی جهانی آگاهی از مقاومت ضدمیکروبی
       en: World Antimicrobial Resistance Awareness Week
     categories:
       - international
