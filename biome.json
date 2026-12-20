@@ -1,6 +1,10 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
-  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
     "includes": ["**", "!!src/data"]
   },
@@ -13,30 +17,15 @@
   },
   "linter": {
     "rules": {
-      "complexity": { "noArguments": "error" },
-      "correctness": {
-        "noConstAssign": "off",
-        "noGlobalObjectCalls": "off",
-        "noInvalidBuiltinInstantiation": "off",
-        "noInvalidConstructorSuper": "off",
-        "noSetterReturn": "off",
-        "noUndeclaredVariables": "off",
-        "noUnreachable": "off",
-        "noUnreachableSuper": "off"
+      "complexity": {
+        "noArguments": "error"
       },
-      "style": { "useConst": "error", "useSpreadOverApply": "error" },
+      "style": {
+        "useConst": "error",
+        "useSpreadOverApply": "error"
+      },
       "suspicious": {
-        "noClassAssign": "off",
-        "noDuplicateClassMembers": "off",
-        "noDuplicateObjectKeys": "off",
-        "noDuplicateParameters": "off",
-        "noFunctionAssign": "off",
-        "noImportAssign": "off",
-        "noRedeclare": "off",
-        "noUnsafeNegation": "off",
-        "noVar": "error",
-        "noWith": "off",
-        "useGetterReturn": "off"
+        "noVar": "error"
       }
     }
   },

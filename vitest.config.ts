@@ -8,8 +8,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      src: path.resolve(__dirname, "./src"),
-      data: path.resolve(__dirname, "./dist/data"),
+      src: path.resolve(import.meta.dirname, "./src"),
     },
   },
 });
