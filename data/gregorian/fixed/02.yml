@@ -20,7 +20,6 @@ events:
       en: World Cancer Day
     categories:
       - international
-      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-02-04-0eb70eb7
@@ -33,6 +32,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_alliance_of_civilizations
     isHolidayInIran: false
 
   - id: gregorian-02-06-13t848v
@@ -45,6 +45,8 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_population_fund
+      - unicef
     isHolidayInIran: false
 
   - id: gregorian-02-10-2f09558a
@@ -57,6 +59,7 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-02-10-746fd57a
@@ -69,6 +72,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_environment_programme
     isHolidayInIran: false
 
   - id: gregorian-02-11-15pz557
@@ -82,6 +86,7 @@ events:
       - international
       - united_nations
       - unesco
+      - un_women
     isHolidayInIran: false
 
   - id: gregorian-02-12-c0c3ad63
@@ -131,6 +136,7 @@ events:
     categories:
       - international
       - united_nations
+      - international_labour_organization
     isHolidayInIran: false
 
   - id: gregorian-02-20-327aab7a
@@ -142,6 +148,7 @@ events:
       en: Air Crash Victims Day
     categories:
       - international
+      - international_civil_aviation_organization
     isHolidayInIran: false
 
   - id: gregorian-02-21-w7z80s

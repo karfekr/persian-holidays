@@ -46,6 +46,7 @@ events:
     categories:
       - international
       - unesco
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-05-05-r6n9t
@@ -105,6 +106,11 @@ events:
     categories:
       - international
       - united_nations
+      - unesco
+      - food_and_agriculture_organization
+      - world_health_organization
+      - united_nations_development_programme
+      - united_nations_environment_programme
     isHolidayInIran: false
 
   - id: gregorian-05-12-006766f0
@@ -117,6 +123,8 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
+      - international_plant_protection_convention
     isHolidayInIran: false
 
   - id: gregorian-05-15-r0kokk
@@ -152,6 +160,7 @@ events:
     categories:
       - international
       - unesco
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-05-16-t7m3q
@@ -164,6 +173,7 @@ events:
     categories:
       - international
       - unesco
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-05-17-oaiimr
@@ -176,6 +186,7 @@ events:
     categories:
       - international
       - united_nations
+      - international_telecommunication_union
     isHolidayInIran: false
 
   - id: gregorian-05-19-n7hhn
@@ -212,6 +223,7 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-05-21-1uumq5o
@@ -237,6 +249,7 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-05-22-u67c5z
@@ -249,7 +262,8 @@ events:
     categories:
       - international
       - united_nations
-      - unesco
+      - united_nations_environment_programme
+      - convention_on_biological_diversity
     isHolidayInIran: false
 
   - id: gregorian-05-23-1h62w1m
@@ -262,6 +276,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_population_fund
     isHolidayInIran: false
 
   - id: gregorian-05-24-io9fwmy
@@ -274,6 +289,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_environment_programme
     isHolidayInIran: false
 
   - id: gregorian-05-25-ph689ju
@@ -321,6 +337,7 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-05-31-111ijsx

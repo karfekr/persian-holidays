@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { validateEvent } from "../scripts/event-schema.mjs";
+import { countCategories } from "../scripts/category-statistics.mjs";
+import { VALID_CATEGORIES, validateEvent } from "../scripts/event-schema.mjs";
+import { CATEGORIES } from "../src/types/index.ts";
 
 const event = {
   id: "gregorian-example",
@@ -8,6 +11,69 @@ const event = {
   categories: ["religious"],
   isHolidayInIran: false,
 };
+
+it("keeps the source validator and public category list in sync", () => {
+  expect([...VALID_CATEGORIES]).toEqual([...CATEGORIES]);
+  expect(CATEGORIES).toEqual(
+    expect.arrayContaining([
+      "government",
+      "religious",
+      "shia",
+      "sunni",
+      "ancient",
+      "international",
+      "historical",
+      "united_nations",
+      "world_health_organization",
+      "unesco",
+    ]),
+  );
+  expect(() =>
+    validateEvent(
+      { ...event, categories: [...CATEGORIES], rule: { base: "computus" } },
+      "gregorian",
+      "test",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    validateEvent(
+      { ...event, categories: ["unknown_agency"], rule: { base: "computus" } },
+      "gregorian",
+      "test",
+    ),
+  ).toThrow(/Unknown category/);
+});
+
+it("includes every public category in release statistics and counts shared events in each", () => {
+  const events = ["jalali", "gregorian", "hijri"].flatMap((calendar) =>
+    JSON.parse(readFileSync(new URL(`../src/data/${calendar}.json`, import.meta.url), "utf8")),
+  );
+  const counts = countCategories(events);
+  expect([...counts.keys()].sort()).toEqual([...CATEGORIES].sort());
+  for (const category of CATEGORIES) {
+    expect(counts.get(category)).toBe(
+      events.filter((event) => event.categories.includes(category)).length,
+    );
+  }
+  expect(
+    countCategories([
+      {
+        categories: [
+          "united_nations",
+          "food_and_agriculture_organization",
+          "world_health_organization",
+        ],
+      },
+      { categories: ["food_and_agriculture_organization", "food_and_agriculture_organization"] },
+    ]),
+  ).toEqual(
+    new Map([
+      ["united_nations", 1],
+      ["food_and_agriculture_organization", 2],
+      ["world_health_organization", 1],
+    ]),
+  );
+});
 
 it.each([
   { base: "unknown", month: 1 },

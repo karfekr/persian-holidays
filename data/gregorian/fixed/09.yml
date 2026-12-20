@@ -30,7 +30,7 @@ events:
     title:
       fa: روز جهانی هوای پاک برای آسمان آبی
       en: International Day of Clean Air for Blue Skies
-    categories: [international, united_nations]
+    categories: [international, united_nations, united_nations_environment_programme]
     isHolidayInIran: false
 
   - id: gregorian-09-07-99b29236
@@ -80,6 +80,8 @@ events:
     categories:
       - international
       - unesco
+      - united_nations
+      - unicef
     isHolidayInIran: false
 
   - id: gregorian-09-10-81a94945
@@ -153,6 +155,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_environment_programme
     isHolidayInIran: false
 
   - id: gregorian-09-16-156d4b6a
@@ -177,6 +180,7 @@ events:
     categories:
       - international
       - world_health_organization
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-09-18-e1d92223
@@ -189,6 +193,8 @@ events:
     categories:
       - international
       - united_nations
+      - international_labour_organization
+      - un_women
     isHolidayInIran: false
 
   - id: gregorian-09-20-k3t2y1k
@@ -201,6 +207,7 @@ events:
     categories:
       - international
       - united_nations
+      - un_habitat
     isHolidayInIran: false
 
   - id: gregorian-09-20-n8r5q
@@ -273,6 +280,7 @@ events:
     categories:
       - international
       - united_nations
+      - un_tourism
     isHolidayInIran: false
 
   - id: gregorian-09-28-bwhrw6
@@ -297,7 +305,6 @@ events:
       en: World Rabies Day
     categories:
       - international
-      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-09-29-8kpksva
@@ -307,7 +314,11 @@ events:
     title:
       fa: روز جهانی آگاهی از اتلاف و هدررفت غذا
       en: International Day of Awareness of Food Loss and Waste
-    categories: [international, united_nations]
+    categories:
+      - international
+      - united_nations
+      - food_and_agriculture_organization
+      - united_nations_environment_programme
     isHolidayInIran: false
 
   - id: gregorian-09-30-1pkjkvb

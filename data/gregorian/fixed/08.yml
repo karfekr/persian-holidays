@@ -9,6 +9,7 @@ events:
     categories:
       - international
       - united_nations
+      - un_ohrlls
     isHolidayInIran: false
 
   - id: gregorian-08-09-1qb7syk
@@ -59,6 +60,7 @@ events:
     categories:
       - international
       - united_nations
+      - office_for_the_coordination_of_humanitarian_affairs
     isHolidayInIran: false
 
   - id: gregorian-08-21-1wlrty0
@@ -118,6 +120,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_environment_programme
     isHolidayInIran: false
 
   - id: gregorian-08-23-ettdd2

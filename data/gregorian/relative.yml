@@ -48,7 +48,7 @@ events:
     title:
       fa: روز جهانی پرندگان مهاجر بهار
       en: World Migratory Bird Day (Spring)
-    categories: [international, united_nations]
+    categories: [international, united_nations, convention_on_migratory_species, aewa]
     isHolidayInIran: false
 
   - id: gregorian-migratory-bird-day-october
@@ -61,7 +61,7 @@ events:
     title:
       fa: روز جهانی پرندگان مهاجر پاییز
       en: World Migratory Bird Day (Autumn)
-    categories: [international, united_nations]
+    categories: [international, united_nations, convention_on_migratory_species, aewa]
     isHolidayInIran: false
 
   - id: gregorian-maritime-day
@@ -74,7 +74,7 @@ events:
     title:
       fa: روز جهانی دریانوردی
       en: World Maritime Day
-    categories: [international, united_nations]
+    categories: [international, united_nations, international_maritime_organization]
     isHolidayInIran: false
 
   - id: gregorian-leprosy-day
@@ -89,7 +89,6 @@ events:
       en: World Leprosy Day
     categories:
       - international
-      - world_health_organization
     isHolidayInIran: false
 
   - id: gregorian-girls-in-ict-day
@@ -105,6 +104,7 @@ events:
     categories:
       - international
       - united_nations
+      - international_telecommunication_union
     isHolidayInIran: false
 
   - id: gregorian-cooperatives-day
@@ -135,6 +135,7 @@ events:
     categories:
       - international
       - united_nations
+      - un_habitat
     isHolidayInIran: false
 
   - id: gregorian-road-traffic-victims-day

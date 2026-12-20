@@ -73,7 +73,6 @@ events:
     categories:
       - international
       - united_nations
-      - world_health_organization
     isHolidayInIran: false
 
   - id: gregorian-10-04-67fa3a55
@@ -89,6 +88,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_office_for_outer_space_affairs
     isHolidayInIran: false
 
   - id: gregorian-10-24-e7e746fa
@@ -119,6 +119,7 @@ events:
     categories:
       - international
       - united_nations
+      - unesco
     isHolidayInIran: false
 
   - id: gregorian-11-09-a717f65b
@@ -150,6 +151,8 @@ events:
       - international
       - united_nations
       - world_health_organization
+      - food_and_agriculture_organization
+      - united_nations_environment_programme
     isHolidayInIran: false
 
   - id: gregorian-11-25-e059d9c8
@@ -164,5 +167,4 @@ events:
       en: 16 Days of Activism against Gender-Based Violence
     categories:
       - international
-      - world_health_organization
     isHolidayInIran: false

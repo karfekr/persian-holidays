@@ -54,29 +54,16 @@ jobs:
           REPO: ${{ github.repository }}
           CURRENT_TAG: ${{ github.ref_name }}
         run: |
-          node - <<'EOF'
-          const { execFileSync } = require('child_process');
-          const fs = require('fs');
-          const path = require('path');
+          node --input-type=module - <<'EOF'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { countCategories } from './scripts/category-statistics.mjs';
 
           const calendars = [
             { file: 'jalali.json', label: 'Jalali' },
             { file: 'gregorian.json', label: 'Gregorian' },
             { file: 'hijri.json', label: 'Hijri' },
           ];
-
-          const validCategories = new Set([
-            'government',
-            'religious',
-            'shia',
-            'sunni',
-            'ancient',
-            'international',
-            'historical',
-            'united_nations',
-            'world_health_organization',
-            'unesco',
-          ]);
 
           const escapeHtml = (s) =>
             String(s).replace(/[&<>"']/g, (ch) => ({
@@ -111,7 +98,7 @@ jobs:
 
           let total = 0;
           const calendarRows = [];
-          const categoryCounts = new Map();
+          const allEvents = [];
 
           for (const c of calendars) {
             const filePath = path.join('src', 'data', c.file);
@@ -121,16 +108,7 @@ jobs:
             total += events.length;
             calendarRows.push([escapeHtml(c.label), String(events.length)]);
 
-            for (const event of events) {
-              if (!Array.isArray(event.categories)) continue;
-              for (const category of event.categories) {
-                if (!validCategories.has(category)) continue;
-                categoryCounts.set(
-                  category,
-                  (categoryCounts.get(category) ?? 0) + 1,
-                );
-              }
-            }
+            allEvents.push(...events);
           }
 
           const calendarTable = htmlTable(
@@ -138,7 +116,7 @@ jobs:
             [...calendarRows, ['<strong>Total</strong>', `<strong>${total}</strong>`]],
           );
 
-          const categoryRows = [...categoryCounts.entries()]
+          const categoryRows = [...countCategories(allEvents).entries()]
             .filter(([, count]) => count > 0)
             .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
             .map(([category, count]) => [escapeHtml(category), String(count)]);

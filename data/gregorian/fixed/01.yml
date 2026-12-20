@@ -33,6 +33,7 @@ events:
     categories:
       - international
       - unesco
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-01-24-r4k9t

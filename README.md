@@ -76,9 +76,11 @@ declare function getYearEvents(
   `RangeError`. These bounds do not check whether a date exists in a particular year.
 - `getYearEvents` uses its positional year. A per-call `adapter` overrides the global adapter.
 - An omitted or empty `categories` array matches every event. Otherwise any matching category
-  qualifies. `CALENDAR_TYPES` lists the calendars and `CATEGORIES` lists the valid `CategoryType` values
-  (`government`, `religious`, `shia`, `sunni`, `ancient`, `international`, `historical`,
-  `united_nations`, `world_health_organization`, `unesco`).
+  qualifies. `CALENDAR_TYPES` lists the calendars and `CATEGORIES` lists all valid
+  `CategoryType` values, including `united_nations`, `world_health_organization`, `unesco`
+  and additional organization-specific categories. Events can have multiple organizational tags.
+  See the [attribution audit](docs/un-attribution-audit.md) for the complete organizational
+  category list, evidence and counts.
 - `trueHolidays: false` sets every returned `isHolidayInIran` flag to false and keeps all events.
   By default each event retains its recorded flag.
 

@@ -168,14 +168,12 @@ data/
   - <code dir="ltr">title.en</code> نباید شامل نویسه‌های فارسی/عربی باشد.
   - <code dir="ltr">title.fa</code> نباید شامل نویسه‌های لاتین باشد یا به اضافه‌ی معلق (`‌ی`،
     نیم‌فاصله + `ی`) ختم شود.
-- **<code dir="ltr">categories</code>**: آرایه‌ی غیرخالی از مقادیر مجاز:
-
-<div dir="ltr">
-
-`government`, `religious`, `shia`, `sunni`, `ancient`, `international`, `historical`,
-`united_nations`, `world_health_organization`, `unesco`
-
-</div>
+- **<code dir="ltr">categories</code>**: آرایه‌ی غیرخالی از مقادیر مجاز
+  [`CATEGORIES`](src/types/index.ts) مطابق با [شِمای داده](scripts/event-schema.mjs).
+  هر مناسبت می‌تواند چند دسته داشته باشد. برچسب سازمانی باید بر پایه‌ی منابع رسمی و
+  تعیین، هماهنگی یا برگزاری مشترک مناسبت توسط سازمان باشد. برای مناسبت‌های
+  به‌رسمیت‌شناخته‌شده‌ی سازمان ملل از `united_nations` استفاده کنید.
+  فهرست و منابع در [گزارش بررسی انتساب سازمانی](docs/un-attribution-audit.md) آمده است.
 
 - **<code dir="ltr">isHolidayInIran</code>**: مقدار بولی (<code dir="ltr">true</code> یا
   <code dir="ltr">false</code>).

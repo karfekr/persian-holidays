@@ -94,12 +94,10 @@ declare function getYearEvents(
   تطابق با یکی از دسته‌ها کافی است. فهرست تقویم‌ها در `CALENDAR_TYPES` و مقادیر مجاز
   `CategoryType` در `CATEGORIES` قرار دارند.
 
-<div dir="ltr">
-
-`government`, `religious`, `shia`, `sunni`, `ancient`, `international`, `historical`,
-`united_nations`, `world_health_organization`, `unesco`
-
-</div>
+- هر مناسبت می‌تواند چند برچسب سازمانی داشته باشد. دسته‌ی عمومی `united_nations` و
+  دسته‌های سازمانی از جمله `world_health_organization` و `unesco` در دسترس هستند.
+  فهرست کامل دسته‌های سازمانی، منابع و تعداد مناسبت‌ها در
+  [گزارش بررسی انتساب سازمانی](docs/un-attribution-audit.md) آمده است.
 
 - گزینه‌ی `trueHolidays: false` مقدار `isHolidayInIran` را در تمام نتایج به `false` تغییر می‌دهد
   و هیچ مناسبتی را حذف نمی‌کند. در حالت پیش‌فرض مقدار ثبت‌شده‌ی هر مناسبت حفظ می‌شود.

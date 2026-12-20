@@ -10,6 +10,81 @@ const data = { jalali, gregorian, hijri } as Record<CalendarType, RawEvent[]>;
 const firstYear = { jalali: 1402, gregorian: 2023, hijri: 1445 };
 const adapter = createInternationalizedAdapter();
 
+it("preserves unique source event IDs and category membership", () => {
+  const events = Object.values(data).flat();
+  expect(new Set(events.map((event) => event.id)).size).toBe(events.length);
+  for (const event of events) {
+    expect(new Set(event.categories).size, event.id).toBe(event.categories.length);
+  }
+  for (const category of CATEGORIES) {
+    expect(
+      events.some((event) => event.categories.includes(category)),
+      category,
+    ).toBe(true);
+  }
+});
+
+it("returns multi-organization observances once when several categories match", () => {
+  const events = getEvents("gregorian", 6, 7, {
+    categories: ["food_and_agriculture_organization", "world_health_organization"],
+  });
+  expect(events).toHaveLength(1);
+  expect(events[0]).toMatchObject({
+    id: "gregorian-06-07-b7eaf71c",
+    categories: expect.arrayContaining([
+      "international",
+      "united_nations",
+      "food_and_agriculture_organization",
+      "world_health_organization",
+    ]),
+  });
+  expect(
+    getEvents("gregorian", 6, 1, { categories: ["food_and_agriculture_organization"] }),
+  ).toMatchObject([
+    {
+      title: { en: "World Milk Day" },
+      categories: ["international", "food_and_agriculture_organization"],
+    },
+  ]);
+  const unEvents = getEvents("gregorian", 6, 1, { categories: ["united_nations"] });
+  expect(unEvents.map((event) => event.title.en)).toContain("Global Day of Parents");
+  expect(unEvents.map((event) => event.title.en)).not.toContain("World Milk Day");
+});
+
+it("counts distinct source events selected by organizational categories, including relative events", () => {
+  for (const category of CATEGORIES) {
+    const expected = data.gregorian
+      .filter((event) => event.categories.includes(category))
+      .map((event) => event.id)
+      .sort();
+    const resolved = getYearEvents("gregorian", 2024, { adapter, categories: [category] });
+    expect([...new Set(resolved.map((event) => event.id))].sort(), category).toEqual(expected);
+  }
+});
+
+it("applies verified attribution corrections while retaining the legacy umbrella and categories", () => {
+  const environment = getEvents("gregorian", 6, 5).find(
+    (event) => event.id === "gregorian-06-05-1qed7va",
+  );
+  expect(environment?.categories).toEqual([
+    "international",
+    "united_nations",
+    "united_nations_environment_programme",
+  ]);
+  const nowruz = getEvents("gregorian", 3, 21).find(
+    (event) => event.id === "gregorian-03-21-1pkrl0p",
+  );
+  expect(nowruz?.categories).toEqual(["international", "united_nations"]);
+  const birdDays = getYearEvents("gregorian", 2024, {
+    adapter,
+    categories: ["convention_on_migratory_species", "aewa"],
+  });
+  expect(birdDays.map(({ id, date }) => ({ id, date }))).toEqual([
+    { id: "gregorian-migratory-bird-day-may", date: { month: 5, day: 11 } },
+    { id: "gregorian-migratory-bird-day-october", date: { month: 10, day: 12 } },
+  ]);
+});
+
 it("keeps the corrected bilingual observances distinct", () => {
   const titles = (month: number, day: number) =>
     getEvents("jalali", month, day).map((e) => e.title.en);

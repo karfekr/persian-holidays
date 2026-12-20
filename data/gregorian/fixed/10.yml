@@ -9,6 +9,7 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-10-01-wd0rie
@@ -46,6 +47,8 @@ events:
       - international
       - united_nations
       - unesco
+      - international_labour_organization
+      - unicef
     isHolidayInIran: false
 
   - id: gregorian-10-06-s4p9q
@@ -70,6 +73,12 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
+      - united_nations_conference_on_trade_and_development
+      - united_nations_industrial_development_organization
+      - united_nations_environment_programme
+      - world_trade_organization
+      - international_trade_centre
     isHolidayInIran: false
 
   - id: gregorian-10-09-joe8gc
@@ -82,6 +91,7 @@ events:
     categories:
       - international
       - united_nations
+      - universal_postal_union
     isHolidayInIran: false
 
   - id: gregorian-10-10-n62nns
@@ -94,6 +104,7 @@ events:
     categories:
       - international
       - united_nations
+      - world_health_organization
     isHolidayInIran: false
 
   - id: gregorian-10-11-1pl5oj
@@ -107,6 +118,9 @@ events:
       - international
       - united_nations
       - unesco
+      - unicef
+      - united_nations_population_fund
+      - un_women
     isHolidayInIran: false
 
   - id: gregorian-10-13-5jplu7
@@ -120,6 +134,7 @@ events:
       - international
       - united_nations
       - unesco
+      - united_nations_office_for_disaster_risk_reduction
     isHolidayInIran: false
 
   - id: gregorian-10-15-1khe4z6
@@ -144,6 +159,7 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-10-17-w5m8r
@@ -192,6 +208,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_environment_programme
     isHolidayInIran: false
 
   - id: gregorian-10-24-1ikybw2
@@ -253,6 +270,9 @@ events:
     categories:
       - international
       - united_nations
+      - international_labour_organization
+      - un_women
+      - office_of_the_high_commissioner_for_human_rights
     isHolidayInIran: false
 
   - id: gregorian-10-31-1cfx8v5
@@ -265,4 +285,5 @@ events:
     categories:
       - international
       - united_nations
+      - un_habitat
     isHolidayInIran: false

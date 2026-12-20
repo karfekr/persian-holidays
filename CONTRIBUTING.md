@@ -85,8 +85,11 @@ Validation rules enforced by `scripts/event-schema.mjs` and `scripts/build-json.
 - **`title`**: Both `fa` and `en` must be non-empty strings.
   - `title.en` cannot contain Arabic/Persian script characters.
   - `title.fa` cannot contain Latin script characters or end with a dangling ezafe (`‌ی`, ZWNJ + `ی`).
-- **`categories`**: Non-empty array of valid values:
-  - `government`, `religious`, `shia`, `sunni`, `ancient`, `international`, `historical`, `united_nations`, `world_health_organization`, `unesco`
+- **`categories`**: Non-empty array of values from [`CATEGORIES`](src/types/index.ts) and the
+  matching [source schema](scripts/event-schema.mjs). Multiple categories are allowed.
+  Use organization-specific tags when official sources establish designation, leadership or
+  co-organization of an observance. Use `united_nations` for UN-recognized observances.
+  See the [attribution audit](docs/un-attribution-audit.md) for the category list and evidence.
 - **`isHolidayInIran`**: Boolean (`true` or `false`).
 - **No duplicates**: Duplicate IDs across the dataset and duplicate `(title.fa, title.en)` pairs on the same fixed date within a calendar are rejected.
 

@@ -20,6 +20,7 @@ events:
       en: World Milk Day
     categories:
       - international
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-06-03-9791df4c
@@ -56,7 +57,7 @@ events:
     categories:
       - international
       - united_nations
-      - unesco
+      - united_nations_environment_programme
     isHolidayInIran: false
 
   - id: gregorian-06-05-0a67d1ff
@@ -69,6 +70,7 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-06-06-12qf3ws
@@ -94,6 +96,7 @@ events:
       - international
       - united_nations
       - world_health_organization
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-06-08-ll5hz7
@@ -119,6 +122,8 @@ events:
     categories:
       - international
       - united_nations
+      - unesco
+      - united_nations_alliance_of_civilizations
     isHolidayInIran: false
 
   - id: gregorian-06-11-upn2un
@@ -131,6 +136,8 @@ events:
     categories:
       - international
       - united_nations
+      - unicef
+      - unesco
     isHolidayInIran: false
 
   - id: gregorian-06-12-crit54
@@ -143,6 +150,7 @@ events:
     categories:
       - international
       - united_nations
+      - international_labour_organization
     isHolidayInIran: false
 
   - id: gregorian-06-13-1bpj59w
@@ -192,6 +200,7 @@ events:
     categories:
       - international
       - united_nations
+      - international_fund_for_agricultural_development
     isHolidayInIran: false
 
   - id: gregorian-06-17-1m7yki9
@@ -205,6 +214,7 @@ events:
       - international
       - united_nations
       - unesco
+      - united_nations_convention_to_combat_desertification
     isHolidayInIran: false
 
   - id: gregorian-06-18-19i67ug
@@ -217,6 +227,8 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
+      - unesco
     isHolidayInIran: false
 
   - id: gregorian-06-18-aiw9gi
@@ -253,6 +265,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_high_commissioner_for_refugees
     isHolidayInIran: false
 
   - id: gregorian-06-21-7grz23
@@ -325,6 +338,7 @@ events:
     categories:
       - international
       - united_nations
+      - international_maritime_organization
     isHolidayInIran: false
 
   - id: gregorian-06-26-1izpsde
@@ -337,6 +351,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_office_on_drugs_and_crime
     isHolidayInIran: false
 
   - id: gregorian-06-26-bw5iq5

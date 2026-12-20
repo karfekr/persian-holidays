@@ -10,7 +10,7 @@ events:
       - international
       - united_nations
       - world_health_organization
-      - unesco
+      - unaids
     isHolidayInIran: false
 
   - id: gregorian-12-02-r5n8p
@@ -84,6 +84,7 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_volunteers
     isHolidayInIran: false
 
   - id: gregorian-12-05-189atzb
@@ -96,6 +97,7 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-12-07-cywzq1
@@ -108,6 +110,7 @@ events:
     categories:
       - international
       - united_nations
+      - international_civil_aviation_organization
     isHolidayInIran: false
 
   - id: gregorian-12-09-1enj55s
@@ -120,6 +123,8 @@ events:
     categories:
       - international
       - united_nations
+      - united_nations_office_on_drugs_and_crime
+      - united_nations_development_programme
     isHolidayInIran: false
 
   - id: gregorian-12-09-9h8vxy
@@ -157,6 +162,7 @@ events:
     categories:
       - international
       - united_nations
+      - food_and_agriculture_organization
     isHolidayInIran: false
 
   - id: gregorian-12-12-1fcm2lc
@@ -206,6 +212,7 @@ events:
     categories:
       - international
       - unesco
+      - united_nations
     isHolidayInIran: false
 
   - id: gregorian-12-18-1edt6xv
@@ -232,6 +239,7 @@ events:
       - international
       - united_nations
       - unesco
+      - international_organization_for_migration
     isHolidayInIran: false
 
   - id: gregorian-12-19-uqvk332
@@ -316,4 +324,5 @@ events:
     categories:
       - international
       - united_nations
+      - world_health_organization
     isHolidayInIran: false
