@@ -16,7 +16,7 @@
 
 - **پشتیبانی از سه تقویم در یک پکیج**: جلالی، هجری قمری و میلادی
 - **پشتیبانی از مناسبت‌های پیچیده**: شامل مناسبت‌هایی مانند عید پاک (میلادی) و چهارشنبه‌سوری (جلالی)
-- **خروجی سازگار با Tree Shaking** بر اساس میزان استفاده‌ی واقعی
+- **امکان وارد کردن داده‌های یک تقویم** برای کاهش حجم خروجی
 - **بدون هیچ وابستگی(Zero Dependencies)**
 - **سیستم Adapter منعطف**: یک Adapter سراسری تعریف کنید یا برای هر فراخوانی Adapter اختصاصی ارسال
   کنید
@@ -35,119 +35,94 @@ npm install persian-holidays
 
 ## 🚀 نحوه استفاده
 
-تمام مناسبت‌ها در سه تقویم به دو دسته‌ی اصلی تقسیم می‌شوند:
-
-- **مناسبت‌های ثابت (Fixed Events):** مناسبت‌هایی که در تمام سال‌ها با یک روز و ماه مشخص تعریف
-  می‌شوند.
-- **مناسبت‌های پویا (Dynamic Events):** مناسبت‌هایی مانند چهارشنبه‌سوری (جلالی) یا روز شکرگزاری
-  (میلادی) که در همه‌ی سال‌ها روی یک روز و ماه ثابت قرار نمی‌گیرند.
-
-> مناسبت‌های پویا نیازمند تنظیم یک Adapter برای تبدیل و محاسبات تاریخ هستند.
-
-> اگر فقط به مناسبت‌های ثابت نیاز دارید، می‌توانید بدون پیکربندی Adapter از این پکیج استفاده کنید.
-
-- وقتی مقدار `trueHolidays` روی `false` تنظیم شود، مقدار `isHolidayInIran` را در تمام رویدادهای
-  بازگشتی به `false` تغییر می‌دهد. درحالت عادی اگر مقداری تنظیم نشود برابر با true خواهد بود.
-
-### `getEvents(calendar, month, day, options?)`
-
-تمام مناسبت‌های یک روز مشخص از ماه را برمی‌گرداند.
+برای دسترسی به هر سه تقویم از `persian-holidays` استفاده کنید. اگر فقط یک تقویم لازم دارید،
+همه‌ی توابع را از `persian-holidays/jalali`، `persian-holidays/gregorian` یا `persian-holidays/hijri`
+وارد کنید. رابط همه‌ی مسیرها یکسان است. نام تقویم مربوط را به‌عنوان آرگومان اول بدهید.
 
 <div dir="ltr">
 
-```js
-const events = getEvents("jalali", 9, 20);
+```ts
+import { getEvents, getMonthEvents } from "persian-holidays";
+
+const nowruz = getEvents("jalali", 1, 1);
+const ramadan = getMonthEvents("hijri", 9, { categories: ["religious", "shia"] });
 ```
 
+</div>
+
+مناسبت‌های ثابت و روزهای معلومِ بازه‌هایی با تاریخ شروع ثابت، بدون آداپتر هم برمی‌گردند.
+اگر سال را مشخص نکنید، قواعد وابسته به سال نادیده گرفته می‌شوند. با تعیین سال، قواعد روز هفته
+در کل تقویم انتخابی بررسی می‌شوند و به آداپتر نیاز دارند. پیش از فراخوانی `getYearEvents`
+آداپتر را مطابق نمونه‌ی زیر تنظیم کنید.
+
+### گزینه‌ها و نتیجه‌ی پرس‌وجو
+
+<div dir="ltr">
+
 ```ts
-getEvents(
-  calendar: 'jalali' | 'gregorian' | 'hijri',
+type QueryOptions = {
+  year?: number;
+  categories?: CategoryType[];
+  adapter?: AdapterType;
+  trueHolidays?: boolean;
+};
+
+declare function getEvents(
+  calendar: CalendarType,
   month: number,
   day: number,
-  options?: {
-    year?: number; // برای مناسبت‌های پویا الزامی است
-    categories?: CategoryType[];
-    adapter?: CalendarAdapter; // آداپتر را برای این فراخوانی بازنویسی می‌کند
-    trueHolidays?: boolean;
-  }
-): Event[]
-```
-
-</div>
-
-### `getMonthEvents(calendar, month, options?)`
-
-تمام مناسبت‌های یک ماه را برمی‌گرداند.
-
-<div dir="ltr">
-
-```js
-const events = getMonthEvents("jalali", 1, { year: 1403 });
-```
-
-```ts
-getMonthEvents(
-  calendar: 'jalali' | 'gregorian' | 'hijri',
+  options?: QueryOptions,
+): EventType[];
+declare function getMonthEvents(
+  calendar: CalendarType,
   month: number,
-  options?: {
-    year?: number;
-    categories?: CategoryType[];
-    adapter?: CalendarAdapter; // آداپتر را برای این فراخوانی بازنویسی می‌کند
-    trueHolidays?: boolean;
-  }
-): Event[]
+  options?: QueryOptions,
+): EventType[];
+declare function getYearEvents(
+  calendar: CalendarType,
+  year: number,
+  options?: QueryOptions,
+): EventType[];
 ```
 
 </div>
 
-### `getYearEvents(calendar, year, options?)`
-
-تمام مناسبت‌های یک سال را برمی‌گرداند.
+- ماه باید عدد صحیح بین ۱ و ۱۲ و روز عدد صحیح بین ۱ و ۳۱ باشد. مقادیر نامعتبر باعث خطای
+  `RangeError` می‌شوند. این بررسی وجود تاریخ در سال مشخص را تضمین نمی‌کند.
+- تابع `getYearEvents` سال را از آرگومان دوم می‌گیرد. آداپترِ هر فراخوانی بر آداپتر سراسری اولویت دارد.
+- اگر `categories` خالی باشد یا آن را ندهید، همه‌ی مناسبت‌ها برمی‌گردند. در غیر این صورت،
+  تطابق با یکی از دسته‌ها کافی است. فهرست تقویم‌ها در `CALENDAR_TYPES` و مقادیر مجاز
+  `CategoryType` در `CATEGORIES` قرار دارند.
 
 <div dir="ltr">
 
-```js
-const allOf1403 = getYearEvents("jalali", 1403);
-
-const religiousOf1403 = getYearEvents("jalali", 1403, {
-  categories: ["religious", "shia"],
-});
-```
-
-```ts
-getYearEvents(
-  calendar: 'jalali' | 'gregorian' | 'hijri',
-  year: number,
-  options?: {
-		categories?: CategoryType[];
-		date: { month: number; day: number };
-    adapter?: CalendarAdapter; // آداپتر را برای این فراخوانی بازنویسی می‌کند
-    trueHolidays?: boolean;
-  }
-): Event[]
-```
+`government`, `religious`, `shia`, `sunni`, `ancient`, `international`, `historical`,
+`united_nations`, `world_health_organization`, `unesco`
 
 </div>
+
+- گزینه‌ی `trueHolidays: false` مقدار `isHolidayInIran` را در تمام نتایج به `false` تغییر می‌دهد
+  و هیچ مناسبتی را حذف نمی‌کند. در حالت پیش‌فرض مقدار ثبت‌شده‌ی هر مناسبت حفظ می‌شود.
 
 ## 📘 ساختار مناسبت‌ها
 
 <div dir="ltr">
 
 ```ts
-type Events = {
+type EventType = {
   id: string;
-  title: {
-    fa: string;
-    en: string;
-  };
+  title: BilingualTitle; // { fa: string; en: string }
   categories: CategoryType[];
+  date: DateType; // { month: number; day: number }
   isHolidayInIran: boolean;
   calendar: CalendarType;
-  type: "fixed" | "relative";
-}[];
+  type: OccasionType; // "fixed" | "relative"
+};
 ```
 
 </div>
+
+در پرس‌وجوی ماهانه و سالانه، برای هر تاریخ منطبق یک ردیف برمی‌گردد. یک شناسه می‌تواند در چند تاریخ تکرار شود.
 
 ## ⚙️ پیکربندی Adapter
 
@@ -166,7 +141,7 @@ type Events = {
 <div dir="ltr">
 
 ```ts
-interface CalendarAdapter {
+interface AdapterType {
   firstWeekdayOfMonth(
     calendar: "jalali" | "gregorian" | "hijri",
     year: number,
@@ -179,35 +154,22 @@ interface CalendarAdapter {
 
 </div>
 
-### 🔢 اولویت Adapterها
+شماره‌ی روزهای هفته از ۰ (یکشنبه) تا ۶ (شنبه) است. برای حذف آداپتر سراسری از `clearAdapter()`
+استفاده کنید. هر دو تابع `setAdapter()` و `clearAdapter()` حافظه‌ی پنهان قواعد را پاک می‌کنند.
+اگر رفتار همان شیء آداپتر را تغییر دادید، `clearRuleCache()` را فراخوانی کنید.
 
-پکیج Adapter مورد استفاده را با ترتیب زیر انتخاب می‌کند:
+### 🔧 نمونه آداپتر با استفاده از `@internationalized/date`
 
-<div align="center" dir="ltr">
-
-| اولویت | منبع           | نحوه استفاده                              |
-| ------ | -------------- | ----------------------------------------- |
-| 1      | آداپتر اختصاصی | `getEvents(..., { adapter })`             |
-| 2      | آداپتر سراسری  | `setAdapter(...)`                         |
-| 3      | بدون آداپتر    | مناسبت‌های ثابت و بازه‌های دارای تاریخ مشخص |
-
-</div>
-
-این ساختار به شما اجازه می‌دهد یک Adapter سراسری تعریف کنید و در صورت نیاز، برای فراخوانی‌های خاص آن
-را موقتاً جایگزین کنید؛ بدون اینکه سایر بخش‌های برنامه تحت تأثیر قرار بگیرند.
-
-### 🔧 نمونه Adapter با استفاده از `@internationalized/date`
+<div dir="ltr">
 
 ```ts
-import { type CalendarType, setAdapter } from "persian-holidays";
+import { getYearEvents, setAdapter } from "persian-holidays";
 import {
   CalendarDate,
   PersianCalendar,
   IslamicUmalquraCalendar,
   GregorianCalendar,
   getDayOfWeek,
-  endOfMonth,
-  startOfMonth,
 } from "@internationalized/date";
 
 const CALENDARS = {
@@ -216,36 +178,17 @@ const CALENDARS = {
   gregorian: new GregorianCalendar(),
 };
 
-const LOCALE = {
-  jalali: "fa-IR",
-  hijri: "fa-IR",
-  gregorian: "en-US",
-};
-
-function normalizeWeekday(rawWeekday: number, calendar: CalendarType) {
-  if (calendar === "jalali" || calendar === "hijri") {
-    return (rawWeekday + 6) % 7;
-  }
-  return rawWeekday;
-}
-
 setAdapter({
   firstWeekdayOfMonth(calendar, year, month) {
-    const cal = CALENDARS[calendar];
-    const firstDay = startOfMonth(new CalendarDate(cal, year, month, 1));
-
-    const raw = getDayOfWeek(firstDay, LOCALE[calendar]);
-
-    return normalizeWeekday(raw, calendar);
+    return getDayOfWeek(new CalendarDate(CALENDARS[calendar], year, month, 1), "en-US", "sun");
   },
-
   monthLength(calendar, year, month) {
     const cal = CALENDARS[calendar];
-    const last = endOfMonth(new CalendarDate(cal, year, month, 1));
-
-    return last.day;
+    return cal.getDaysInMonth(new CalendarDate(cal, year, month, 1));
   },
 });
+
+const allOf1403 = getYearEvents("jalali", 1403);
 ```
 
 </div>
@@ -264,8 +207,7 @@ setAdapter({
 برای هفت روز بعد از اولین سه‌شنبه‌ی مه، قاعده‌ی `nth-weekday-of-month` را با `month: 5`،
 `weekday: 2`، `occurrence: first`، `offsetDays: 1` و `durationDays: 7` تعریف کنید.
 قاعده‌ی روز هفته به سال و آداپتر نیاز دارد. برای عبور از ماهی با طول متغیر، سال را مشخص کنید
-و برای ماه‌های متغیر شمسی و قمری آداپتر هم بدهید. در پرس‌وجوی ماهانه و سالانه، هر روز
-بازه با شناسه‌ی یکسانِ مناسبت برمی‌گردد.
+و برای ماه‌های متغیر شمسی و قمری آداپتر هم بدهید. پس از ویرایش فایل‌های YAML دستور `pnpm build:json` را اجرا کنید.
 
 شما می‌توانید از ادامه‌ی توسعه‌ی این پروژه با روش‌های زیر حمایت کنید:
 

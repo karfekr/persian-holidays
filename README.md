@@ -1,6 +1,6 @@
 <div dir="ltr" align=center>
 
-[**فارسی**](README_FA.md) / [**English**](README.md)
+[**فارسی**](README.fa.md) / [**English**](README.md)
 
 </div>
 
@@ -14,7 +14,7 @@ for fixed and rule-based dynamic events.
 
 - **Three-calendar support in one package**: Jalali, Hijri, and Gregorian calendars
 - **Complex event support**: Includes events like Easter (Gregorian) and Chaharshanbe Suri (Jalali)
-- **Tree-shaking friendly output** based on actual usage
+- **Single-calendar imports** for smaller bundles
 - **Zero dependencies**
 - **Flexible adapter system** — set a global adapter once, or pass a per-call adapter directly to
   any function
@@ -29,102 +29,74 @@ npm install persian-holidays
 
 ## 🚀 Usage
 
-All calendar events are divided into two main types:
-
-- **Fixed events**: Events that can be defined by a specific day/month across all years
-- **Dynamic events**: Events like Chaharshanbe Suri (Jalali) or Thanksgiving (Gregorian), which
-  cannot be fixed to a single day/month across all years
-
-> Dynamic events require a date conversion configuration via a one-time adapter setup.
-
-> Fixed events and fixed-anchor ranges on known calendar dates work without configuring an adapter.
-
-- When set to `false`, the `trueHolidays` option overrides `isHolidayInIran` to `false` on all
-  returned events.
-
-### `getEvents(calendar, month, day, options?)`
-
-Returns all events for a specific day of a month.
-
-```js
-const events = getEvents("jalali", 9, 20);
-```
+Import from `persian-holidays` for all three calendars. To bundle only one dataset, use
+`persian-holidays/jalali`, `persian-holidays/gregorian`, or `persian-holidays/hijri` for all imports.
+Each entrypoint exposes the same API. Pass the matching calendar as the first argument.
 
 ```ts
-getEvents(
-  calendar: 'jalali' | 'gregorian' | 'hijri',
+import { getEvents, getMonthEvents } from "persian-holidays";
+
+const nowruz = getEvents("jalali", 1, 1);
+const ramadan = getMonthEvents("hijri", 9, { categories: ["religious", "shia"] });
+```
+
+Fixed events and fixed-date ranges with known dates work without an adapter. Omit the year
+to skip year-dependent rules. With a year, queries evaluate weekday rules across the selected
+calendar and require an adapter. Configure one before calling `getYearEvents` (see below).
+
+### Query options and results
+
+```ts
+type QueryOptions = {
+  year?: number;
+  categories?: CategoryType[];
+  adapter?: AdapterType;
+  trueHolidays?: boolean;
+};
+
+declare function getEvents(
+  calendar: CalendarType,
   month: number,
   day: number,
-  options?: {
-    year?: number; // required for dynamic events
-    categories?: CategoryType[];
-    adapter?: CalendarAdapter; // overrides the global adapter for this call
-    trueHolidays?: boolean;
-  }
-): Event[]
-```
-
-### `getMonthEvents(calendar, month, options?)`
-
-Returns all events for a given month.
-
-```js
-const events = getMonthEvents("jalali", 1, { year: 1403 });
-```
-
-```ts
-getMonthEvents(
-  calendar: 'jalali' | 'gregorian' | 'hijri',
+  options?: QueryOptions,
+): EventType[];
+declare function getMonthEvents(
+  calendar: CalendarType,
   month: number,
-  options?: {
-    year?: number;
-    categories?: CategoryType[];
-    adapter?: CalendarAdapter; // overrides the global adapter for this call
-    trueHolidays?: boolean;
-  }
-): Event[]
-```
-
-### `getYearEvents(calendar, year, options?)`
-
-Returns all events in a given year.
-
-```js
-const allOf1403 = getYearEvents("jalali", 1403);
-
-const religiousOf1403 = getYearEvents("jalali", 1403, {
-  categories: ["religious", "shia"],
-});
-```
-
-```ts
-getYearEvents(
-  calendar: 'jalali' | 'gregorian' | 'hijri',
+  options?: QueryOptions,
+): EventType[];
+declare function getYearEvents(
+  calendar: CalendarType,
   year: number,
-  options?: {
-    categories?: CategoryType[];
-    adapter?: CalendarAdapter; // overrides the global adapter for this call
-    trueHolidays?: boolean;
-  }
-): Event[]
+  options?: QueryOptions,
+): EventType[];
 ```
+
+- Months and days must be integers in 1–12 and 1–31 respectively. Invalid inputs throw
+  `RangeError`. These bounds do not check whether a date exists in a particular year.
+- `getYearEvents` uses its positional year. A per-call `adapter` overrides the global adapter.
+- An omitted or empty `categories` array matches every event. Otherwise any matching category
+  qualifies. `CALENDAR_TYPES` lists the calendars and `CATEGORIES` lists the valid `CategoryType` values
+  (`government`, `religious`, `shia`, `sunni`, `ancient`, `international`, `historical`,
+  `united_nations`, `world_health_organization`, `unesco`).
+- `trueHolidays: false` sets every returned `isHolidayInIran` flag to false and keeps all events.
+  By default each event retains its recorded flag.
 
 ## 📘 Event Structure
 
 ```ts
-type Event = {
+type EventType = {
   id: string;
-  title: {
-    fa: string;
-    en: string;
-  };
+  title: BilingualTitle; // { fa: string; en: string }
   categories: CategoryType[];
-  date: { month: number; day: number };
+  date: DateType; // { month: number; day: number }
   isHolidayInIran: boolean;
   calendar: CalendarType;
-  type: "fixed" | "relative";
+  type: OccasionType; // "fixed" | "relative"
 };
 ```
+
+Month and year queries return one row per matching date. The same ID can occur on multiple dates.
 
 ## ⚙️ Adapter Configuration
 
@@ -141,7 +113,7 @@ via adapters.
 Any object implementing the following interface is a valid adapter:
 
 ```ts
-interface CalendarAdapter {
+interface AdapterType {
   firstWeekdayOfMonth(
     calendar: "jalali" | "gregorian" | "hijri",
     year: number,
@@ -152,31 +124,20 @@ interface CalendarAdapter {
 }
 ```
 
-### 🔢 Adapter Priority
+Weekdays run from 0 (Sunday) to 6 (Saturday). Use `clearAdapter()` to remove the global adapter.
+Both `setAdapter()` and `clearAdapter()` clear cached rules. Call `clearRuleCache()` after changing
+the behavior of an adapter in place.
 
-The package resolves the adapter using the following priority order:
-
-| Priority    | Source           | How                                           |
-| ----------- | ---------------- | --------------------------------------------- |
-| 1 (highest) | Per-call adapter | `getEvents(..., { adapter })`                 |
-| 2           | Global adapter   | `setAdapter(...)`                             |
-| 3 (lowest)  | No adapter       | Fixed events and date ranges with known dates |
-
-This means you can set a global adapter once and override it for specific calls when needed —
-without affecting the rest of your application.
-
-### 🔧 Example Adapter using `@internationalized/date`
+### 🔧 Example adapter using `@internationalized/date`
 
 ```ts
-import { type CalendarType, setAdapter } from "persian-holidays";
+import { getYearEvents, setAdapter } from "persian-holidays";
 import {
   CalendarDate,
   PersianCalendar,
   IslamicUmalquraCalendar,
   GregorianCalendar,
   getDayOfWeek,
-  endOfMonth,
-  startOfMonth,
 } from "@internationalized/date";
 
 const CALENDARS = {
@@ -185,33 +146,17 @@ const CALENDARS = {
   gregorian: new GregorianCalendar(),
 };
 
-const LOCALE = {
-  jalali: "fa-IR",
-  hijri: "fa-IR",
-  gregorian: "en-US",
-};
-
-function normalizeWeekday(rawWeekday: number, calendar: CalendarType) {
-  if (calendar === "jalali" || calendar === "hijri") {
-    return (rawWeekday + 6) % 7;
-  }
-  return rawWeekday;
-}
-
 setAdapter({
   firstWeekdayOfMonth(calendar, year, month) {
-    const cal = CALENDARS[calendar];
-    const firstDay = startOfMonth(new CalendarDate(cal, year, month, 1));
-    const raw = getDayOfWeek(firstDay, LOCALE[calendar]);
-    return normalizeWeekday(raw, calendar);
+    return getDayOfWeek(new CalendarDate(CALENDARS[calendar], year, month, 1), "en-US", "sun");
   },
-
   monthLength(calendar, year, month) {
     const cal = CALENDARS[calendar];
-    const last = endOfMonth(new CalendarDate(cal, year, month, 1));
-    return last.day;
+    return cal.getDaysInMonth(new CalendarDate(cal, year, month, 1));
   },
 });
+
+const allOf1403 = getYearEvents("jalali", 1403);
 ```
 
 ## 🤝 Contribution & Support
@@ -247,7 +192,7 @@ rule:
 The optional offset defaults to zero. Weekday anchors require a year and adapter. For a fixed
 anchor, pass a year when crossing a variable month, with an adapter for variable Jalali or Hijri
 months. Without that context, queries return the dates that are known before the variable boundary.
-Month and year queries return one row per covered date, with the same event ID on each row.
+Run `pnpm build:json` after editing YAML to refresh the compiled data.
 
 You can support its continued development by:
 
