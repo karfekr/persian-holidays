@@ -33,8 +33,7 @@
 2. وابستگی‌ها را با <code dir="ltr">pnpm install</code> نصب کنید.
 3. داده‌های مناسبت را در پوشه‌ی <code dir="ltr">data/</code> اضافه یا ویرایش کنید (بخش‌های زیر را
    ببینید) یا تغییرات کد را اعمال کنید.
-4. دستورهای اعتبارسنجی را اجرا کنید (بخش [اعتبارسنجی](#اعتبارسنجی)).
-5. با قالب [Conventional Commits](https://www.conventionalcommits.org/) کامیت کنید (توسط
+4. با قالب [Conventional Commits](https://www.conventionalcommits.org/) کامیت کنید (توسط
    <code dir="ltr">commitlint</code> بررسی می‌شود)؛ برای نمونه
    <code dir="ltr">feat(data): add UN World Day</code> یا
    <code dir="ltr">fix(data): correct Jalali date</code>.
@@ -175,30 +174,6 @@ data/
   <code dir="ltr">false</code>).
 - **جلوگیری از تکرار**: شناسه‌ی تکراری در کل مجموعه داده و ترکیب تکراری
   <code dir="ltr">(title.fa, title.en)</code> روی یک تاریخ ثابت در یک تقویم رد می‌شوند.
-
-## اعتبارسنجی
-
-پیش از باز کردن Pull Request این دستورها را اجرا کنید:
-
-| دستور                                                      |                                                                                             کاربرد |
-| :--------------------------------------------------------- | -------------------------------------------------------------------------------------------------: |
-| <code dir="ltr">pnpm run build:json</code>                 |                      اعتبارسنجی تمام فایل‌های YAML و بازسازی <code dir="ltr">src/data/*.json</code> |
-| <code dir="ltr">node scripts/build-json.mjs --check</code> |                            بررسی به‌روز بودن <code dir="ltr">src/data/*.json</code> بدون نوشتن فایل |
-| <code dir="ltr">pnpm run lint</code>                       | اجرای بررسی قالب‌بندی و lint با Biome (و <code dir="ltr">pnpm run lint:fix</code> برای اصلاح خودکار) |
-| <code dir="ltr">pnpm run typecheck</code>                  |                                                                   بررسی نوع‌ها برای کد منبع و تست‌ها |
-| <code dir="ltr">pnpm run build</code>                      |    بازسازی داده‌های JSON و ساخت خروجی <code dir="ltr">dist/</code> با <code dir="ltr">tsdown</code> |
-| <code dir="ltr">pnpm exec vitest run</code>                |                 اجرای یک‌باره‌ی تست‌ها (<code dir="ltr">pnpm run test</code> حالت watch را باز می‌کند) |
-| <code dir="ltr">pnpm run test:bundle</code>                |                                                         بررسی نقاط ورود tree-shaken برای ESM و CJS |
-
-برای اجرای یکجای همه‌ی بررسی‌ها:
-
-<div dir="ltr">
-
-```bash
-pnpm run prepublishOnly
-```
-
-</div>
 
 ### قلاب‌های Git
 
