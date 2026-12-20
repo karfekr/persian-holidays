@@ -38,5 +38,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build JSON data
+        run: node scripts/build-json.mjs
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
+        with:
+          files: src/data/*.json
+          fail_on_unmatched_files: true
