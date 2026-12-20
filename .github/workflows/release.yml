@@ -47,8 +47,57 @@ jobs:
       - name: Build JSON data
         run: node scripts/build-json.mjs
 
+      - name: Generate release body with data stats
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          const calendars = [
+            { file: 'jalali.json', label: 'Jalali' },
+            { file: 'gregorian.json', label: 'Gregorian' },
+            { file: 'hijri.json', label: 'Hijri' },
+          ];
+
+          let total = 0;
+          const rows = [];
+
+          for (const c of calendars) {
+            const filePath = path.join('src', 'data', c.file);
+            if (!fs.existsSync(filePath)) continue;
+            const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            const count = Array.isArray(data) ? data.length : 0;
+            total += count;
+            rows.push(`| ${c.label} | ${count} |`);
+          }
+
+          const body = [
+            '## 📦 Data snapshot',
+            '',
+            '| Calendar | Events |',
+            '|----------|--------|',
+            ...rows,
+            `| **Total** | **${total}** |`,
+            '',
+            '## 🚀 Quick start',
+            '',
+            '```ts',
+            'import { getEvents } from "persian-holidays";',
+            'const events = getEvents("jalali", { year: 1405, month: 1 });',
+            '```',
+            '',
+            '## 📎 Data files',
+            'Individual JSON files are attached to this release: `jalali.json`, `gregorian.json`, `hijri.json`.',
+          ].join('\n');
+
+          fs.writeFileSync('release-body.md', body);
+          console.log('release-body.md generated');
+          EOF
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
+          generate_release_notes: true
+          body_path: release-body.md
           files: src/data/*.json
           fail_on_unmatched_files: true
