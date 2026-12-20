@@ -74,6 +74,7 @@
   "scripts": {
     "add:event": "node scripts/add-event.mjs",
     "build:json": "node scripts/build-json.mjs",
+    "precommit:json": "pnpm run build:json && git add -A -- src/data",
     "build": "pnpm run build:json && tsdown",
     "test": "vitest",
     "format": "biome format --write .",
@@ -101,7 +102,7 @@
     "*": "biome check --write --no-errors-on-unmatched"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm exec lint-staged && pnpm run lint",
+    "pre-commit": "pnpm run precommit:json && pnpm exec lint-staged && pnpm run lint",
     "commit-msg": "pnpm exec commitlint --edit $1",
     "pre-push": "pnpm run build && pnpm run test"
   }

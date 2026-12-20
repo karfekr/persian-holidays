@@ -1,6 +1,5 @@
 node_modules/
 dist/
-src/data
 *.log
 *.tgz
 *.sh
