@@ -15,7 +15,7 @@ events:
     month: 7
     day: 1
     title:
-      fa: ولادت امام باقر(ع)
+      fa: ولادت امام باقر (ع)
       en: Birth of Imam al-Baqir
     categories:
       - shia
@@ -27,7 +27,7 @@ events:
     month: 7
     day: 3
     title:
-      fa: شهادت امام هادی(ع)
+      fa: شهادت امام هادی (ع)
       en: Martyrdom of Imam al-Hadi
     categories:
       - shia
@@ -39,7 +39,7 @@ events:
     month: 7
     day: 9
     title:
-      fa: ولادت حضرت علی اصغر(ع)
+      fa: ولادت حضرت علی اصغر (ع)
       en: Birth of Hazrat Ali Asghar
     categories:
       - shia
@@ -51,7 +51,7 @@ events:
     month: 7
     day: 10
     title:
-      fa: ولادت امام جواد(ع)
+      fa: ولادت امام جواد (ع)
       en: Birth of Imam Javad
     categories:
       - shia
@@ -74,7 +74,7 @@ events:
     month: 7
     day: 13
     title:
-      fa: ولادت امام علی(ع)
+      fa: ولادت امام علی (ع)
       en: Birth of Imam Ali
     categories:
       - shia
@@ -98,7 +98,7 @@ events:
     month: 7
     day: 15
     title:
-      fa: وفات حضرت زینب(س)
+      fa: وفات حضرت زینب (س)
       en: Passing of Hazrat Zainab
     categories:
       - shia
@@ -110,7 +110,7 @@ events:
     month: 7
     day: 15
     title:
-      fa: تغییر قبله‌ی مسلمین از بیت‌المقدس به مکه‌ی
+      fa: تغییر قبله‌ی مسلمین از بیت‌المقدس به مکه
       en: Change of Qibla from Jerusalem to Mecca
     categories:
       - shia
@@ -134,7 +134,7 @@ events:
     month: 7
     day: 23
     title:
-      fa: مجروح شدن امام حسن(ع) در ساباط مدائن
+      fa: مجروح شدن امام حسن (ع) در ساباط مدائن
       en: Injury of Imam Hasan in Sabat Mada'in
     categories:
       - shia
@@ -146,7 +146,7 @@ events:
     month: 7
     day: 23
     title:
-      fa: مسموم شدن امام کاظم(ع)
+      fa: مسموم شدن امام کاظم (ع)
       en: Poisoning of Imam al-Kadhim
     categories:
       - shia
@@ -158,7 +158,7 @@ events:
     month: 7
     day: 24
     title:
-      fa: فتح خیبر توسط امام علی(ع)
+      fa: فتح خیبر توسط امام علی (ع)
       en: Conquest of Khyber by Imam Ali
     categories:
       - shia
@@ -170,7 +170,7 @@ events:
     month: 7
     day: 25
     title:
-      fa: شهادت امام کاظم(ع)
+      fa: شهادت امام کاظم (ع)
       en: Martyrdom of Imam al-Kadhim
     categories:
       - shia
@@ -182,7 +182,7 @@ events:
     month: 7
     day: 27
     title:
-      fa: مبعث پیامبر(ص)، شب معراج
+      fa: مبعث پیامبر (ص)، شب معراج
       en: Mab'ath of Prophet Muhammad, Isra and Mi'raj
     categories:
       - shia

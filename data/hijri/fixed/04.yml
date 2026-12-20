@@ -4,7 +4,7 @@ events:
     month: 4
     day: 3
     title:
-      fa: سفر امام حسن(ع) به جرجان
+      fa: سفر امام حسن (ع) به جرجان
       en: Journey of Imam Hasan to Jurjan
     categories:
       - shia
@@ -16,7 +16,7 @@ events:
     month: 4
     day: 4
     title:
-      fa: ولادت شاه عبدالعظیم حسنی(ع)
+      fa: ولادت شاه عبدالعظیم حسنی (ع)
       en: Birth of Shah Abdul-Azim al-Hasani
     categories:
       - shia
@@ -28,7 +28,7 @@ events:
     month: 4
     day: 8
     title:
-      fa: ولادت امام حسن عسکری(ع)
+      fa: ولادت امام حسن عسکری (ع)
       en: Birth of Imam Hasan al-Askari
     categories:
       - shia
@@ -40,8 +40,8 @@ events:
     month: 4
     day: 8
     title:
-      fa: شهادت حضرت فاطمه‌ی زهرا(س) به روایتی
-      en: Martyrdom of Hazrat Fatimah(according to a narration)
+      fa: شهادت حضرت فاطمه‌ی زهرا (س) به روایتی
+      en: Martyrdom of Hazrat Fatimah (according to a narration)
     categories:
       - shia
       - religious
@@ -52,7 +52,7 @@ events:
     month: 4
     day: 10
     title:
-      fa: وفات حضرت معصومه(س)
+      fa: وفات حضرت معصومه (س)
       en: Passing of Hazrat Masoumeh
     categories:
       - shia

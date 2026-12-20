@@ -4,7 +4,7 @@ events:
     month: 6
     day: 3
     title:
-      fa: شهادت حضرت فاطمه‌ی زهرا(س)
+      fa: شهادت حضرت فاطمه‌ی زهرا (س)
       en: Martyrdom of Hazrat Fatimah
     categories:
       - shia
@@ -29,7 +29,7 @@ events:
     month: 6
     day: 13
     title:
-      fa: سالروز وفات حضرت ام‌البنین(س)
+      fa: سالروز وفات حضرت ام‌البنین (س)
       en: Anniversary of Passing of Hazrat Umm al-Banin
     categories:
       - shia
@@ -52,7 +52,7 @@ events:
     month: 6
     day: 20
     title:
-      fa: ولادت حضرت فاطمه‌ی زهرا(س)
+      fa: ولادت حضرت فاطمه‌ی زهرا (س)
       en: Birth of Hazrat Fatimah
     categories:
       - shia
@@ -76,7 +76,7 @@ events:
     month: 6
     day: 21
     title:
-      fa: ولادت حضرت ام‌کلثوم(س)
+      fa: ولادت حضرت ام‌کلثوم (س)
       en: Birth of Hazrat Umm Kulthum
     categories:
       - shia

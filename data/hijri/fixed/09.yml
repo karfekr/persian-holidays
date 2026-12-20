@@ -16,7 +16,7 @@ events:
     month: 9
     day: 10
     title:
-      fa: وفات حضرت خدیجه(س)
+      fa: وفات حضرت خدیجه (س)
       en: Passing of Hazrat Khadijah
     categories:
       - shia
@@ -28,7 +28,7 @@ events:
     month: 9
     day: 15
     title:
-      fa: ولادت امام حسن مجتبی(ع)
+      fa: ولادت امام حسن مجتبی (ع)
       en: Birth of Imam Hasan al-Mujtaba
     categories:
       - shia
@@ -52,7 +52,7 @@ events:
     month: 9
     day: 19
     title:
-      fa: ضربت خوردن امام علی(ع)
+      fa: ضربت خوردن امام علی (ع)
       en: Assassination Attempt on Imam Ali
     categories:
       - shia
@@ -76,7 +76,7 @@ events:
     month: 9
     day: 21
     title:
-      fa: شهادت امام علی(ع)
+      fa: شهادت امام علی (ع)
       en: Martyrdom of Imam Ali
     categories:
       - shia

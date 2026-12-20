@@ -4,7 +4,7 @@ events:
     month: 12
     day: 1
     title:
-      fa: سالروز ازدواج امام علی(ع) و حضرت فاطمه(س)
+      fa: سالروز ازدواج امام علی (ع) و حضرت فاطمه (س)
       en: Anniversary of Marriage of Imam Ali & Hazrat Fatimah
     categories:
       - shia
@@ -27,7 +27,7 @@ events:
     month: 12
     day: 7
     title:
-      fa: شهادت امام باقر(ع)
+      fa: شهادت امام باقر (ع)
       en: Martyrdom of Imam al-Baqir
     categories:
       - shia
@@ -56,28 +56,17 @@ events:
       en: Eid al-Adha
     categories:
       - shia
+      - sunni
       - religious
       - government
     isHolidayInIran: true
-
-  - id: hijri-12-10-nl0az9
-    type: fixed
-    month: 12
-    day: 10
-    title:
-      fa: عید سعید قربان
-      en: Eid al-Adha
-    categories:
-      - sunni
-      - religious
-    isHolidayInIran: false
 
   - id: hijri-12-15-4q0rrs
     type: fixed
     month: 12
     day: 15
     title:
-      fa: ولادت امام هادی(ع)
+      fa: ولادت امام هادی (ع)
       en: Birth of Imam al-Hadi
     categories:
       - shia
@@ -102,7 +91,7 @@ events:
     month: 12
     day: 20
     title:
-      fa: ولادت امام کاظم(ع)
+      fa: ولادت امام کاظم (ع)
       en: Birth of Imam al-Kadhim
     categories:
       - shia
@@ -114,7 +103,7 @@ events:
     month: 12
     day: 24
     title:
-      fa: روز مباهله‌ی پیامبر(ص)
+      fa: روز مباهله‌ی پیامبر (ص)
       en: Day of Mubahala of Prophet Muhammad
     categories:
       - shia

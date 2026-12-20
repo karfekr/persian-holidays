@@ -4,7 +4,7 @@ events:
     month: 8
     day: 3
     title:
-      fa: ولادت امام حسین(ع)
+      fa: ولادت امام حسین (ع)
       en: Birth of Imam Husayn
     categories:
       - shia
@@ -27,7 +27,7 @@ events:
     month: 8
     day: 4
     title:
-      fa: ولادت حضرت ابوالفضل(ع)
+      fa: ولادت حضرت ابوالفضل (ع)
       en: Birth of Hazrat Abolfazl
     categories:
       - shia
@@ -50,7 +50,7 @@ events:
     month: 8
     day: 5
     title:
-      fa: ولادت امام سجاد(ع)
+      fa: ولادت امام سجاد (ع)
       en: Birth of Imam al-Sajjad
     categories:
       - shia
@@ -62,7 +62,7 @@ events:
     month: 8
     day: 11
     title:
-      fa: ولادت حضرت علی اکبر(ع)
+      fa: ولادت حضرت علی اکبر (ع)
       en: Birth of Hazrat Ali Akbar
     categories:
       - shia
@@ -85,7 +85,7 @@ events:
     month: 8
     day: 15
     title:
-      fa: ولادت حضرت مهدی(عج)
+      fa: ولادت حضرت مهدی (عج)
       en: Birth of Imam Mahdi
     categories:
       - shia
@@ -110,7 +110,7 @@ events:
     month: 8
     day: 15
     title:
-      fa: روز سربازان گمنام امام زمان(عج)
+      fa: روز سربازان گمنام امام زمان (عج)
       en: Day of the Hidden Soldiers of Imam Zaman
     categories:
       - shia
@@ -122,8 +122,8 @@ events:
     month: 8
     day: 15
     title:
-      fa: شب برائت(نیمه شعبان)
-      en: Laylat al-Bara'at(Mid-Sha'ban)
+      fa: شب برائت (نیمه شعبان)
+      en: Laylat al-Bara'at (Mid-Sha'ban)
     categories:
       - sunni
       - religious

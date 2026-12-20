@@ -13,6 +13,20 @@ events:
       - government
     isHolidayInIran: true
 
+  - id: hijri-10-02-2shawwal
+    type: fixed
+    month: 10
+    day: 2
+    title:
+      fa: تعطیل به مناسبت عید سعید فطر
+      en: Second Day of the Eid al-Fitr Holiday
+    categories:
+      - shia
+      - sunni
+      - religious
+      - government
+    isHolidayInIran: true
+
   - id: hijri-10-17-13k3j8t
     type: fixed
     month: 10
@@ -29,7 +43,7 @@ events:
     month: 10
     day: 25
     title:
-      fa: شهادت امام صادق(ع)
+      fa: شهادت امام صادق (ع)
       en: Martyrdom of Imam al-Sadiq
     categories:
       - shia

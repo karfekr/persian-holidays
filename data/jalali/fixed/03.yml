@@ -103,7 +103,7 @@ events:
     month: 3
     day: 14
     title:
-      fa: رحلت امام خمینی(ره)
+      fa: رحلت امام خمینی (ره)
       en: Passing of Imam Khomeini
     categories:
       - government
@@ -142,7 +142,7 @@ events:
       en: Start of the 12-Day Iran–Israel War
     categories:
       - historical
-    isHolidayInIran: true
+    isHolidayInIran: false
 
   - id: jalali-03-23-piqu978
     type: fixed
@@ -153,7 +153,7 @@ events:
       en: Day of the Martyrs of Iran's National Strength and Unity
     categories:
       - government
-    isHolidayInIran: true
+    isHolidayInIran: false
 
   - id: jalali-03-25-s7b3hf
     type: fixed

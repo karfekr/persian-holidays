@@ -4,8 +4,8 @@ events:
     month: 2
     day: 3
     title:
-      fa: ولادت امام محمد باقر(ع) به روایتی
-      en: Birth of Imam Muhammad al-Baqir(according to a narration)
+      fa: ولادت امام محمد باقر (ع) به روایتی
+      en: Birth of Imam Muhammad al-Baqir (according to a narration)
     categories:
       - shia
       - religious
@@ -16,8 +16,8 @@ events:
     month: 2
     day: 7
     title:
-      fa: شهادت امام حسن(ع) به روایتی
-      en: Martyrdom of Imam Hasan(according to a narration)
+      fa: شهادت امام حسن (ع) به روایتی
+      en: Martyrdom of Imam Hasan (according to a narration)
     categories:
       - shia
       - religious
@@ -63,8 +63,8 @@ events:
     month: 2
     day: 28
     title:
-      fa: رحلت پیامبر(ص)
-      en: Passing of Prophet Muhammad
+      fa: رحلت پیامبر (ص) به باور اهل تشیع
+      en: Passing of Prophet Muhammad (Shia tradition)
     categories:
       - shia
       - religious
@@ -76,8 +76,8 @@ events:
     month: 2
     day: 28
     title:
-      fa: رحلت پیامبر(ص) اهل تسنن
-      en: Passing of Prophet Muhammad
+      fa: رحلت پیامبر (ص) به باور اهل تسنن
+      en: Passing of Prophet Muhammad (Sunni tradition)
     categories:
       - sunni
       - religious
@@ -88,7 +88,7 @@ events:
     month: 2
     day: 28
     title:
-      fa: شهادت امام حسن(ع)
+      fa: شهادت امام حسن (ع)
       en: Martyrdom of Imam Hasan
     categories:
       - shia
@@ -101,7 +101,7 @@ events:
     month: 2
     day: 30
     title:
-      fa: شهادت امام رضا(ع)
+      fa: شهادت امام رضا (ع)
       en: Martyrdom of Imam Reza
     categories:
       - shia

@@ -115,7 +115,7 @@ events:
     day: 12
     title:
       fa: تصویب قانون اساسی جمهوری اسلامی ایران
-      en: Constitution of the Islamic Republic of Iran Day
+      en: Adoption of the Constitution of the Islamic Republic of Iran
     categories:
       - historical
     isHolidayInIran: false
@@ -126,7 +126,7 @@ events:
     day: 12
     title:
       fa: روز قانون اساسی جمهوری اسلامی ایران
-      en: Constitution of the Islamic Republic of Iran Day
+      en: Constitution Day of the Islamic Republic of Iran
     categories:
       - government
     isHolidayInIran: false
@@ -159,7 +159,7 @@ events:
     day: 16
     title:
       fa: روز دانشجو
-      en: Student Day
+      en: University Student Day
     categories:
       - government
     isHolidayInIran: false
@@ -181,7 +181,7 @@ events:
     day: 19
     title:
       fa: تشکیل شورای عالی انقلاب فرهنگی
-      en: Formation of Supreme Council of official Revolution
+      en: Formation of the Supreme Council of the Cultural Revolution
     categories:
       - historical
     isHolidayInIran: false
@@ -225,7 +225,7 @@ events:
     day: 27
     title:
       fa: شهادت آیت‌الله دکتر محمد مفتح
-      en: Martyrdom of Ayatollah Dr. Mohammad مفتح
+      en: Martyrdom of Ayatollah Dr. Mohammad Mofatteh
     categories:
       - historical
     isHolidayInIran: false

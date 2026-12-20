@@ -118,7 +118,7 @@ events:
       en: March in Response to the Ashura Protests of 2009
     categories:
       - historical
-    isHolidayInIran: true
+    isHolidayInIran: false
 
   - id: jalali-10-09-pig9dd
     type: fixed
@@ -126,10 +126,10 @@ events:
     day: 9
     title:
       fa: روز بصیرت و میثاق امت با ولایت
-      en: Dey be Azar
+      en: Day of Insight and the Nation's Pledge of Allegiance to the Leadership
     categories:
       - government
-    isHolidayInIran: true
+    isHolidayInIran: false
 
   - id: jalali-10-13-6nhp8a
     type: fixed

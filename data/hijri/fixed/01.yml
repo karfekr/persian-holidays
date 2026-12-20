@@ -53,7 +53,7 @@ events:
     month: 1
     day: 12
     title:
-      fa: شهادت امام سجاد(ع)
+      fa: شهادت امام سجاد (ع)
       en: Martyrdom of Imam al-Sajjad
     categories:
       - shia
@@ -65,8 +65,8 @@ events:
     month: 1
     day: 25
     title:
-      fa: شهادت امام سجاد(ع) به روایتی
-      en: Martyrdom of Imam al-Sajjad(according to a narration)
+      fa: شهادت امام سجاد (ع) به روایتی
+      en: Martyrdom of Imam al-Sajjad (according to a narration)
     categories:
       - shia
       - religious
