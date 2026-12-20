@@ -52,24 +52,6 @@ pnpm run add:event
 
 </div>
 
-### این اسکریپت چه کاری انجام می‌دهد
-
-- تقویم (<code dir="ltr">jalali</code>، <code dir="ltr">gregorian</code>،
-  <code dir="ltr">hijri</code>)، نوع رویداد (<code dir="ltr">fixed</code> یا
-  <code dir="ltr">relative</code>)، تاریخ یا قاعده، عنوان فارسی و انگلیسی، دسته‌بندی و وضعیت تعطیلی
-  در ایران (<code dir="ltr">isHolidayInIran</code>) را می‌پرسد.
-- ارقام فارسی و عربی را در ورودی‌های عددی به‌صورت خودکار نرمال‌سازی می‌کند.
-- یک شناسه‌ی یکتای <code dir="ltr">id</code> می‌سازد
-  (<code dir="ltr">&lt;calendar&gt;-MM-DD-&lt;hex&gt;</code> برای رویدادهای ثابت و
-  <code dir="ltr">&lt;calendar&gt;-relative-&lt;hex&gt;</code> برای رویدادهای قاعده‌محور).
-- فایل مقصد را به‌صورت خودکار انتخاب می‌کند:
-  - رویدادهای ثابت ← <code dir="ltr">data/&lt;calendar&gt;/fixed/&lt;MM&gt;.yml</code>
-  - بازه‌های چندروزه با قاعده‌ی <code dir="ltr">fixed-date</code> ←
-    <code dir="ltr">data/&lt;calendar&gt;/multi-day.yml</code>
-  - سایر قواعد پویا ← <code dir="ltr">data/&lt;calendar&gt;/relative.yml</code>
-- ورودی را با <code dir="ltr">scripts/event-schema.mjs</code> اعتبارسنجی می‌کند و پیش از نوشتن،
-  صحت ساختار YAML جدید را بررسی می‌کند.
-
 ### چه زمانی از <code dir="ltr">add-event.mjs</code> استفاده کنیم و چه زمانی YAML را مستقیم ویرایش کنیم
 
 برای افزودن مناسبت‌های استانداردِ تک‌دسته‌ای از <code dir="ltr">pnpm run add:event</code> استفاده کنید
@@ -91,24 +73,7 @@ pnpm run add:event
 > <code dir="ltr">pnpm run build:json</code> را اجرا کنید (قلاب <code dir="ltr">pre-commit</code> نیز
 > این کار را به‌صورت خودکار انجام می‌دهد).
 
-## قراردادهای فایل‌های داده
-
-تمام داده‌های منبع در پوشه‌ی <code dir="ltr">data/</code> قرار دارند. **فایل‌های
-<code dir="ltr">src/data/*.json</code> را دستی ویرایش نکنید**؛ این فایل‌ها با دستور
-<code dir="ltr">pnpm run build:json</code> تولید می‌شوند.
-
-<div dir="ltr">
-
-```text
-data/
-  gregorian/   # fixed/01.yml … 12.yml, multi-day.yml, relative.yml
-  hijri/       # fixed/01.yml … 12.yml, multi-day.yml, relative.yml
-  jalali/      # fixed/01.yml … 12.yml, multi-day.yml, relative.yml
-```
-
-</div>
-
-### فیلدهای ضروری هر مناسبت
+## فیلدهای ضروری هر مناسبت
 
 هر فایل شامل یک آرایه‌ی سطح بالای <code dir="ltr">events:</code> است. نمونه‌ای از یک مناسبت ثابت:
 
@@ -171,17 +136,5 @@ data/
   <code dir="ltr">false</code>).
 - **جلوگیری از تکرار**: شناسه‌ی تکراری در کل مجموعه داده و ترکیب تکراری
   <code dir="ltr">(title.fa, title.en)</code> روی یک تاریخ ثابت در یک تقویم رد می‌شوند.
-
-### قلاب‌های Git
-
-این قلاب‌ها با <code dir="ltr">pnpm install</code> به‌صورت خودکار نصب می‌شوند:
-
-- **<code dir="ltr">pre-commit</code>**: دستور <code dir="ltr">build:json</code> را اجرا می‌کند،
-  <code dir="ltr">src/data</code> را stage می‌کند و سپس <code dir="ltr">lint-staged</code> و
-  <code dir="ltr">pnpm run lint</code> را اجرا می‌کند.
-- **<code dir="ltr">commit-msg</code>**: پیام کامیت را با <code dir="ltr">commitlint</code> بررسی
-  می‌کند.
-- **<code dir="ltr">pre-push</code>**: دستور
-  <code dir="ltr">pnpm run build &amp;&amp; pnpm run test</code> را اجرا می‌کند.
 
 </div>
