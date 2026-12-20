@@ -26,12 +26,6 @@ export type BilingualTitle = {
   en: string;
 };
 
-export type EventMetadata = {
-  importance?: string;
-  source?: string;
-  note?: string;
-};
-
 export type EventType = {
   id: string;
 
@@ -48,24 +42,20 @@ export type EventType = {
   date: DateType;
 };
 
-export type RelativeRule = {
-  base:
-    | "fixed-date"
-    | "nth-weekday-of-month"
-    | "computus"
-    | "day-candidates"
-    | "month-weekday"
-    | "month-end";
-
-  month?: number;
-  day?: number;
-  durationDays?: number;
-  weekday?: number;
+export type WeekdayRule = {
+  base: "nth-weekday-of-month" | "month-weekday" | "month-end";
+  month: number;
+  weekday: number;
   occurrence?: "first" | "second" | "third" | "fourth" | "last";
-
+  durationDays?: number;
   offsetDays?: number;
-  candidates?: number[];
 };
+
+export type RelativeRule =
+  | { base: "fixed-date"; month: number; day: number; durationDays: number; offsetDays?: number }
+  | WeekdayRule
+  | { base: "computus"; offsetDays?: number }
+  | { base: "day-candidates"; month: number; candidates: number[] };
 
 export type ResolverContext = {
   year?: number;
@@ -74,33 +64,10 @@ export type ResolverContext = {
   adapter?: AdapterType;
 };
 
-export type DatePoint = {
-  month: number;
-  day: number;
-};
+export type DatePoint = DateType;
 
-export type RawEvent = {
-  id: string;
-
-  type: OccasionType;
-
-  month?: number;
-  day?: number;
-
-  startMonth?: number;
-  startDay?: number;
-
-  endMonth?: number;
-  endDay?: number;
-
-  rule?: RelativeRule;
-
-  title: BilingualTitle;
-
-  categories: CategoryType[];
-
-  isHolidayInIran: boolean;
-};
+export type RawEvent = Omit<EventType, "calendar" | "type" | "date"> &
+  ({ type: "fixed"; month: number; day: number } | { type: "relative"; rule: RelativeRule });
 
 export type AdapterType = {
   firstWeekdayOfMonth: (calendar: CalendarType, year: number, month: number) => number;
@@ -113,25 +80,3 @@ export type QueryOptions = {
   adapter?: AdapterType;
   trueHolidays?: boolean;
 };
-
-export type RuleResolver = (rule: RelativeRule, ctx: ResolverContext) => DatePoint[];
-
-export type EventRule =
-  | { base: "fixed-date"; month: number; day: number; durationDays: number; offsetDays?: number }
-  | {
-      base: "nth-weekday-of-month";
-      month: number;
-      weekday: number;
-      occurrence: "first" | "second" | "third" | "fourth" | "last";
-      durationDays?: number;
-      offsetDays?: number;
-    }
-  | {
-      base: "computus";
-      offsetDays?: number;
-    }
-  | {
-      base: "day-candidates";
-      month: number;
-      candidates: number[];
-    };

@@ -1,4 +1,6 @@
-import type { AdapterType } from "src/types";
+import type { AdapterType } from "../types";
+
+import { clearRuleCache } from "./ruleCache";
 
 let adapter: AdapterType | undefined;
 
@@ -11,6 +13,7 @@ export function setAdapter(next: AdapterType): void {
     );
   }
 
+  clearRuleCache();
   adapter = next;
 }
 
@@ -32,5 +35,6 @@ export function resolveAdapter(override?: AdapterType): AdapterType | undefined 
 }
 
 export function clearAdapter(): void {
+  clearRuleCache();
   adapter = undefined;
 }

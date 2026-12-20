@@ -13,6 +13,57 @@ describe("multi-day relative events", () => {
     isHolidayInIran: false,
   };
 
+  it("matches the tail and next year's head of a December 28 range", () => {
+    const rule = { base: "fixed-date", month: 12, day: 28, durationDays: 7 } as const;
+    const events = matchRange(
+      [{ ...defenseWeek, rule }],
+      "gregorian",
+      12,
+      27,
+      1,
+      4,
+      undefined,
+      2024,
+    );
+    expect(events.map((e) => e.date.day)).toEqual([28, 29, 30, 31, 1, 2, 3]);
+  });
+
+  it("resolves Esfand 29 and leap-only Esfand 30 across Nowruz", () => {
+    const ctx = { calendar: "jalali", adapter: createInternationalizedAdapter() } as const;
+    const rule = { base: "fixed-date", month: 12, day: 29, durationDays: 2 } as const;
+    expect(resolveRule(rule, { ...ctx, year: 1403 })).toEqual([
+      { month: 1, day: 1 },
+      { month: 12, day: 29 },
+      { month: 12, day: 30 },
+    ]);
+    expect(resolveRule(rule, { ...ctx, year: 1404 })).toEqual([{ month: 12, day: 29 }]);
+    expect(resolveRule({ ...rule, day: 30 }, { ...ctx, year: 1404 })).toEqual([
+      { month: 1, day: 1 },
+    ]);
+  });
+
+  it("uses the next year's weekday for the January part of a wrapped query", () => {
+    const rule = { base: "month-weekday", month: 1, weekday: 3 } as const;
+    const result = matchRange(
+      [{ ...defenseWeek, rule }],
+      "gregorian",
+      12,
+      28,
+      1,
+      2,
+      undefined,
+      2024,
+      createInternationalizedAdapter(),
+    );
+    expect(result.map((event) => event.date)).toEqual([{ month: 1, day: 1 }]);
+  });
+
+  it("skips weekday ranges without a year and requires an adapter with a year", () => {
+    const rule = { base: "nth-weekday-of-month", month: 2, weekday: 0, durationDays: 7 } as const;
+    expect(resolveRule(rule, { skipOnMissingYear: true })).toEqual([]);
+    expect(() => resolveRule(rule, { year: 2024 })).toThrow(/no adapter/);
+  });
+
   it("finds every day across a known month boundary without a year or adapter", () => {
     const dates = [{ month: 6, day: 31 }, ...[1, 2, 3, 4, 5, 6].map((day) => ({ month: 7, day }))];
     for (const { month, day } of dates) {

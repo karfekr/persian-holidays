@@ -1,43 +1,18 @@
-import type { CalendarType, RawEvent } from "src/types";
+import type { CalendarType, RawEvent } from "../types";
 
-type CalendarDataMap = Record<CalendarType, RawEvent[]>;
-type CalendarCacheMap = Map<CalendarType, RawEvent[]>;
-
-const cache: CalendarCacheMap = new Map();
-
-const staticData = {} as CalendarDataMap;
+const data = new Map<CalendarType, RawEvent[]>();
 
 export function loadCalendar(calendar: CalendarType): RawEvent[] {
-  const cached = cache.get(calendar);
-
-  if (cached) {
-    return cached;
+  const events = data.get(calendar);
+  if (!events) {
+    throw new Error(
+      `[persian-holidays] No data registered for calendar "${calendar}". ` +
+        `Import from "persian-holidays/${calendar}"`,
+    );
   }
-
-  const events = staticData[calendar];
-
-  if (events) {
-    cache.set(calendar, events);
-    return events;
-  }
-
-  throw new Error(
-    `[persian-events] No data registered for calendar "${calendar}". ` +
-      `Import from "persian-events/${calendar}"`,
-  );
+  return events;
 }
 
 export function registerData(calendar: CalendarType, events: RawEvent[]): void {
-  staticData[calendar] = events;
-  cache.delete(calendar);
-}
-
-export function getLoadedData(calendar: CalendarType): RawEvent[] {
-  const data = staticData[calendar];
-
-  if (!data) {
-    throw new Error(`[persian-events] Data for "${calendar}" not loaded.`);
-  }
-
-  return data;
+  data.set(calendar, events);
 }

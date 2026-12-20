@@ -1,8 +1,14 @@
-import type { CalendarType, EventType, QueryOptions } from "src/types";
+import type { CalendarType, EventType, QueryOptions } from "../types";
 
 import { resolveAdapter } from "./adapter";
 import { matchDay, matchRange } from "./engine";
 import { loadCalendar } from "./loader";
+
+function validateDatePart(name: "month" | "day", value: number, max: number): void {
+  if (!Number.isInteger(value) || value < 1 || value > max) {
+    throw new RangeError(`[persian-holidays] ${name} must be an integer between 1 and ${max}.`);
+  }
+}
 
 export function getEvents(
   calendar: CalendarType,
@@ -10,6 +16,8 @@ export function getEvents(
   day: number,
   options?: QueryOptions,
 ): EventType[] {
+  validateDatePart("month", month, 12);
+  validateDatePart("day", day, 31);
   const raw = loadCalendar(calendar);
   const adapter = resolveAdapter(options?.adapter);
 
@@ -20,7 +28,7 @@ export function getEvents(
     day,
     options?.categories,
     options?.year,
-    adapter ?? undefined,
+    adapter,
     options?.trueHolidays ?? true,
   );
 }
@@ -30,10 +38,11 @@ export function getMonthEvents(
   month: number,
   options?: QueryOptions,
 ): EventType[] {
+  validateDatePart("month", month, 12);
   const raw = loadCalendar(calendar);
   const adapter = resolveAdapter(options?.adapter);
   const year = options?.year;
-  const lastDay = adapter ? adapter.monthLength(calendar, year ?? 0, month) : 31;
+  const lastDay = adapter && year !== undefined ? adapter.monthLength(calendar, year, month) : 31;
 
   return matchRange(
     raw,
@@ -44,7 +53,7 @@ export function getMonthEvents(
     lastDay,
     options?.categories,
     year,
-    adapter ?? undefined,
+    adapter,
     options?.trueHolidays ?? true,
   );
 }
@@ -67,7 +76,7 @@ export function getYearEvents(
     lastDay,
     options?.categories,
     year,
-    adapter ?? undefined,
+    adapter,
     options?.trueHolidays ?? true,
   );
 }

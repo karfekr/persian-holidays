@@ -1,44 +1,21 @@
-import type { DatePoint, RelativeRule, ResolverContext, RuleResolver } from "src/types";
+import {
+  CALENDAR_TYPES,
+  type DatePoint,
+  type RelativeRule,
+  type ResolverContext,
+  type WeekdayRule,
+} from "../types";
+import { getAdapter, resolveAdapter } from "./adapter";
+import { resolveDateRange } from "./dateRange";
+import { cachedRule } from "./ruleCache";
 
-import { getAdapter } from "./adapter";
-import { isDateRange, resolveDateRange } from "./dateRange";
+export { clearRuleCache } from "./ruleCache";
 
-function requireCtx(
-  ruleName: string,
+function resolveComputus(
+  rule: Extract<RelativeRule, { base: "computus" }>,
   ctx: ResolverContext,
-  ...fields: (keyof ResolverContext)[]
-): boolean {
-  for (const f of fields) {
-    if (ctx[f] == null) {
-      if (ctx.skipOnMissingYear) return true;
-
-      throw new Error(
-        `[persian-events] Rule "${ruleName}" requires ctx.${f}. ` +
-          `Pass { ${f}: <value> } as the context argument to getEvents() / resolveRule().`,
-      );
-    }
-  }
-
-  return false;
-}
-
-function requireRule(
-  ruleName: string,
-  rule: RelativeRule,
-  ...fields: (keyof RelativeRule)[]
-): void {
-  for (const f of fields) {
-    if (rule[f] == null) {
-      throw new Error(
-        `[persian-events] Rule "${ruleName}" requires rule.${String(f)} in the data definition.`,
-      );
-    }
-  }
-}
-
-const resolveComputus: RuleResolver = (rule, ctx) => {
+): DatePoint[] {
   if (ctx.year == null) return [];
-
   const y = ctx.year;
   const a = y % 19;
   const b = Math.floor(y / 100);
@@ -53,41 +30,25 @@ const resolveComputus: RuleResolver = (rule, ctx) => {
   const l = (32 + 2 * e + 2 * i - h - k) % 7;
   const m = Math.floor((a + 11 * h + 22 * l) / 451);
   const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1 + (rule.offsetDays ?? 0);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  const date = new Date(Date.UTC(y, month - 1, day + (rule.offsetDays ?? 0)));
+  return [{ month: date.getUTCMonth() + 1, day: date.getUTCDate() }];
+}
 
-  return [{ month, day }];
-};
-
-const resolveNthWeekdayOfMonth: RuleResolver = (rule, ctx) => {
-  if (requireCtx("nth-weekday-of-month", ctx, "year")) return [];
-
-  requireRule("nth-weekday-of-month", rule, "month", "weekday");
-
-  const { calendar = "gregorian" } = ctx;
-  const year = ctx.year;
-  const { month, weekday, occurrence = "first" } = rule;
-
-  if (year == null) return [];
-
-  if (month == null) {
-    throw new Error(
-      `[persian-events] nth-weekday-of-month: rule.month is required and must be a number.`,
-    );
+function resolveNthWeekdayOfMonth(rule: WeekdayRule, ctx: ResolverContext): DatePoint[] {
+  const { calendar = "gregorian", year } = ctx;
+  if (year == null) {
+    if (ctx.skipOnMissingYear) return [];
+    throw new Error(`[persian-holidays] Rule "${rule.base}" requires ctx.year.`);
   }
 
-  if (weekday == null) {
-    throw new Error(
-      `[persian-events] nth-weekday-of-month: rule.weekday is required and must be a number.`,
-    );
+  const { month, weekday } = rule;
+  const occurrence = rule.base === "month-end" ? "last" : (rule.occurrence ?? "first");
+  if (month == null || weekday == null) {
+    throw new Error(`[persian-holidays] Rule "${rule.base}" requires rule.month and rule.weekday.`);
   }
-
-  const SUPPORTED = ["jalali", "hijri", "gregorian"] as const;
-
-  if (!SUPPORTED.includes(calendar)) {
-    throw new Error(
-      `[persian-events] nth-weekday-of-month: unsupported calendar "${calendar}". ` +
-        `Supported: ${SUPPORTED.join(", ")}.`,
-    );
+  if (!CALENDAR_TYPES.includes(calendar)) {
+    throw new Error(`[persian-holidays] Unsupported calendar "${calendar}".`);
   }
 
   const adapter = ctx.adapter ?? getAdapter("nth-weekday-of-month");
@@ -105,7 +66,7 @@ const resolveNthWeekdayOfMonth: RuleResolver = (rule, ctx) => {
 
   if (matches.length === 0) {
     throw new Error(
-      `[persian-events] nth-weekday-of-month: weekday ${weekday} not found in ` +
+      `[persian-holidays] nth-weekday-of-month: weekday ${weekday} not found in ` +
         `${calendar} ${year}/${month}. Verify rule.weekday convention (0=Sun … 6=Sat).`,
     );
   }
@@ -117,91 +78,52 @@ const resolveNthWeekdayOfMonth: RuleResolver = (rule, ctx) => {
 
   if (matches[occurrenceIndex] == null) {
     throw new Error(
-      `[persian-events] nth-weekday-of-month: occurrence "${occurrence}" out of range ` +
+      `[persian-holidays] nth-weekday-of-month: occurrence "${occurrence}" out of range ` +
         `(found ${matches.length} matching days) for ${calendar} ${year}/${month} weekday=${weekday}.`,
     );
   }
 
   return [{ month, day: matches[occurrenceIndex] }];
-};
+}
 
-const resolveDayCandidates: RuleResolver = (rule) => {
-  requireRule("day-candidates", rule, "month");
-
-  if (!Array.isArray(rule.candidates) || rule.candidates.length === 0) {
-    throw new Error(
-      `[persian-events] Rule "day-candidates" requires a non-empty rule.candidates array.`,
-    );
+function resolveUncached(rule: RelativeRule, ctx: ResolverContext): DatePoint[] {
+  switch (rule.base) {
+    case "computus":
+      return resolveComputus(rule, ctx);
+    case "day-candidates":
+      if (rule.month == null || !Array.isArray(rule.candidates) || rule.candidates.length === 0) {
+        throw new Error(
+          '[persian-holidays] Rule "day-candidates" requires rule.month and a non-empty rule.candidates array.',
+        );
+      }
+      return [...new Set(rule.candidates)].map((day) => ({ month: rule.month, day }));
+    case "fixed-date":
+      if (rule.month == null || rule.day == null || rule.durationDays == null) {
+        throw new Error(
+          '[persian-holidays] Rule "fixed-date" requires month, day and durationDays.',
+        );
+      }
+      return resolveDateRange(rule, ctx, () => ({ month: rule.month, day: rule.day }));
+    case "nth-weekday-of-month":
+    case "month-weekday":
+    case "month-end":
+      if (rule.durationDays !== undefined || rule.offsetDays !== undefined) {
+        return resolveDateRange(
+          rule,
+          ctx,
+          (anchorCtx) => resolveNthWeekdayOfMonth(rule, anchorCtx)[0],
+        );
+      }
+      return resolveNthWeekdayOfMonth(rule, ctx);
+    default:
+      throw new Error(`[persian-holidays] Unknown rule base: "${(rule as RelativeRule).base}".`);
   }
-
-  const month = rule.month;
-
-  if (month == null) {
-    throw new Error(
-      `[persian-events] Rule "day-candidates" requires rule.month in the data definition.`,
-    );
-  }
-
-  return rule.candidates.map((day) => ({ month, day }));
-};
-
-const RULE_REGISTRY: Record<string, RuleResolver> = {
-  computus: resolveComputus,
-  "nth-weekday-of-month": resolveNthWeekdayOfMonth,
-  "day-candidates": resolveDayCandidates,
-  "month-weekday": resolveNthWeekdayOfMonth,
-  "month-end": (rule, ctx) => resolveNthWeekdayOfMonth({ ...rule, occurrence: "last" }, ctx),
-};
-
-const cache = new Map<string, DatePoint[]>();
-
-function ruleKey(rule: RelativeRule): string {
-  return JSON.stringify([
-    rule.base,
-    rule.month ?? null,
-    rule.weekday ?? null,
-    rule.occurrence ?? null,
-    rule.offsetDays ?? null,
-    rule.candidates ?? null,
-  ]);
 }
 
 export function resolveRule(rule: RelativeRule, ctx: ResolverContext = {}): DatePoint[] {
-  if (isDateRange(rule)) {
-    const { base, month, day } = rule;
-    if (base === "fixed-date") {
-      requireRule(base, rule, "month", "day", "durationDays");
-      if (month !== undefined && day !== undefined) {
-        return resolveDateRange(rule, ctx, () => ({ month, day }));
-      }
-    }
-    if (base !== "nth-weekday-of-month") {
-      throw new Error(`Rule "${base}" does not support a date range.`);
-    }
-    return resolveDateRange(rule, ctx, (anchorCtx) => resolveNthWeekdayOfMonth(rule, anchorCtx)[0]);
-  }
+  const adapter = resolveAdapter(ctx.adapter);
+  if (!adapter || ctx.year === undefined) return resolveUncached(rule, ctx);
 
-  const fn = RULE_REGISTRY[rule.base];
-
-  if (!fn) {
-    throw new Error(
-      `[persian-events] Unknown rule base: "${rule.base}". ` +
-        `Known types: ${Object.keys(RULE_REGISTRY).join(", ")}.`,
-    );
-  }
-
-  const adapterKey = ctx.adapter ? "custom" : "global";
-  const cacheKey = `${ruleKey(rule)}:${ctx.year ?? "-"}:${ctx.calendar ?? "-"}:${adapterKey}`;
-
-  const cached = cache.get(cacheKey);
-
-  if (cached !== undefined) {
-    return cached;
-  }
-
-  const result = fn(rule, ctx);
-
-  cache.set(cacheKey, result);
-
-  return result;
+  const key = JSON.stringify([rule, ctx.calendar ?? "gregorian", ctx.year]);
+  return cachedRule(adapter, key, () => resolveUncached(rule, { ...ctx, adapter }));
 }

@@ -1,5 +1,5 @@
 import { clearAdapter, getAdapter, setAdapter } from "src/core/adapter";
-import { resolveRule } from "src/core/ruleResolver";
+import { clearRuleCache, resolveRule } from "src/core/ruleResolver";
 
 describe("adapter", () => {
   beforeEach(() => {
@@ -76,6 +76,13 @@ describe("resolveRule", () => {
   });
 
   describe("computus", () => {
+    it.each([
+      [2024, 1, 4, 1],
+      [2029, -2, 3, 30],
+    ])("normalizes Easter in %i with offset %i", (year, offsetDays, month, day) => {
+      expect(resolveRule({ base: "computus", offsetDays }, { year })).toEqual([{ month, day }]);
+    });
+
     it("should correctly compute Easter 2024 (March 31)", () => {
       const result = resolveRule({ base: "computus" }, { year: 2024 });
       expect(result).toEqual([{ month: 3, day: 31 }]);
@@ -163,7 +170,7 @@ describe("resolveRule", () => {
   describe("month-end", () => {
     it("should return last weekday of month (alias of last)", () => {
       setAdapter(mockAdapter);
-      mockAdapter.firstWeekdayOfMonth.mockReturnValue(0); // Saturday
+      mockAdapter.firstWeekdayOfMonth.mockReturnValue(0); // Sunday
       mockAdapter.monthLength.mockReturnValue(30);
 
       const result = resolveRule(
@@ -171,13 +178,46 @@ describe("resolveRule", () => {
         { year: 2024, calendar: "gregorian" },
       );
 
-      // last Friday (5) in 30-day month starting Saturday (0):
+      // last Friday (5) in 30-day month starting Sunday (0):
       // days where (0 + d - 1) % 7 === 5 → 6, 13, 20, 27 → last: 27
       expect(result[0].day).toBe(27);
     });
   });
 
   describe("caching", () => {
+    const sunday = { base: "month-weekday", month: 5, weekday: 0 } as const;
+    const a = { firstWeekdayOfMonth: () => 0, monthLength: () => 30 };
+    const b = { ...a, firstWeekdayOfMonth: () => 1 };
+
+    it("isolates per-call adapters and global changes for the same year", () => {
+      const ctx = { year: 2024 };
+      setAdapter(a);
+      expect(resolveRule(sunday, ctx)[0].day).toBe(1);
+      expect(resolveRule(sunday, { ...ctx, adapter: b })[0].day).toBe(7);
+      expect(resolveRule(sunday, { ...ctx, adapter: a })[0].day).toBe(1);
+      setAdapter(b);
+      expect(resolveRule(sunday, ctx)[0].day).toBe(7);
+      clearAdapter();
+      expect(() => resolveRule(sunday, ctx)).toThrow(/no adapter/);
+    });
+
+    it("clears cached ranges and distinguishes durations and anchors", () => {
+      const adapter = { ...a };
+      const ctx = { year: 2024, adapter };
+      const range = { ...sunday, durationDays: 2 };
+      expect(resolveRule(range, ctx)).toHaveLength(2);
+      expect(resolveRule({ ...range, durationDays: 3 }, ctx)).toHaveLength(3);
+      expect(resolveRule({ ...range, base: "month-end" }, ctx)[0].day).toBe(29);
+      adapter.firstWeekdayOfMonth = b.firstWeekdayOfMonth;
+      clearRuleCache();
+      expect(resolveRule(range, ctx)[0].day).toBe(7);
+    });
+
+    it("does not reuse a skipped result when the year is required", () => {
+      expect(resolveRule(sunday, { adapter: a, skipOnMissingYear: true })).toEqual([]);
+      expect(() => resolveRule(sunday, { adapter: a })).toThrow(/year/);
+    });
+
     it("should return same result without calling adapter again", () => {
       setAdapter(mockAdapter);
       mockAdapter.firstWeekdayOfMonth.mockReturnValue(2);
@@ -189,7 +229,7 @@ describe("resolveRule", () => {
         weekday: 2,
         occurrence: "third" as const,
       };
-      const ctx = { year: 9999, calendar: "gregorian" as const };
+      const ctx = { year: 2024, calendar: "gregorian" as const };
 
       const r1 = resolveRule(rule, ctx);
       const r2 = resolveRule(rule, ctx);
@@ -202,7 +242,7 @@ describe("resolveRule", () => {
 
   describe("unknown rule", () => {
     it("should throw error if base is unknown", () => {
-      expect(() => resolveRule({ base: "unknown-base" as never }, {})).toThrow(/Unknown rule base/);
+      expect(() => resolveRule({ base: "unknown-base" } as never, {})).toThrow(/Unknown rule base/);
     });
   });
 });

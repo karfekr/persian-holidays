@@ -14,6 +14,30 @@ beforeEach(() => {
 });
 
 describe("getEvents", () => {
+  it.each([0, -1, 13, 1.5, Number.NaN])("rejects month %s before invoking an adapter", (month) => {
+    const adapter = { firstWeekdayOfMonth: vi.fn(), monthLength: vi.fn() };
+    expect(() => getEvents("jalali", month, 1)).toThrow(RangeError);
+    expect(() => getMonthEvents("jalali", month, { adapter, year: 1403 })).toThrow(RangeError);
+    expect(adapter.monthLength).not.toHaveBeenCalled();
+  });
+
+  it.each([0, -1, 32, 1.5, Number.NaN])("rejects day %s", (day) => {
+    expect(() => getEvents("gregorian", 1, day)).toThrow(RangeError);
+  });
+
+  it("isolates returned titles, categories and cached dates from mutations", () => {
+    setAdapter(createInternationalizedAdapter());
+    const [event] = getMonthEvents("hijri", 9, { year: 1445 });
+    event.title.en = "changed";
+    event.categories.push("ancient");
+    event.date.day = 1;
+    expect(getMonthEvents("hijri", 9, { year: 1445 })[0]).toMatchObject({
+      title: { en: "Laylat al-Qadr (Night of Power)" },
+      categories: ["religious"],
+      date: { month: 9, day: 19 },
+    });
+  });
+
   describe("fixed events", () => {
     it("should return jalali/fixed event on correct day", () => {
       const events = getEvents("jalali", 12, 1);
@@ -105,6 +129,14 @@ describe("getEvents", () => {
 });
 
 describe("getMonthEvents", () => {
+  it("does not pass a fictitious year to a global adapter", () => {
+    const adapter = { firstWeekdayOfMonth: vi.fn(), monthLength: vi.fn() };
+    setAdapter(adapter);
+    expect(getMonthEvents("jalali", 12)).toHaveLength(1);
+    expect(adapter.monthLength).not.toHaveBeenCalled();
+    expect(adapter.firstWeekdayOfMonth).not.toHaveBeenCalled();
+  });
+
   beforeEach(() => {
     setAdapter(createInternationalizedAdapter());
   });
@@ -156,9 +188,10 @@ describe("getMonthEvents", () => {
     expect(events.every((e) => e.categories.includes("government"))).toBe(true);
   });
 
-  it("should not return duplicate events", () => {
+  it("returns one row per distinct event and date", () => {
     const events = getMonthEvents("hijri", 9, { year: 1445 });
-    const ids = events.map((e) => e.id);
+    const ids = events.map((e) => [e.id, e.date.day].join(":"));
+    expect(ids).toHaveLength(3);
     expect(new Set(ids).size).toBe(ids.length);
   });
 });

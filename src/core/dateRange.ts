@@ -1,9 +1,5 @@
-import type { CalendarType, DatePoint, RelativeRule, ResolverContext } from "src/types";
+import type { CalendarType, DatePoint, RelativeRule, ResolverContext, WeekdayRule } from "../types";
 import { resolveAdapter } from "./adapter";
-
-export function isDateRange(rule: RelativeRule): boolean {
-  return rule.base === "fixed-date" || rule.durationDays !== undefined;
-}
 
 function monthLengths(calendar: CalendarType, year: number | undefined, month: number) {
   if (calendar === "hijri" || (calendar === "jalali" && month === 12)) return [29, 30];
@@ -15,7 +11,7 @@ function monthLengths(calendar: CalendarType, year: number | undefined, month: n
 }
 
 export function resolveDateRange(
-  rule: RelativeRule,
+  rule: Extract<RelativeRule, { base: "fixed-date" }> | WeekdayRule,
   ctx: ResolverContext,
   resolveAnchor: (ctx: ResolverContext) => DatePoint | undefined,
 ): DatePoint[] {

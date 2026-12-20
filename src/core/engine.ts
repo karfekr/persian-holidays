@@ -2,18 +2,14 @@ import type {
   AdapterType,
   CalendarType,
   CategoryType,
-  DatePoint,
   DateType,
   EventType,
   RawEvent,
   ResolverContext,
-} from "src/types";
+} from "../types";
 
 import { resolveAdapter } from "./adapter";
-import { isDateRange } from "./dateRange";
 import { resolveRule } from "./ruleResolver";
-
-type MonthDayPoint = DatePoint;
 
 function cmpDate(aM: number, aD: number, bM: number, bD: number): number {
   return aM !== bM ? aM - bM : aD - bD;
@@ -48,12 +44,12 @@ function toEvent(
 ): EventType {
   return {
     id: raw.id,
-    title: raw.title,
-    categories: raw.categories,
+    title: { ...raw.title },
+    categories: [...raw.categories],
     isHolidayInIran: trueHolidays ? raw.isHolidayInIran : false,
     calendar,
     type: raw.type,
-    date,
+    date: { ...date },
   };
 }
 
@@ -86,7 +82,7 @@ export function matchDay(
         adapter: resolveAdapter(adapter),
       };
 
-      const resolved: MonthDayPoint[] = resolveRule(event.rule, ctx);
+      const resolved = resolveRule(event.rule, ctx);
 
       for (const pt of resolved) {
         if (pt.month === month && pt.day === day) {
@@ -112,6 +108,34 @@ export function matchRange(
   adapter?: AdapterType,
   trueHolidays = true,
 ): EventType[] {
+  if (cmpDate(startMonth, startDay, endMonth, endDay) > 0) {
+    return [
+      ...matchRange(
+        rawEvents,
+        calendar,
+        startMonth,
+        startDay,
+        12,
+        31,
+        categories,
+        year,
+        adapter,
+        trueHolidays,
+      ),
+      ...matchRange(
+        rawEvents,
+        calendar,
+        1,
+        1,
+        endMonth,
+        endDay,
+        categories,
+        year === undefined ? undefined : year + 1,
+        adapter,
+        trueHolidays,
+      ),
+    ];
+  }
   const results: EventType[] = [];
   const seen = new Set<string>();
   for (const event of rawEvents) {
@@ -138,13 +162,11 @@ export function matchRange(
         adapter: resolveAdapter(adapter),
       };
 
-      const resolved: MonthDayPoint[] = resolveRule(event.rule, ctx);
+      const resolved = resolveRule(event.rule, ctx);
 
-      const spansDates = isDateRange(event.rule);
       for (const pt of resolved) {
         if (inRange(pt.month, pt.day, startMonth, startDay, endMonth, endDay)) {
           results.push(toEvent(event, calendar, trueHolidays, pt));
-          if (!spansDates) break;
         }
       }
     }

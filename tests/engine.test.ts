@@ -89,6 +89,7 @@ describe("matchDay", () => {
 
     it("fixed event without month/day should not match", () => {
       const broken: RawEvent[] = [
+        // @ts-expect-error Malformed input from an untyped caller.
         {
           id: "broken",
           type: "fixed",
@@ -102,6 +103,7 @@ describe("matchDay", () => {
 
     it("relative event without rule should not match", () => {
       const noRule: RawEvent[] = [
+        // @ts-expect-error Malformed input from an untyped caller.
         {
           id: "no-rule",
           type: "relative",
@@ -129,24 +131,19 @@ describe("matchRange", () => {
   });
 
   describe("deduplication", () => {
-    it("should not include duplicate events in result even if matched multiple times", () => {
-      // day-candidates in month 9 range - all candidates in range
-      const result = matchRange(hijriSample, "hijri", 9, 1, 9, 30);
-      const ids = result.map((e) => e.id);
-      const unique = new Set(ids);
-      expect(ids.length).toBe(unique.size);
+    it("returns each candidate date once even for repeated input records", () => {
+      const result = matchRange([...hijriSample, ...hijriSample], "hijri", 9, 1, 9, 30);
+      expect(result.map((e) => e.date.day)).toEqual([19, 21, 23]);
     });
   });
 
   describe("relative events in range", () => {
     it("should return day-candidates event if at least one candidate is in range", () => {
-      // candidates: 21,23,25,27,29 — query: month 9, days 20-22
       const result = matchRange(hijriSample, "hijri", 9, 20, 9, 22);
       expect(result.some((e) => e.id === "hijri-laylat-al-qadr")).toBe(true);
     });
 
     it("should not return day-candidates event if no candidate is in range", () => {
-      // candidates: 21,23,25,27,29 — query: month 9, days 10-20 (20 not a candidate)
       const result = matchRange(hijriSample, "hijri", 9, 10, 9, 18);
       expect(result.some((e) => e.id === "hijri-laylat-al-qadr")).toBe(false);
     });
