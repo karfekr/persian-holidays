@@ -48,8 +48,6 @@
 
 ```bash
 pnpm run add:event
-# or directly:
-node scripts/add-event.mjs
 ```
 
 </div>
