@@ -29,8 +29,6 @@
 
 ## شروع سریع
 
-پیش‌نیازها: **<span dir="ltr">Node.js</span> نسخه ۱۸ به بالا** و **<span dir="ltr">pnpm</span>**.
-
 1. مخزن را Fork کنید و یک شاخه (branch) جدید برای تغییرات خود بسازید.
 2. وابستگی‌ها را با <code dir="ltr">pnpm install</code> نصب کنید (این دستور قلاب‌های Git را نیز از
    طریق <code dir="ltr">simple-git-hooks</code> فعال می‌کند).
