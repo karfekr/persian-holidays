@@ -41,7 +41,6 @@
 
 ```bash
 pnpm run add:event
-
 ```
 
 ### چه زمانی از add-event.mjs استفاده کنیم و چه زمانی YAML را مستقیم ویرایش کنیم
