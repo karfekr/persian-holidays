@@ -148,17 +148,6 @@ jobs:
             categoryRows,
           );
 
-          let previousTag = null;
-          try {
-            previousTag = execFileSync(
-              'git',
-              ['describe', '--tags', '--abbrev=0', 'HEAD^'],
-              { encoding: 'utf8' },
-            ).trim();
-          } catch {
-            previousTag = null;
-          }
-
           const parts = [
             '## 📦 Data snapshot',
             '',
@@ -168,13 +157,6 @@ jobs:
             '',
             categoryTable,
           ];
-
-          if (previousTag) {
-            parts.push(
-              '',
-              `**Full Changelog**: https://github.com/${process.env.REPO}/compare/${previousTag}...${process.env.CURRENT_TAG}`,
-            );
-          }
 
           fs.writeFileSync('release-body.md', `${parts.join('\n')}\n`);
           console.log('release-body.md generated');
