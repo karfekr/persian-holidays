@@ -78,6 +78,37 @@ jobs:
             'unesco',
           ]);
 
+          const escapeHtml = (s) =>
+            String(s).replace(/[&<>"']/g, (ch) => ({
+              '&': '&amp;',
+              '<': '&lt;',
+              '>': '&gt;',
+              '"': '&quot;',
+              "'": '&#39;',
+            }[ch]));
+
+          const htmlTable = (headers, rows) => {
+            const head = headers
+              .map((h) => `<th align="center">${escapeHtml(h)}</th>`)
+              .join('');
+            const body = rows
+              .map(
+                (r) =>
+                  `<tr>${r
+                    .map((c) => `<td align="center">${c}</td>`)
+                    .join('')}</tr>`,
+              )
+              .join('\n');
+            return [
+              '<table align="center">',
+              `  <thead><tr>${head}</tr></thead>`,
+              '  <tbody>',
+              body,
+              '  </tbody>',
+              '</table>',
+            ].join('\n');
+          };
+
           let total = 0;
           const calendarRows = [];
           const categoryCounts = new Map();
@@ -88,53 +119,60 @@ jobs:
             const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
             const events = Array.isArray(data) ? data : [];
             total += events.length;
-            calendarRows.push(`| ${c.label} | ${events.length} |`);
+            calendarRows.push([escapeHtml(c.label), String(events.length)]);
 
             for (const event of events) {
               if (!Array.isArray(event.categories)) continue;
               for (const category of event.categories) {
                 if (!validCategories.has(category)) continue;
-                categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1);
+                categoryCounts.set(
+                  category,
+                  (categoryCounts.get(category) ?? 0) + 1,
+                );
               }
             }
           }
 
+          const calendarTable = htmlTable(
+            ['Calendar', 'Events'],
+            [...calendarRows, ['<strong>Total</strong>', `<strong>${total}</strong>`]],
+          );
+
           const categoryRows = [...categoryCounts.entries()]
             .filter(([, count]) => count > 0)
             .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-            .map(([category, count]) => `| ${category} | ${count} |`);
+            .map(([category, count]) => [escapeHtml(category), String(count)]);
+
+          const categoryTable = htmlTable(
+            ['Category', 'Events'],
+            categoryRows,
+          );
+
+          let previousTag = null;
+          try {
+            previousTag = execFileSync(
+              'git',
+              ['describe', '--tags', '--abbrev=0', 'HEAD^'],
+              { encoding: 'utf8' },
+            ).trim();
+          } catch {
+            previousTag = null;
+          }
 
           const parts = [
             '## 📦 Data snapshot',
             '',
-            '| Calendar | Events |',
-            '|:---:|:---:|',
-            ...calendarRows,
-            `| **Total** | **${total}** |`,
+            calendarTable,
             '',
             '## 🗂️ Categories',
             '',
-            '| Category | Events |',
-            '|:---:|:---:|',
-            ...categoryRows,
+            categoryTable,
           ];
 
-          const repo = process.env.REPO;
-          const currentTag = process.env.CURRENT_TAG;
-          let previousTag = '';
-          try {
-            previousTag = execFileSync('git', ['describe', '--tags', '--abbrev=0', 'HEAD^'], {
-              encoding: 'utf8',
-              stdio: ['ignore', 'pipe', 'ignore'],
-            }).trim();
-          } catch {
-            previousTag = '';
-          }
-
-          if (repo && currentTag && previousTag) {
+          if (previousTag) {
             parts.push(
               '',
-              `**Full Changelog**: https://github.com/${repo}/compare/${previousTag}...${currentTag}`,
+              `**Full Changelog**: https://github.com/${process.env.REPO}/compare/${previousTag}...${process.env.CURRENT_TAG}`,
             );
           }
 
