@@ -190,12 +190,18 @@ importers:
       lint-staged:
         specifier: ^17.7.0
         version: 17.7.0
+      rolldown:
+        specifier: 1.4.0
+        version: 1.4.0
       simple-git-hooks:
         specifier: ^2.14.0
         version: 2.14.0
       tsdown:
         specifier: ^0.23.9
         version: 0.23.9(typescript@6.0.3)
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
@@ -1789,8 +1795,7 @@ snapshots:
       - tsrs
       - vue-tsc
 
-  typescript@6.0.3:
-    optional: true
+  typescript@6.0.3: {}
 
   unconfig-core@7.5.0:
     dependencies:
