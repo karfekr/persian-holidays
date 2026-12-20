@@ -21,7 +21,7 @@ export const jalaliSample: RawEvent[] = [
     },
     title: {
       fa: "چهارشنبه‌سوری",
-      en: "Chaharshanbe Suri(Fire Wednesday)",
+      en: "Chaharshanbe Suri (Fire Wednesday)",
     },
     categories: ["government"],
     isHolidayInIran: false,
@@ -114,7 +114,7 @@ export const hijriSample: RawEvent[] = [
     month: 12,
     day: 1,
     title: {
-      fa: "سالروز ازدواج امام علی(ع) و حضرت فاطمه(س)",
+      fa: "سالروز ازدواج امام علی (ع) و حضرت فاطمه (س)",
       en: "Anniversary of Marriage of Imam Ali & Hazrat Fatimah",
     },
     categories: ["shia", "religious"],
