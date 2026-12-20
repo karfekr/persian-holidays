@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { appendFileSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { dump, load } from "js-yaml";
-import { CALENDARS, MAX_DAYS, VALID_CATEGORIES } from "./event-schema.mjs";
+import { CALENDARS, MAX_DAYS, VALID_CATEGORIES, validateEvent } from "./event-schema.mjs";
 
 const terminal = createInterface({ input: process.stdin, crlfDelay: Infinity });
 terminal.on("SIGINT", () => terminal.close());
@@ -38,7 +38,7 @@ async function askFixedDate(calendar) {
   return ask("Event date (MM-DD)?", (answer) => {
     if (!/^\d{2}-\d{2}$/.test(answer)) return false;
     const [month, day] = answer.split("-").map(Number);
-    return day >= 1 && day <= MAX_DAYS[calendar][month - 1];
+    return month >= 1 && month <= 12 && day >= 1 && day <= MAX_DAYS[calendar][month - 1];
   });
 }
 
@@ -134,7 +134,7 @@ async function addEvent() {
     idPrefix = `${calendar}-${value}`;
   } else {
     date = { rule: await askRule(calendar) };
-    destination = `${calendar}/relative.yml`;
+    destination = `${calendar}/${date.rule.base === "fixed-date" ? "multi-day" : "relative"}.yml`;
     idPrefix = `${calendar}-relative`;
   }
 
@@ -159,6 +159,7 @@ async function addEvent() {
     categories: [category],
     isHolidayInIran: holiday.toLowerCase() === "y",
   };
+  validateEvent(event, calendar, destination);
   const entry = dump([event], { lineWidth: -1 }).trimEnd().replace(/^/gm, "  ");
   const newline = source.includes("\r\n") ? "\r\n" : "\n";
   const separator = source.endsWith("\n") ? "\n" : "\n\n";

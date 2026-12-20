@@ -3,7 +3,7 @@ import { basename, dirname, extname, join, relative, resolve, sep } from "node:p
 import { fileURLToPath } from "node:url";
 import { globSync } from "glob";
 import { load as parseYaml } from "js-yaml";
-import { CALENDARS, MAX_DAYS, VALID_CATEGORIES } from "./event-schema.mjs";
+import { CALENDARS, MAX_DAYS, validateEvent } from "./event-schema.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -12,61 +12,7 @@ const OUT_DIR = resolve(ROOT, "src", "data");
 
 const CHECK_ONLY = process.argv.includes("--check");
 
-const VALID_TYPES = new Set(["fixed", "relative"]);
 const ID_RE = /^(jalali|gregorian|hijri)-(\d{2})-(\d{2})-([A-Za-z0-9]+)$/;
-
-function validateEvent(event, calendar, ctx) {
-  if (!event || typeof event !== "object") throw new Error(`${ctx} Event must be an object`);
-  if (!event.id) throw new Error(`${ctx} Missing "id"`);
-  if (!event.type) throw new Error(`${ctx} Missing "type"`);
-  if (!VALID_TYPES.has(event.type)) throw new Error(`${ctx} Invalid type "${event.type}"`);
-  if (!event.title?.fa || !event.title?.en) throw new Error(`${ctx} Missing title.fa or title.en`);
-  if (!Array.isArray(event.categories) || event.categories.length === 0)
-    throw new Error(`${ctx} "categories" must be a non-empty array`);
-
-  for (const cat of event.categories) {
-    if (!VALID_CATEGORIES.has(cat)) throw new Error(`${ctx} Unknown category "${cat}"`);
-  }
-
-  if (typeof event.isHolidayInIran !== "boolean")
-    throw new Error(`${ctx} "isHolidayInIran" must be boolean`);
-
-  if (event.type === "fixed") {
-    if (event.month == null || event.day == null)
-      throw new Error(`${ctx} Fixed event must have month and day`);
-    if (!Number.isInteger(event.month) || !Number.isInteger(event.day))
-      throw new Error(`${ctx} "month" and "day" must be integers`);
-  }
-  if (event.type === "relative") {
-    if (!event.rule?.base) throw new Error(`${ctx} Relative event must have rule.base`);
-    const { base, month, day, durationDays, offsetDays, weekday, occurrence } = event.rule;
-    if (base === "fixed-date" || durationDays !== undefined) {
-      if (!Number.isInteger(durationDays) || durationDays < 1 || durationDays > 366)
-        throw new Error(`${ctx} Date range requires durationDays between 1 and 366`);
-      if (
-        offsetDays !== undefined &&
-        (!Number.isInteger(offsetDays) || offsetDays < 0 || offsetDays > 366)
-      )
-        throw new Error(`${ctx} Date range requires offsetDays between 0 and 366`);
-      if (!Number.isInteger(month) || month < 1 || month > 12)
-        throw new Error(`${ctx} Date range requires month between 1 and 12`);
-      if (base === "fixed-date") {
-        if (!Number.isInteger(day) || day < 1 || day > MAX_DAYS[calendar][month - 1])
-          throw new Error(`${ctx} Date range has an invalid starting day`);
-      } else if (base === "nth-weekday-of-month") {
-        if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6)
-          throw new Error(`${ctx} Date range requires weekday between 0 and 6`);
-        if (
-          occurrence !== undefined &&
-          !["first", "second", "third", "fourth", "last"].includes(occurrence)
-        )
-          throw new Error(`${ctx} Invalid date range occurrence`);
-      } else {
-        throw new Error(`${ctx} Rule "${base}" does not support a date range`);
-      }
-    }
-  }
-}
 
 function validateIdConsistency(event, calendar, fileMonth, ctx) {
   const { id } = event;
@@ -92,10 +38,11 @@ function validateIdConsistency(event, calendar, fileMonth, ctx) {
       `${ctx} id "${id}" belongs to "${idCalendar}" but is in the "${calendar}" folder`,
     );
 
-  if (event.month != null && event.month !== idMonth)
-    throw new Error(`${ctx} month=${event.month} but id "${id}" says month ${idMonth}`);
-  if (event.day != null && event.day !== idDay)
-    throw new Error(`${ctx} day=${event.day} but id "${id}" says day ${idDay}`);
+  const date = event.rule?.base === "fixed-date" ? event.rule : event;
+  if (date.month != null && date.month !== idMonth)
+    throw new Error(`${ctx} month=${date.month} but id "${id}" says month ${idMonth}`);
+  if (date.day != null && date.day !== idDay)
+    throw new Error(`${ctx} day=${date.day} but id "${id}" says day ${idDay}`);
 
   if (fileMonth != null && fileMonth !== idMonth)
     throw new Error(
@@ -134,6 +81,7 @@ for (const calendar of CALENDARS) {
 
   const files = loadCalendarFiles(calendar);
   const validated = [];
+  const titles = new Set();
 
   for (const file of files) {
     const rel = relative(ROOT, file).split(sep).join("/");
@@ -172,6 +120,17 @@ for (const calendar of CALENDARS) {
       try {
         validateEvent(event, calendar, ctx);
         validateIdConsistency(event, calendar, fileMonth, ctx);
+        const date = event.type === "fixed" ? event : event.rule;
+        if (date.day !== undefined && !date.offsetDays) {
+          const key = JSON.stringify([
+            date.month,
+            date.day,
+            event.title.fa.trim(),
+            event.title.en.trim(),
+          ]);
+          if (titles.has(key)) throw new Error(`${ctx} Duplicate bilingual title on the same date`);
+          titles.add(key);
+        }
         validated.push(compact(event));
       } catch (e) {
         console.error(`  ✗ ${e.message}`);
@@ -193,8 +152,11 @@ if (errors.length) {
   process.exit(1);
 }
 
-if (!CHECK_ONLY) {
-  for (const { file, data } of outputs) {
+for (const { file, data } of outputs) {
+  if (CHECK_ONLY) {
+    if (readFileSync(file, "utf8") !== JSON.stringify(data))
+      throw new Error(`Stale ${relative(ROOT, file)}. Run pnpm build:json.`);
+  } else {
     writeFileSync(file, JSON.stringify(data, null, 0));
     console.log(`  → ${relative(ROOT, file)}`);
   }
