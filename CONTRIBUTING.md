@@ -1,3 +1,9 @@
+<div dir="ltr" align="center">
+
+[**فارسی**](CONTRIBUTING.fa.md) / [**English**](CONTRIBUTING.md)
+
+</div>
+
 # Contributing to persian-holidays
 
 Thank you for helping keep `persian-holidays` accurate and up to date! This guide covers what belongs in the dataset, how to add or edit events, and how to validate your changes.
