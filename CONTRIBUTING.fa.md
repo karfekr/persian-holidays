@@ -35,8 +35,7 @@
    ببینید) یا تغییرات کد را اعمال کنید.
 4. با قالب [Conventional Commits](https://www.conventionalcommits.org/) کامیت کنید (توسط
    <code dir="ltr">commitlint</code> بررسی می‌شود)؛ برای نمونه
-   <code dir="ltr">feat(data): add UN World Day</code> یا
-   <code dir="ltr">fix(data): correct Jalali date</code>.
+   <code dir="ltr">feat(data): add UN World Day</code>.
 6. یک Pull Request باز کنید، تغییرات را توضیح دهید و برای هر مناسبت جدید یا ویرایش‌شده یک منبع رسمی
    ذکر کنید.
 
