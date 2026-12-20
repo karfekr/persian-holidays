@@ -37,6 +37,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -48,8 +50,12 @@ jobs:
         run: node scripts/build-json.mjs
 
       - name: Generate release body with data stats
+        env:
+          REPO: ${{ github.repository }}
+          CURRENT_TAG: ${{ github.ref_name }}
         run: |
           node - <<'EOF'
+          const { execFileSync } = require('child_process');
           const fs = require('fs');
           const path = require('path');
 
@@ -59,38 +65,80 @@ jobs:
             { file: 'hijri.json', label: 'Hijri' },
           ];
 
+          const validCategories = new Set([
+            'government',
+            'religious',
+            'shia',
+            'sunni',
+            'ancient',
+            'international',
+            'historical',
+            'united_nations',
+            'world_health_organization',
+            'unesco',
+          ]);
+
           let total = 0;
-          const rows = [];
+          const calendarRows = [];
+          const categoryCounts = new Map();
 
           for (const c of calendars) {
             const filePath = path.join('src', 'data', c.file);
             if (!fs.existsSync(filePath)) continue;
             const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-            const count = Array.isArray(data) ? data.length : 0;
-            total += count;
-            rows.push(`| ${c.label} | ${count} |`);
+            const events = Array.isArray(data) ? data : [];
+            total += events.length;
+            calendarRows.push(`| ${c.label} | ${events.length} |`);
+
+            for (const event of events) {
+              if (!Array.isArray(event.categories)) continue;
+              for (const category of event.categories) {
+                if (!validCategories.has(category)) continue;
+                categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1);
+              }
+            }
           }
 
-          const body = [
+          const categoryRows = [...categoryCounts.entries()]
+            .filter(([, count]) => count > 0)
+            .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+            .map(([category, count]) => `| ${category} | ${count} |`);
+
+          const parts = [
             '## 📦 Data snapshot',
             '',
             '| Calendar | Events |',
-            '|----------|--------|',
-            ...rows,
+            '|:---:|:---:|',
+            ...calendarRows,
             `| **Total** | **${total}** |`,
             '',
-            '## 🚀 Quick start',
+            '## 🗂️ Categories',
             '',
-            '```ts',
-            'import { getEvents } from "persian-holidays";',
-            'const events = getEvents("jalali", { year: 1405, month: 1 });',
-            '```',
-            '',
-            '## 📎 Data files',
-            'Individual JSON files are attached to this release: `jalali.json`, `gregorian.json`, `hijri.json`.',
-          ].join('\n');
+            '| Category | Events |',
+            '|:---:|:---:|',
+            ...categoryRows,
+          ];
 
-          fs.writeFileSync('release-body.md', body);
+          const repo = process.env.REPO;
+          const currentTag = process.env.CURRENT_TAG;
+          let previousTag = '';
+          try {
+            previousTag = execFileSync('git', ['describe', '--tags', '--abbrev=0', 'HEAD^'], {
+              encoding: 'utf8',
+              stdio: ['ignore', 'pipe', 'ignore'],
+            }).trim();
+          } catch {
+            previousTag = '';
+          }
+
+          if (repo && currentTag && previousTag) {
+            parts.push(
+              '',
+              `**Full Changelog**: https://github.com/${repo}/compare/${previousTag}...${currentTag}`,
+            );
+          }
+
+          fs.writeFileSync('release-body.md', `${parts.join('\n')}\n`);
           console.log('release-body.md generated');
           EOF
 
