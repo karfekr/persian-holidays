@@ -161,39 +161,6 @@ const allOf1403 = getYearEvents("jalali", 1403);
 
 ## 🤝 Contribution & Support
 
-Run `pnpm run add:event` to add an event. Select the calendar and enter a fixed date as `MM-DD` or choose a relative date rule. Enter both titles, select a category by number, and answer `y` or `n` for official holiday status in Iran. The script saves the event in the corresponding YAML file under `data/`.
-
-### Multi-day events
-
-Define the event once as `type: relative`. For a known start date, use `base: fixed-date` with
-`month`, `day`, and `durationDays`. The duration includes the first day. For example, a week
-starting February 1 uses this rule.
-
-```yaml
-rule:
-  base: fixed-date
-  month: 2
-  day: 1
-  durationDays: 7
-```
-
-For the seven days following the first Tuesday in May, use a weekday anchor with an offset.
-
-```yaml
-rule:
-  base: nth-weekday-of-month
-  month: 5
-  weekday: 2
-  occurrence: first
-  offsetDays: 1
-  durationDays: 7
-```
-
-The optional offset defaults to zero. Weekday anchors require a year and adapter. For a fixed
-anchor, pass a year when crossing a variable month, with an adapter for variable Jalali or Hijri
-months. Without that context, queries return the dates that are known before the variable boundary.
-Run `pnpm build:json` after editing YAML to refresh the compiled data.
-
 You can support its continued development by:
 
 - Contributing to the project
