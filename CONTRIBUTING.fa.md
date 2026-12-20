@@ -21,7 +21,7 @@
   <li><strong>احترام به تنوع دینی و فرهنگی در ایران:</strong> برای احترام به پیروان سایر ادیان ساکن ایران، مناسبت‌های <strong>ایران باستان</strong> و مناسبت‌های <strong>اهل سنت</strong> نیز پشتیبانی می‌شوند.</li>
 </ul>
 
-اگر مطمئن نیستید که یک مناسبت واجد شرایط است یا نه، پیش از یک [Issue](https://github.com/karfekr/persian-holidays/issues) باز کنید.
+اگر مطمئن نیستید که یک مناسبت واجد شرایط است یا نه، یک [Issue](https://github.com/karfekr/persian-holidays/issues) باز کنید.
 
 ## شروع سریع
 
