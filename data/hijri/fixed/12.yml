@@ -72,42 +72,6 @@ events:
       - religious
     isHolidayInIran: false
 
-  - id: hijri-12-11-557yvv
-    type: fixed
-    month: 12
-    day: 11
-    title:
-      fa: روزهای تشریق
-      en: Days of Tashriq
-    categories:
-      - sunni
-      - religious
-    isHolidayInIran: false
-
-  - id: hijri-12-12-1xexi2j
-    type: fixed
-    month: 12
-    day: 12
-    title:
-      fa: روزهای تشریق
-      en: Days of Tashriq
-    categories:
-      - sunni
-      - religious
-    isHolidayInIran: false
-
-  - id: hijri-12-13-1qniza3
-    type: fixed
-    month: 12
-    day: 13
-    title:
-      fa: روزهای تشریق
-      en: Days of Tashriq
-    categories:
-      - sunni
-      - religious
-    isHolidayInIran: false
-
   - id: hijri-12-15-4q0rrs
     type: fixed
     month: 12

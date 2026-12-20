@@ -65,17 +65,6 @@ events:
       - historical
     isHolidayInIran: false
 
-  - id: jalali-11-12-1vjaf00
-    type: fixed
-    month: 11
-    day: 12
-    title:
-      fa: آغاز دهه‌ی فجر
-      en: Start of Fajr Days
-    categories:
-      - government
-    isHolidayInIran: false
-
   - id: jalali-11-14-1mkfh8o
     type: fixed
     month: 11

@@ -99,7 +99,7 @@
     "node": ">=18.0.0"
   },
   "lint-staged": {
-    "*": "biome check --write --no-errors-on-unmatched"
+    "!(src/data/**)": "biome check --write --no-errors-on-unmatched"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm run precommit:json && pnpm exec lint-staged && pnpm run lint",

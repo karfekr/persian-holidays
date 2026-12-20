@@ -1,28 +1,4 @@
 events:
-  - id: jalali-01-01-3imwl2
-    type: fixed
-    month: 1
-    day: 1
-    title:
-      fa: آغاز نوروز
-      en: Nowruz (Persian New Year)
-    categories:
-      - government
-      - ancient
-    isHolidayInIran: true
-
-  - id: jalali-01-02-19ogomy
-    type: fixed
-    month: 1
-    day: 2
-    title:
-      fa: نوروز
-      en: Nowruz
-    categories:
-      - government
-      - ancient
-    isHolidayInIran: true
-
   - id: jalali-01-02-1ml0mw4
     type: fixed
     month: 1
@@ -44,30 +20,6 @@ events:
     categories:
       - historical
     isHolidayInIran: false
-
-  - id: jalali-01-03-16fgpuk
-    type: fixed
-    month: 1
-    day: 3
-    title:
-      fa: نوروز
-      en: Nowruz
-    categories:
-      - government
-      - ancient
-    isHolidayInIran: true
-
-  - id: jalali-01-04-136gr24
-    type: fixed
-    month: 1
-    day: 4
-    title:
-      fa: نوروز
-      en: Nowruz
-    categories:
-      - government
-      - ancient
-    isHolidayInIran: true
 
   - id: jalali-01-06-uogerua
     type: fixed

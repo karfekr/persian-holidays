@@ -43,17 +43,6 @@ events:
       - government
     isHolidayInIran: false
 
-  - id: jalali-06-02-1r2ae0f
-    type: fixed
-    month: 6
-    day: 2
-    title:
-      fa: آغاز هفته‌ی دولت
-      en: Beginning of Government Week
-    categories:
-      - government
-    isHolidayInIran: false
-
   - id: jalali-06-02-30klm2
     type: fixed
     month: 6

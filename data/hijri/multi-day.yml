@@ -1,0 +1,32 @@
+events:
+  - id: hijri-03-12-k2rdhs
+    type: relative
+    rule:
+      base: fixed-date
+      month: 3
+      day: 12
+      durationDays: 6
+    title:
+      fa: هفته‌ی وحدت
+      en: Unity Week
+    categories:
+      - shia
+      - religious
+      - sunni
+      - government
+    isHolidayInIran: false
+
+  - id: hijri-12-11-557yvv
+    type: relative
+    rule:
+      base: fixed-date
+      month: 12
+      day: 11
+      durationDays: 3
+    title:
+      fa: روزهای تشریق
+      en: Days of Tashriq
+    categories:
+      - sunni
+      - religious
+    isHolidayInIran: false
