@@ -51,3 +51,15 @@ for (const [path, entry] of Object.entries(pkg.exports)) {
   }
   console.log(`Verified ${specifier} (tree-shaken ESM and CommonJS)`);
 }
+
+// Business-day helpers need all calendars and are deliberately root-only.
+for (const api of [await import(pkg.name), require(pkg.name)]) {
+  const next = api.nextBusinessDay(new Date("2025-12-25T00:00:00Z"));
+  assert.equal(next.toISOString(), "2025-12-27T00:00:00.000Z");
+}
+for (const calendar of Object.keys(samples)) {
+  const specifier = `${pkg.name}/${calendar}`;
+  for (const api of [await import(specifier), require(specifier)]) {
+    assert.ok(!("nextBusinessDay" in api), specifier);
+  }
+}

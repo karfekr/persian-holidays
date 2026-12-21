@@ -11,3 +11,10 @@ import type { RawEvent } from "./types";
 registerData("jalali", jalaliEvents as RawEvent[]);
 registerData("gregorian", gregorianEvents as RawEvent[]);
 registerData("hijri", hijriEvents as RawEvent[]);
+
+export {
+  addBusinessDays,
+  type BusinessDayOptions,
+  isBusinessDay,
+  nextBusinessDay,
+} from "./core/businessDays";
