@@ -84,6 +84,48 @@ declare function getYearEvents(
 - `trueHolidays: false` sets every returned `isHolidayInIran` flag to false and keeps all events.
   By default each event retains its recorded flag.
 
+## Business-day calculations
+
+Import the optional date-based helpers from the root package (all three
+calendar datasets are required):
+
+```ts
+import { addBusinessDays, isBusinessDay, nextBusinessDay } from "persian-holidays";
+
+const options = {
+  weekendDays: [5, 6], // Friday and Saturday
+  dateOverrides: {
+    "2026-12-26": true, // exceptional working Saturday
+    "2026-12-27": false, // exceptional closure
+  },
+};
+
+const start = new Date("2026-12-24T00:00:00Z");
+const next = nextBusinessDay(start, options);
+const deadline = addBusinessDays(start, 3, options);
+const previous = addBusinessDays(deadline, -1, options);
+const working = isBusinessDay(deadline, options);
+```
+
+- Dates are Gregorian `Date` objects interpreted in UTC; returned dates are
+  new objects at UTC midnight. The input is never mutated. Use UTC (or an
+  ISO date-only string passed to `new Date`) to avoid timezone ambiguity.
+- Friday (`5`) is the default weekend. Weekdays use 0 = Sunday through 6 =
+  Saturday. An empty array disables weekends; all seven weekdays cannot be weekends.
+- Only events flagged `isHolidayInIran` in the embedded data count as public
+  holidays. Date overrides (Gregorian `YYYY-MM-DD` keys) take precedence over
+  holidays and weekends: `true` means working, `false` means closed.
+- `nextBusinessDay` is strictly after the input. `addBusinessDays` excludes
+  the starting day, walks backwards for negative offsets, and returns the
+  same UTC date for zero (even if it is closed).
+- Business-day helpers use built-in `Intl` Persian and tabular Hijri
+  (`islamic-tbla`) calendars with matching rule arithmetic, independently of
+  the query adapter. They require a runtime supporting these calendars.
+  Dates must be within Gregorian years 1–9999 and calendar-based checks
+  require a positive year in each calendar. Lunar dates and exceptional
+  closures can differ from actual announcements; use overrides as needed.
+  Invalid or out-of-range dates and non-integer offsets throw `RangeError`.
+
 ## 📘 Event Structure
 
 ```ts
